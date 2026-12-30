@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovation Voucher Program — Arifa Innovation &amp; Incubation Council</title>
+<meta name="description" content="AIIC Innovation Voucher Program: Voucher A INR 3,00,000 and Voucher B INR 7,00,000 for prototype-stage work. Apply online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --navy:#294477;--peri:#475787;--peri2:#6775a9;--blue:#3667a8;--lav:#b9acd8;--snow:#e8e7ee;
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --serif:"Playfair Display",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1d2f57;color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#scroller{height:1040vh}
+#stage{position:fixed;inset:0;overflow:hidden;background:#24396b}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer img{position:absolute;left:50%;top:50%;width:var(--iw,100vw);height:var(--ih,100vh);transform:translate(-50%,-50%);display:block;max-width:none}
+#flight{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,32,66,.45) 0%,rgba(20,32,66,0) 26%,rgba(20,32,66,0) 74%,rgba(20,32,66,.5) 100%)}
+#trace{position:absolute;width:calc(3*var(--u));margin-left:calc(-1.5*var(--u));border-radius:9px;transform-origin:50% 100%;
+  background:linear-gradient(0deg,rgba(255,226,180,.25),#fff6e6 70%,#fff);box-shadow:0 0 calc(10*var(--u)) rgba(255,214,150,.9),0 0 calc(26*var(--u)) rgba(255,196,120,.55);opacity:0;pointer-events:none}
+
+#ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+#ui a,#ui button{pointer-events:auto}
+.util{position:absolute;top:calc(10*var(--u));left:calc(64*var(--u));right:calc(56*var(--u));display:flex;justify-content:space-between;align-items:center;font-size:calc(11*var(--u));letter-spacing:.28em;font-weight:500;text-transform:uppercase}
+.util .ic{display:flex;gap:calc(26*var(--u));align-items:center;letter-spacing:.06em}
+.util svg{width:calc(17*var(--u));height:calc(17*var(--u));stroke:#fff;fill:none;stroke-width:1.6}
+.util .lang{display:flex;gap:calc(6*var(--u));align-items:center;font-weight:600}
+nav.main{position:absolute;top:calc(36*var(--u));left:calc(64*var(--u));right:calc(56*var(--u));height:calc(56*var(--u));display:flex;align-items:center}
+.brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+.brand b{font-family:var(--serif);font-weight:400;font-size:calc(40*var(--u));letter-spacing:.01em}
+.brand small{font-size:calc(13*var(--u));letter-spacing:.42em;margin-top:calc(9*var(--u));padding-left:.42em;font-weight:500}
+.links{position:absolute;left:calc(410*var(--u));display:flex;gap:calc(41*var(--u));font-size:calc(16*var(--u));font-weight:500}
+.links a{position:relative;padding-bottom:calc(8*var(--u))}
+.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(2*var(--u));background:var(--lav)}
+.book{position:absolute;right:calc(66*var(--u));top:calc(4*var(--u));width:calc(212*var(--u));height:calc(47*var(--u));background:var(--lav);color:#1f2f5c;font-size:calc(14*var(--u));letter-spacing:.24em;font-weight:600;display:flex;align-items:center;justify-content:center;padding-left:.24em}
+.burger{position:absolute;right:0;top:calc(14*var(--u));width:calc(30*var(--u));height:calc(26*var(--u));display:flex;flex-direction:column;justify-content:space-between}
+.burger i{display:block;height:calc(2*var(--u));background:#fff}
+
+.hero{position:absolute;left:calc(62*var(--u));top:calc(128*var(--u))}
+.eyebrow{font-family:var(--serif);font-size:calc(28*var(--u));line-height:1.1}
+.h1{font-family:var(--serif);font-weight:400;font-size:calc(95*var(--u));line-height:.98;letter-spacing:.005em;margin-top:calc(4*var(--u));white-space:nowrap}
+.dots{position:absolute;left:calc(22*var(--u));top:calc(302*var(--u));display:flex;flex-direction:column;gap:calc(19*var(--u))}
+.dots i{width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:rgba(232,231,238,.55)}
+.dots i.on{background:#fff}
+.explore{position:absolute;right:calc(124*var(--u));bottom:calc(22*var(--u));width:calc(232*var(--u));white-space:nowrap;height:calc(48*var(--u));border:1.5px solid rgba(255,255,255,.85);font-size:calc(13*var(--u));letter-spacing:.2em;font-weight:500;display:flex;align-items:center;justify-content:center;padding-left:.24em}
+.round{position:absolute;right:calc(55*var(--u));bottom:calc(18*var(--u));width:calc(54*var(--u));height:calc(54*var(--u));border-radius:50%;background:var(--lav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5*var(--u));box-shadow:0 0 calc(18*var(--u)) rgba(185,172,216,.45)}
+.round i{display:block;width:calc(18*var(--u));height:calc(2*var(--u));background:#1f2f5c;border-radius:2px}
+
+/* level rail */
+.rail{position:absolute;right:calc(72*var(--u));top:calc(158*var(--u));height:calc(520*var(--u));width:0}
+.rail .line{position:absolute;left:0;top:calc(30*var(--u));bottom:0;width:1.5px;background:rgba(255,255,255,.8)}
+.rail .top{position:absolute;left:0;top:0;transform:translateX(-50%);font-size:calc(17*var(--u));font-weight:600;letter-spacing:.04em}
+.rail .word{position:absolute;left:0;top:calc(178*var(--u));transform:translate(-50%,-50%) rotate(-90deg);font-size:calc(14*var(--u));font-weight:600;letter-spacing:.2em;background:transparent;padding:0 calc(8*var(--u));white-space:nowrap}
+.rail .word::before{content:"";position:absolute;inset:0 -1px;background:transparent}
+.rail .gap{position:absolute;left:-2px;width:5px;top:calc(130*var(--u));height:calc(100*var(--u))}
+.rail .dot{position:absolute;left:0;top:calc(267*var(--u));width:calc(16*var(--u));height:calc(16*var(--u));border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 calc(4*var(--u)) rgba(185,172,216,.55),0 0 calc(16*var(--u)) rgba(255,255,255,.8)}
+.rail .lab{position:absolute;right:calc(26*var(--u));top:calc(267*var(--u));transform:translateY(-50%);height:calc(24*var(--u));overflow:hidden;text-align:right}
+.rail .lab span{display:block;font-size:calc(19*var(--u));font-weight:600;white-space:nowrap;line-height:calc(24*var(--u));transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.rail .lab span.small{font-size:calc(12*var(--u));letter-spacing:.2em}
+.rail .stat{position:absolute;right:calc(24*var(--u));top:calc(330*var(--u));text-align:right;font-size:calc(22*var(--u));font-family:var(--serif);opacity:0;transform:translateX(calc(10*var(--u)));transition:opacity .5s,transform .5s}
+.rail .stat small{display:block;font-family:var(--sans);font-size:calc(10*var(--u));letter-spacing:.24em;margin-top:calc(3*var(--u))}
+.rail .stat.show{opacity:1;transform:none}
+
+/* level counter (bottom-left) */
+.counter{position:absolute;left:calc(64*var(--u));bottom:calc(16*var(--u));line-height:1}
+.counter .sm{font-size:calc(14*var(--u));letter-spacing:.2em;font-weight:500;height:calc(17*var(--u));overflow:hidden;position:relative}
+.counter .big{display:flex;align-items:flex-end;gap:calc(12*var(--u));height:0;overflow:hidden;opacity:0;transition:height .55s cubic-bezier(.2,.8,.2,1),opacity .45s,margin .55s}
+.counter.big-on .big{height:calc(42*var(--u));opacity:1;margin-top:calc(8*var(--u))}
+.counter .bigword{font-size:calc(34*var(--u));font-weight:300;letter-spacing:.06em}
+.counter .num{position:relative;height:calc(42*var(--u));width:calc(62*var(--u));overflow:hidden;font-size:calc(40*var(--u));font-weight:400}
+.counter .num span,.counter .sm span{position:absolute;left:0;bottom:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s}
+.counter .sm span{top:0;bottom:auto;white-space:nowrap}
+
+/* info caption bottom-right */
+.info{position:absolute;right:calc(130*var(--u));bottom:calc(36*var(--u));font-size:calc(12*var(--u));letter-spacing:.22em;font-weight:600;display:flex;align-items:center;gap:calc(10*var(--u));opacity:0;transition:opacity .5s}
+.info svg{width:calc(10*var(--u));height:calc(14*var(--u));stroke:#fff;fill:none;stroke-width:2}
+.info.show{opacity:1}
+/* progress dashes */
+.dashes{position:absolute;left:50%;bottom:calc(40*var(--u));transform:translateX(-50%);display:flex;gap:calc(8*var(--u));opacity:0;transition:opacity .5s}
+.dashes i{width:calc(26*var(--u));height:2px;background:rgba(255,255,255,.35);transition:background .4s,width .4s}
+.dashes i.on{background:#fff;width:calc(40*var(--u))}
+.dashes.show{opacity:1}
+
+/* scene tags */
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .45s}
+.tag.show{opacity:1}
+.tag span{background:rgba(22,32,66,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);padding:calc(6*var(--u)) calc(11*var(--u));font-size:calc(11*var(--u));letter-spacing:.2em;font-weight:600;white-space:nowrap;transform:translateY(calc(8*var(--u))) scale(.92);transition:transform .5s cubic-bezier(.2,.9,.25,1.25)}
+.tag.show span{transform:none}
+.tag i{width:1px;background:rgba(255,255,255,.8);height:0;transition:height .45s .1s cubic-bezier(.2,.8,.2,1)}
+.tag.show i{height:calc(44*var(--u))}
+.tag b{width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:#fff;box-shadow:0 0 calc(8*var(--u)) rgba(255,255,255,.9);transform:scale(0);transition:transform .35s .3s}
+.tag.show b{transform:scale(1)}
+
+/* caption + timeline */
+.resi{position:absolute;left:50%;bottom:calc(66*var(--u));transform:translateX(-50%);font-size:calc(12*var(--u));letter-spacing:.24em;font-weight:600;opacity:0;transition:opacity .5s;white-space:nowrap}
+.resi.show{opacity:1}
+.tl{position:absolute;left:calc(330*var(--u));right:calc(400*var(--u));bottom:calc(30*var(--u));height:calc(30*var(--u));opacity:0;transition:opacity .5s}
+.tl.show{opacity:1}
+.tl .ln{position:absolute;left:0;right:0;top:calc(9*var(--u));height:1px;background:rgba(255,255,255,.55)}
+.tl .tk{position:absolute;top:calc(5*var(--u));width:1px;height:calc(9*var(--u));background:rgba(255,255,255,.7)}
+.tl .tt{position:absolute;top:calc(17*var(--u));transform:translateX(-50%);font-size:calc(10*var(--u));letter-spacing:.1em;opacity:.8}
+.tl .scrub{position:absolute;top:calc(9*var(--u));width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:var(--lav);transform:translate(-50%,-50%);box-shadow:0 0 calc(10*var(--u)) rgba(185,172,216,.9)}
+.tl .now{position:absolute;bottom:calc(22*var(--u));transform:translateX(-50%);font-size:calc(11*var(--u));letter-spacing:.14em;font-weight:600;white-space:nowrap}
+
+/* finale */
+.fin{position:absolute;left:calc(62*var(--u));top:calc(128*var(--u))}
+.fin .h1{white-space:normal;line-height:1.0}
+.fin p{font-size:calc(15*var(--u));margin-top:calc(16*var(--u));color:rgba(255,255,255,.9);max-width:calc(460*var(--u));line-height:1.55}
+.fin .pv{display:inline-block;margin-top:calc(14*var(--u));font-size:calc(12*var(--u));letter-spacing:.24em;font-weight:600;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:calc(5*var(--u))}
+.fcta{position:absolute;right:calc(124*var(--u));bottom:calc(22*var(--u));display:flex;gap:calc(12*var(--u))}
+.fcta a{height:calc(48*var(--u));padding:0 calc(26*var(--u));display:flex;align-items:center;font-size:calc(13*var(--u));letter-spacing:.22em;font-weight:600}
+.fcta .solid{background:var(--lav);color:#1f2f5c}
+.fcta .ghost{border:1.5px solid rgba(255,255,255,.85)}
+.fx{opacity:0;filter:blur(10px);transform:translateY(calc(26*var(--u)));transition:opacity .7s cubic-bezier(.2,.8,.2,1),filter .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.fin-on .fx{opacity:1;filter:blur(0);transform:none}
+.fin-on .fx:nth-child(2){transition-delay:.08s}.fin-on .fx:nth-child(3){transition-delay:.16s}.fin-on .fx:nth-child(4){transition-delay:.24s}
+.fin-on .fcta.fx{transition-delay:.32s}
+.fin,.fcta{pointer-events:none}.fin-on .fin a,.fin-on .fcta a{pointer-events:auto}
+
+/* load entrance */
+.ld{opacity:0}
+.ready .ld{opacity:1}
+
+/* small screens */
+@media (max-width:820px), (orientation:portrait) and (max-width:1024px){
+  :root{--m:min(calc(100vw / 390), calc(100vh / 760))}
+  .util{display:none}
+  nav.main{top:calc(18*var(--m));left:calc(20*var(--m));right:calc(20*var(--m));height:calc(44*var(--m))}
+  .brand{align-items:flex-start}
+  .brand b{font-size:calc(21*var(--m))}
+  .brand small{font-size:calc(9*var(--m));margin-top:calc(6*var(--m));padding-left:.15em}
+  .links{display:none}
+  .book{right:calc(42*var(--m));top:calc(7*var(--m));width:auto;height:calc(32*var(--m));padding:0 calc(10*var(--m));font-size:calc(9*var(--m));letter-spacing:.14em;white-space:nowrap}
+  .burger{top:calc(11*var(--m));width:calc(24*var(--m));height:calc(20*var(--m))}
+  .burger i{height:2px}
+  .hero,.fin{left:calc(20*var(--m));right:calc(20*var(--m));top:calc(92*var(--m))}
+  .eyebrow{font-size:calc(19*var(--m))}
+  .h1{font-size:calc(46*var(--m));white-space:normal;line-height:1.02}
+  .fin p{font-size:calc(13*var(--m));max-width:none;margin-top:calc(10*var(--m))}
+  .fin .pv{font-size:calc(11*var(--m))}
+  .dots{display:none}
+  .explore{right:auto;left:calc(20*var(--m));bottom:auto;top:calc(232*var(--m));width:calc(214*var(--m));height:calc(42*var(--m));font-size:calc(11*var(--m))}
+  .round{right:calc(20*var(--m));bottom:calc(20*var(--m));width:calc(46*var(--m));height:calc(46*var(--m));gap:calc(4*var(--m))}
+  .round i{width:calc(16*var(--m))}
+  .rail{right:calc(24*var(--m));top:auto;bottom:calc(150*var(--m));height:calc(300*var(--m))}
+  .rail .top{font-size:calc(13*var(--m))}
+  .rail .line{top:calc(22*var(--m))}
+  .rail .word{top:calc(100*var(--m));font-size:calc(11*var(--m))}
+  .rail .dot{top:calc(180*var(--m));width:calc(12*var(--m));height:calc(12*var(--m))}
+  .rail .lab{top:calc(180*var(--m));right:calc(18*var(--m));height:calc(20*var(--m))}
+  .rail .lab span{font-size:calc(14*var(--m));line-height:calc(20*var(--m))}
+  .rail .lab span.small{font-size:calc(10*var(--m))}
+  .rail .stat{top:calc(220*var(--m));font-size:calc(17*var(--m))}
+  .rail .stat small{font-size:calc(9*var(--m))}
+  .counter{left:calc(20*var(--m));bottom:calc(20*var(--m))}
+  .counter .sm{font-size:calc(11*var(--m));height:calc(14*var(--m))}
+  .counter.big-on .big{height:calc(32*var(--m));margin-top:calc(6*var(--m))}
+  .counter .bigword{font-size:calc(24*var(--m))}
+  .counter .num{height:calc(32*var(--m));width:calc(46*var(--m));font-size:calc(30*var(--m))}
+  .info{right:calc(20*var(--m));bottom:calc(80*var(--m));font-size:calc(10*var(--m));gap:calc(6*var(--m))}
+  .info svg{width:calc(8*var(--m));height:calc(11*var(--m))}
+  .dashes{bottom:calc(132*var(--m))}
+  .dashes i{width:calc(18*var(--m))}.dashes i.on{width:calc(28*var(--m))}
+  .tag span{font-size:calc(9*var(--m));padding:calc(5*var(--m)) calc(8*var(--m))}
+  .tag.show i{height:calc(30*var(--m))}
+  .tag b{width:calc(6*var(--m));height:calc(6*var(--m))}
+  .resi{bottom:calc(188*var(--m));font-size:calc(10*var(--m))}
+  .tl{left:calc(20*var(--m));right:calc(20*var(--m));bottom:calc(116*var(--m));height:calc(30*var(--m))}
+  .tl .tt{font-size:calc(9*var(--m))}
+  .tl .now{font-size:calc(10*var(--m))}
+  .fcta{right:auto;left:calc(20*var(--m));bottom:auto;top:calc(330*var(--m));flex-wrap:wrap}
+  .fcta a{height:calc(40*var(--m));padding:0 calc(14*var(--m));font-size:calc(10*var(--m))}
+  #trace{width:calc(3*var(--m));margin-left:calc(-1.5*var(--m))}
+}
+
+/* IVP content additions, in the template's own style/motion language */
+.hero-sub{font-size:calc(15*var(--u));margin-top:calc(18*var(--u));color:rgba(255,255,255,.92);max-width:calc(560*var(--u));line-height:1.55}
+.hero-sub b{color:var(--lav);font-weight:700}
+.dots button{width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:rgba(232,231,238,.55);padding:0;transition:background .4s,transform .4s}
+.dots button.on{background:#fff;transform:scale(1.35)}
+#ui{transition:opacity .5s}
+body.in-content #ui{opacity:0;pointer-events:none!important}
+body.in-content #ui a,body.in-content #ui button{pointer-events:none!important}
+#details{position:relative;z-index:6;background:linear-gradient(180deg,#1d2f57 0%,#24396b 34%,#1d2f57 100%);color:#fff}
+.sec{max-width:1280px;margin:0 auto;padding:110px 64px 30px}
+.sec .eyebrow{color:var(--lav)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.2vw,72px);line-height:1.02;margin-top:10px}
+.sec .lede{font-size:16px;line-height:1.65;color:rgba(255,255,255,.9);max-width:680px;margin-top:20px}
+.rv{opacity:0;filter:blur(10px);transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),filter .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;filter:blur(0);transform:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{border:1px solid rgba(255,255,255,.35);background:rgba(22,32,66,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:28px 26px}
+.card .no{font-size:11px;letter-spacing:.24em;font-weight:600;color:var(--lav)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:14px 0 10px}
+.card p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.88)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.plate{border:1px solid rgba(255,255,255,.35);background:rgba(22,32,66,.45);padding:38px 34px}
+.plate.solid{background:var(--lav);color:#1f2f5c;border-color:var(--lav)}
+.plate .tag2{font-size:11px;letter-spacing:.24em;font-weight:600}
+.plate .amt{font-family:var(--serif);font-size:clamp(40px,4.6vw,64px);line-height:1.05;margin:16px 0 14px;white-space:nowrap}
+.plate p{font-size:15px;line-height:1.65;max-width:440px}
+.plate.solid p{color:rgba(31,47,92,.88)}
+.plate a{display:inline-flex;align-items:center;height:48px;padding:0 26px;margin-top:26px;font-size:13px;letter-spacing:.22em;font-weight:600;border:1.5px solid rgba(255,255,255,.85)}
+.plate.solid a{background:#1f2f5c;color:#fff;border-color:#1f2f5c}
+.steps{margin-top:44px;border-top:1px solid rgba(255,255,255,.35)}
+.step{display:grid;grid-template-columns:110px 1fr 1.4fr;gap:28px;align-items:baseline;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.step .no{font-size:11px;letter-spacing:.24em;font-weight:600;color:var(--lav)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15}
+.step p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.88)}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.spec{margin-top:34px;border-top:1px solid rgba(255,255,255,.35)}
+.spec div{display:flex;justify-content:space-between;gap:28px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:14px}
+.spec dt{letter-spacing:.2em;font-size:11px;font-weight:600;color:var(--lav);text-transform:uppercase;padding-top:3px;white-space:nowrap}
+.spec dd{text-align:right;line-height:1.55}
+.faq{margin-top:44px;border-top:1px solid rgba(255,255,255,.35)}
+.faq details{border-bottom:1px solid rgba(255,255,255,.35)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font-family:var(--serif);font-size:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--lav);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.88);max-width:760px;padding:0 0 26px}
+.final{padding-bottom:110px;text-align:left}
+.final .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.final .row a{height:48px;padding:0 26px;display:inline-flex;align-items:center;font-size:13px;letter-spacing:.22em;font-weight:600}
+.final .solid{background:var(--lav);color:#1f2f5c}
+.final .ghost{border:1.5px solid rgba(255,255,255,.85)}
+footer{border-top:1px solid rgba(255,255,255,.35);background:#162242}
+.foot{max-width:1280px;margin:0 auto;padding:44px 64px 54px;display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;font-size:13px;line-height:1.7;color:rgba(255,255,255,.85)}
+.foot b{font-family:var(--serif);font-weight:400;font-size:26px;color:#fff;display:block;letter-spacing:.01em}
+.foot small{letter-spacing:.42em;font-size:10px;font-weight:500}
+.foot nav{display:flex;gap:28px;flex-wrap:wrap;font-weight:500}
+@media (max-width:820px), (orientation:portrait) and (max-width:1024px){
+  .hero-sub{font-size:calc(13*var(--m));margin-top:calc(12*var(--m));max-width:calc(320*var(--m))}
+  .sec{padding:72px 20px 10px}
+  .grid,.vs,.split{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:8px}
+  .spec div{flex-direction:column;gap:6px}.spec dd{text-align:left}
+  .foot{padding:36px 20px 44px}
+  .final{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;filter:none;transform:none}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" data-k="0"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152412_901ef06a-c597-4535-8085-8ac8a08beb68.png&w=2400&q=85"></div>
+  <div class="layer" data-k="1"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152503_26bcfbd7-42a8-4f87-86dd-382db13582c7.png&w=2400&q=85"></div>
+  <div class="layer" data-k="2"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152602_97a67783-cae7-4c36-b3ae-458e4c6949a0.png&w=2400&q=85"></div>
+  <div class="layer" data-k="3"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152505_d2b56638-548d-4a55-8c4b-aac2d9bdf57e.png&w=2400&q=85"></div>
+  <div class="layer" data-k="4"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_155001_c4056915-14ea-4636-9e7e-05c4fbf296a9.png&w=2400&q=85"></div>
+  <div class="layer" data-k="5"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152652_cbe78d90-364b-4c1e-869a-817819435823.png&w=2400&q=85"></div>
+  <div class="layer" data-k="6"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152510_24a549a4-c8ef-4000-88b8-059e24f5d0ed.png&w=2400&q=85"></div>
+  <canvas id="flight"></canvas>
+  <div id="trace"></div>
+  <div id="shade"></div>
+</div>
+
+<div id="ui">
+  <div class="util ld"><span>Arifa Innovation &amp; Incubation Council</span>
+    <div class="ic">
+      <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+      <svg viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 18c1-4 4-6 7-6s6 2 7 6"/></svg>
+      <span class="lang"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c3 3 3 13 0 16M10 2c-3 3-3 13 0 16"/></svg>EN<svg viewBox="0 0 20 20" style="width:calc(10*var(--u))"><path d="M4 7l6 6 6-6"/></svg></span>
+    </div>
+  </div>
+  <nav class="main ld">
+    <a class="brand" href="#top" data-t="0"><b>AIIC</b><small>INNOVATION VOUCHER</small></a>
+    <div class="links"><a class="on" href="#covers">Covers</a><a href="#vouchers">Vouchers</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+    <a class="book" href="/apply">APPLY NOW</a>
+    <button class="burger" id="burger" aria-label="Program details"><i></i><i></i><i></i></button>
+  </nav>
+
+  <div class="hero" id="hero"><div class="ld" id="heroIn">
+    <div class="eyebrow">Innovation Voucher Program</div>
+    <h1 class="h1">RISE WITH A VOUCHER.</h1>
+    <p class="hero-sub">Voucher funding from the Arifa Innovation &amp; Incubation Council for prototype-stage work — <b>Voucher A · INR 3,00,000</b> and <b>Voucher B · INR 7,00,000</b>. Scroll to climb through the program.</p>
+  </div></div>
+  <div class="dots" id="dots"><button type="button" class="on" data-t="0" aria-label="Intro"></button><button type="button" data-t="5" aria-label="Vouchers"></button><button type="button" data-t="9.5" aria-label="Apply"></button></div>
+  <a class="explore" id="explore" href="/apply">APPLY NOW</a>
+
+  <div class="rail ld" id="rail">
+    <div class="top">02</div><div class="line"></div>
+    <div class="word" id="railWord">LEVEL</div>
+    <div class="dot"></div>
+    <div class="lab" id="railLab"></div>
+    <div class="stat" id="stat">INR 3,00,000<small>VOUCHER A</small></div>
+  </div>
+
+  <div class="counter ld" id="counter">
+    <div class="sm" id="cSm"></div>
+    <div class="big"><span class="bigword" id="cWord">THE IDEA</span><span class="num" id="cNum"></span></div>
+  </div>
+  <div class="info" id="info"><svg viewBox="0 0 10 14"><path d="M8 1L2 7l6 6"/></svg><span id="infoT">SIX COST CATEGORIES</span></div>
+  <div class="dashes" id="dashes"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="resi" id="resi">VOUCHER B — INR 7,00,000</div>
+  <div class="tl" id="tl"><div class="ln"></div><div class="scrub" id="scrub"></div><div class="now" id="now"></div></div>
+
+  <div id="tags">
+    <div class="tag" data-k="1" data-u=".305" data-v=".70" data-in="2.15" data-out="2.62"><span>R&amp;D &amp; DESIGN</span><i></i><b></b></div>
+    <div class="tag" data-k="1" data-u=".74" data-v=".66" data-in="2.25" data-out="2.62"><span>RAW MATERIALS</span><i></i><b></b></div>
+    <div class="tag" data-k="2" data-u=".14" data-v=".62" data-in="3.72" data-out="4.32"><span>FABRICATION</span><i></i><b></b></div>
+    <div class="tag" data-k="2" data-u=".50" data-v=".62" data-in="3.86" data-out="4.32"><span>IPR &amp; PATENTS</span><i></i><b></b></div>
+    <div class="tag" data-k="2" data-u=".85" data-v=".70" data-in="4.0" data-out="4.32"><span>TESTING &amp; CERTIFICATION</span><i></i><b></b></div>
+    <div class="tag" data-k="3" data-u=".55" data-v=".42" data-in="5.8" data-out="6.45"><span>VOUCHER A · INR 3,00,000</span><i></i><b></b></div>
+    <div class="tag" data-k="4" data-u=".55" data-v=".40" data-in="7.52" data-out="8.0"><span>VOUCHER B · INR 7,00,000</span><i></i><b></b></div>
+    <div class="tag" data-k="5" data-u=".38" data-v=".80" data-in="8.72" data-out="9.02"><span>APPLY ONLINE</span><i></i><b></b></div>
+    <div class="tag" data-k="5" data-u=".84" data-v=".62" data-in="8.8" data-out="9.02"><span>PITCH IN PERSON</span><i></i><b></b></div>
+  </div>
+
+  <div id="finale">
+    <div class="fin">
+      <div class="eyebrow fx">Pitch Level</div>
+      <h2 class="h1 fx">BUILD IT.<br>TEST IT. PITCH IT.</h2>
+      <p class="fx">Voucher A · INR 3,00,000 and Voucher B · INR 7,00,000 for the work that gets a prototype built, tested and ready for the market.</p>
+      <a class="pv fx" href="#details">SEE PROGRAM DETAILS</a>
+    </div>
+    <div class="fcta fx"><a class="solid" href="/apply">APPLY NOW</a><a class="ghost" href="#process">HOW IT WORKS</a></div>
+  </div>
+
+  <a class="round ld" href="#details" aria-label="Program details"><i></i><i></i><i></i></a>
+</div>
+
+<div id="scroller"></div>
+
+<main id="details">
+  <section class="sec" id="covers">
+    <div class="eyebrow rv">What the voucher covers</div>
+    <h2 class="rv">Funding for the<br>hard middle of building.</h2>
+    <p class="lede rv">Choose the voucher that fits your project budget. The voucher supports the costs that stand between an idea and a market-ready product — your application budgets against these six categories.</p>
+    <div class="grid">
+      <article class="card rv"><span class="no">01</span><h3>R&amp;D and design</h3><p>Design studies, outsourcing charges, consultancy and engineering design work.</p></article>
+      <article class="card rv"><span class="no">02</span><h3>Raw materials</h3><p>Raw materials, consumables and spares for the build.</p></article>
+      <article class="card rv"><span class="no">03</span><h3>Fabrication and prototype</h3><p>Fabrication and manufacturing charges for proof of concept and prototype development.</p></article>
+      <article class="card rv"><span class="no">04</span><h3>IPR and patents</h3><p>Intellectual property rights and patent filing.</p></article>
+      <article class="card rv"><span class="no">05</span><h3>Market research, testing and certification</h3><p>Market research, testing and validation, laboratory verification and certification.</p></article>
+      <article class="card rv"><span class="no">06</span><h3>Feasibility and commercialisation</h3><p>Feasibility and material studies, commercialisation support, consulting and market-entry strategy.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="vouchers">
+    <div class="eyebrow rv">Voucher A vs B</div>
+    <h2 class="rv">Two levels.<br>Pick your height.</h2>
+    <p class="lede rv">Both vouchers budget across the same six categories above — choose the one that fits your project budget.</p>
+    <div class="vs">
+      <article class="plate rv"><span class="tag2">VOUCHER A</span><div class="amt">INR 3,00,000</div><p>For focused prototype work: design, materials and fabrication.</p><a href="/apply">APPLY FOR A</a></article>
+      <article class="plate solid rv"><span class="tag2">VOUCHER B</span><div class="amt">INR 7,00,000</div><p>For larger builds that also need testing, certification and commercialisation support.</p><a href="/apply">APPLY FOR B</a></article>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="eyebrow rv">How it works</div>
+    <h2 class="rv">Five steps,<br>level by level.</h2>
+    <div class="steps">
+      <article class="step rv"><span class="no">STEP 01</span><h3>Apply online</h3><p>Complete the application online: your project, your team, your budget across the six categories, and your presentation (PPT, PPTX or PDF, up to 15 MB).</p></article>
+      <article class="step rv"><span class="no">STEP 02</span><h3>AI / originality check</h3><p>Your application goes through an AI and originality check.</p></article>
+      <article class="step rv"><span class="no">STEP 03</span><h3>Expert rubric review</h3><p>Experts review your application against a rubric.</p></article>
+      <article class="step rv"><span class="no">STEP 04</span><h3>Manager decision</h3><p>The incubation manager takes the decision on your application. If anything needs attention, we will email you.</p></article>
+      <article class="step rv"><span class="no">STEP 05</span><h3>Pitch in person</h3><p>If your application is approved, prepare a pitch and present it in person at the incubation center: Arifa Knowledge, Esanur, Keelaiyur, Tamil Nadu 611103. After the pitch, we take you through the next steps of the IVP procedure.</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="split">
+      <div><div class="eyebrow rv">About AIIC</div><h2 class="rv">Who we are,<br>and why IVP.</h2></div>
+      <div>
+        <p class="lede rv" style="margin-top:6px">The Arifa Innovation &amp; Incubation Council (AIIC) is the incubation council that helps innovators develop their ideas into products and ventures, with mentoring, incubation support and a path from prototype to market.</p>
+        <p class="lede rv">We offer the Innovation Voucher Program because good ideas often stall for want of a relatively small amount of money at exactly the prototype stage. A voucher lets a team buy materials, fabricate and test a prototype, protect its intellectual property and check the market — the evidence a young venture needs to take its next step.</p>
+        <dl class="spec rv">
+          <div><dt>Program</dt><dd>Innovation Voucher Program (IVP)</dd></div>
+          <div><dt>Vouchers</dt><dd>A — INR 3,00,000 · B — INR 7,00,000</dd></div>
+          <div><dt>Application</dt><dd>Online, with presentation up to 15 MB</dd></div>
+          <div><dt>Pitch</dt><dd>In person, if your application is approved</dd></div>
+          <div><dt>Incubation center</dt><dd>Arifa Knowledge, Esanur, Keelaiyur, Tamil Nadu 611103</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="eyebrow rv">FAQ</div>
+    <h2 class="rv">Before you climb.</h2>
+    <div class="faq rv">
+      <details><summary>What are the two vouchers?</summary><p>Voucher A is INR 3,00,000, for focused prototype work such as design, materials and fabrication. Voucher B is INR 7,00,000, for larger builds that also need testing, certification and commercialisation support. Choose the voucher that fits your project budget.</p></details>
+      <details><summary>What can the voucher pay for?</summary><p>Six categories: R&amp;D and design; raw materials; fabrication and prototype; IPR and patents; market research, testing and certification; and feasibility and commercialisation. Your application budgets against these categories.</p></details>
+      <details><summary>How do I apply?</summary><p>Apply online with your project, your team, your budget across the six categories, and your presentation (PPT, PPTX or PDF, up to 15 MB).</p></details>
+      <details><summary>What happens after I apply?</summary><p>Your application goes through an AI / originality check and an expert rubric review, then the incubation manager takes the decision. If anything needs attention, we will email you.</p></details>
+      <details><summary>Where is the pitch?</summary><p>If your application is approved, you pitch in person at the incubation center: Arifa Knowledge, Esanur, Keelaiyur, Tamil Nadu 611103. After the pitch, we take you through the next steps of the IVP procedure.</p></details>
+    </div>
+  </section>
+
+  <section class="sec final" id="apply">
+    <div class="eyebrow rv">Pitch level</div>
+    <h2 class="rv">Ready to apply<br>for a voucher?</h2>
+    <p class="lede rv">Tell us about your project, your team and your budget, and attach your presentation. Voucher A · INR 3,00,000 — Voucher B · INR 7,00,000.</p>
+    <div class="row rv"><a class="solid" href="/apply">APPLY NOW</a><a class="ghost" href="#process">HOW IT WORKS</a></div>
+  </section>
+  <footer>
+    <div class="foot">
+      <div><b>AIIC</b><small>INNOVATION VOUCHER</small><p style="margin-top:16px">Arifa Innovation &amp; Incubation Council<br>Arifa Knowledge, Esanur, Keelaiyur,<br>Tamil Nadu 611103</p></div>
+      <nav><a href="#covers">Covers</a><a href="#vouchers">Vouchers</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="/apply">Apply</a></nav>
+    </div>
+  </footer>
+</main>
+
+
+<script>
+(()=>{
+const T_END=10;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// layer keys: [t, opacity, scale, panX(frac of vw), panY(frac of vh)] — eased between keys
+const K={
+ 0:[[0,1,1,0,0],[1.2,1,1.0,0,0],[1.8,1,1.38,0,-.19],[2.05,0,1.5,0,-.25]],
+ 1:[[1.7,0,1.22,0,.1],[2.05,1,1.1,0,-.02],[2.6,1,1.3,0,-.066],[3.2,1,1.8,0,-.40],[3.45,0,2.1,0,-.46]],
+ 2:[[3.15,0,1.0,0,0],[3.45,1,1.03,0,0],[4.3,1,1.12,0,0],[4.68,0,1.45,0,.22]],
+ 3:[[4.45,0,1.4,0,-.2],[4.78,1,1.3,0,-.15],[5.9,1,1.04,0,0],[6.6,1,1.08,0,0],[7.0,0,1.12,0,0]],
+ 4:[[6.45,0,1.06,0,0],[7.0,1,1.08,0,0],[8.0,1,1.14,0,0],[8.5,0,1.45,0,.22]],
+ 5:[[8.2,0,1.45,0,-.22],[8.55,1,1.25,0,-.12],[9.0,1,1.05,0,0],[9.3,0,1.06,0,0]],
+ 6:[[9.0,0,1.1,0,0],[9.3,1,1.05,0,0],[10,1,1.0,0,0]]
+};
+const IMG_AR=2688/1520;const FU={6:.7};
+const layers=[...document.querySelectorAll('.layer')];
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function sample(keys,t){
+  if(t<=keys[0][0])return keys[0].slice(1).map((v,i)=>i===0?(keys[0][0]===0?v:0):v);
+  const last=keys[keys.length-1];
+  if(t>=last[0])return last.slice(1).map((v,i)=>i===0?(last[0]>=T_END?v:0):v);
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]&&t<=b[0]){const e=ease((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*e);}}
+}
+const state={};
+// ---------- MAGI-2 flight clips: scroll-scrubbed from a decoded JPEG frame cache (WebCodecs worker)
+const CLIP_URLS=["https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261213_161927_b2a810dd-1463-4edd-bed7-b5499cc5327b.mp4","https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261213_161930_d5746f74-e791-4735-910d-44fa2992512e.mp4","https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261213_161933_f4aacb64-d042-490f-bf60-94f1864eed2a.mp4","https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261213_161937_40a0f2b6-9401-430f-86c1-5dffd58d9c66.mp4","https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261213_161940_0dd76633-2a94-49d9-abfc-fe0b5823d9f6.mp4"];
+const cv=document.getElementById('flight'),cx=cv.getContext('2d');
+const SMALL=()=>Math.min(innerWidth,innerHeight)<820;
+// clip spans on the 10 s reference timeline; between spans the page holds on the clip's last frame
+const SPANS=[[1.2,2.3],[2.45,3.7],[4.3,5.75],[6.45,7.5],[8.0,8.7]];
+// which still/keyframe a hold shows (for tags pinned to the scene)
+function videoAt(t){
+  if(t<SPANS[0][0])return null;                 // hero: crisp K0 still
+  for(let c=0;c<SPANS.length;c++){const [a,b]=SPANS[c];const nx=c+1<SPANS.length?SPANS[c+1][0]:9.3;
+    if(t>=a&&t<b)return {c,p:(t-a)/(b-a)};
+    if(t>=b&&t<nx)return {c,p:1};}
+  return null;
+}
+const ENC_SRC=`onmessage=async e=>{const {i,bmp,cw,ch}=e.data;const oc=new OffscreenCanvas(cw,ch),x=oc.getContext('2d');x.drawImage(bmp,0,0,cw,ch);bmp.close();postMessage({i,blob:await oc.convertToBlob({type:'image/jpeg',quality:.88})});};`;
+const WORKER_SRC=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const ENC_SRC=${JSON.stringify(ENC_SRC)};
+onmessage=async e=>{const {url,cw,ch}=e.data;try{
+ const encURL=URL.createObjectURL(new Blob([ENC_SRC],{type:'text/javascript'}));const encs=Array.from({length:3},()=>new Worker(encURL));let out=0;
+ encs.forEach(w=>w.onmessage=m=>{out--;postMessage(m.data)});
+ const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();buf.fileStart=0;
+ const mp4=MP4Box.createFile();let track=null;const samples=[];
+ mp4.onReady=info=>{track=info.videoTracks[0];mp4.setExtractionOptions(track.id,null,{nbSamples:100000});mp4.start()};
+ mp4.onSamples=(id,u,s)=>{for(const x of s)samples.push(x)};mp4.appendBuffer(buf);mp4.flush();
+ const trak=mp4.getTrackById(track.id);const entry=trak.mdia.minf.stbl.stsd.entries[0];const box=entry.avcC||entry.hvcC;
+ const ds=new DataStream(undefined,0,DataStream.BIG_ENDIAN);box.write(ds);const desc=new Uint8Array(ds.buffer,8);
+ postMessage({total:samples.length});
+ let n=0;const pend=[];
+ const dec=new VideoDecoder({output:f=>{const i=n++;out++;pend.push(createImageBitmap(f).then(b=>{f.close();encs[i%3].postMessage({i,bmp:b,cw,ch},[b])}))},error:err=>postMessage({err:String(err)})});
+ dec.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:desc});
+ const wait=()=>new Promise(r=>setTimeout(r,4));
+ for(const s of samples){while(out>16||dec.decodeQueueSize>6)await wait();dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:s.cts*1e6/s.timescale,duration:s.duration*1e6/s.timescale,data:s.data}))}
+ await dec.flush();await Promise.all(pend);while(out>0)await wait();dec.close();encs.forEach(w=>w.terminate());postMessage({done:true,n});
+}catch(err){postMessage({err:String(err)})}};`;
+const clips=CLIP_URLS.map(()=>({slots:[],avail:0,total:0,done:false}));window.__clips=clips;
+function loadClip(c){return new Promise(res=>{
+  if(!('VideoDecoder' in window)){res();return}
+  const w=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));const C=clips[c];
+  const cw=SMALL()?1280:1600,ch=SMALL()?720:900;
+  w.onmessage=e=>{const m=e.data;if(m.total)C.total=m.total;
+    if(m.blob){C.slots[m.i]=m.blob;while(C.slots[C.avail])C.avail++;}
+    if(m.done||m.err){C.done=true;if(m.err)console.warn('clip',c,m.err);w.terminate();res()}};
+  w.postMessage({url:CLIP_URLS[c],cw,ch});})}
+// two decoders at a time, in ride order
+(async()=>{if(!CLIP_URLS.length)return;await Promise.all([loadClip(0),loadClip(1)]);await Promise.all([loadClip(2),loadClip(3)]);await loadClip(4)})();
+// bitmap LRU with look-ahead around the shown frame
+const bmp=new Map();let inflight=0,wantList=[];const CACHE=SMALL()?40:70;
+const keyOf=(c,i)=>c*1000+i;
+function startDecode(k){const c=Math.floor(k/1000),i=k%1000;const e={b:null};bmp.set(k,e);inflight++;
+  createImageBitmap(clips[c].slots[i]).then(b=>{inflight--;if(bmp.get(k)===e)e.b=b;else b.close();pump()},()=>{inflight--;bmp.delete(k);pump()});
+  while(bmp.size>CACHE){const o=bmp.keys().next().value,v=bmp.get(o);if(v.b&&v.b!==lastB)v.b.close();bmp.delete(o)}}
+function pump(){for(const k of wantList){if(inflight>=6)break;const c=Math.floor(k/1000),i=k%1000;if(i<clips[c].avail&&!bmp.has(k))startDecode(k)}}
+function want(list){wantList=list;for(let j=list.length-1;j>=0;j--){const e=bmp.get(list[j]);if(e){bmp.delete(list[j]);bmp.set(list[j],e)}}pump()}
+let lastB=null,drawnKey='',flightOn=false;
+// returns true when the canvas covers the stage
+function drawFlight(t,tTo){
+  const v=videoAt(t);window.__flOk=true;
+  const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawnKey=''}
+  if(!v){cv.style.opacity='0';flightOn=false;return false}
+  const C=clips[v.c];const n=C.total||100;
+  if(!C.avail){cv.style.opacity='0';flightOn=false;return false}
+  const f=Math.min(n-1,v.p*(n-1)),i=Math.min(C.avail-1,Math.round(f));
+  // look-ahead toward where the scroll is heading
+  const vt=videoAt(tTo)||v;const list=[];
+  const tf=vt.c===v.c?Math.round(Math.min(n-1,vt.p*(n-1))):(vt.c>v.c?n-1:0);const dir=tf>=i?1:-1;
+  for(let k=0;k<=Math.abs(tf-i)+12&&list.length<CACHE-10;k++){const q=i+dir*k;if(q>=0&&q<C.avail)list.push(keyOf(v.c,q))}
+  if(vt.c!==v.c&&clips[vt.c].avail){const tc=clips[vt.c];for(let k=0;k<8;k++){const q=vt.c>v.c?k:tc.avail-1-k;if(q>=0&&q<tc.avail)list.push(keyOf(vt.c,q))}}
+  want(list);
+  let e=bmp.get(keyOf(v.c,i)),B=e&&e.b;window.__flOk=!!B;
+  if(!B){for(let d=1;d<6&&!B;d++){for(const q of [i-d,i+d]){const x=bmp.get(keyOf(v.c,q));if(x&&x.b){B=x.b;break}}}}
+  if(!B)B=lastB;if(!B){cv.style.opacity='0';flightOn=false;return false}
+  // dissolve to the night finale
+  const fade=t<9.0?1:Math.max(0,1-(t-9.0)/0.3);
+  cv.style.opacity=fade.toFixed(3);flightOn=fade>=1;
+  const dk=W+'x'+H;if(B===lastB&&drawnKey===dk)return flightOn;
+  const s=Math.max(W/B.width,H/B.height),dw=B.width*s,dh=B.height*s;
+  cx.drawImage(B,(W-dw)/2,(H-dh)/2,dw,dh);lastB=B;drawnKey=dk;
+  return flightOn;
+}
+
+// map image-normalised (u,v) of layer k to screen px
+function mapPoint(k,u,v){
+  const W=innerWidth,H=innerHeight,s=(flightOn&&k!=6)?{o:1,sc:1,px:0,py:0}:state[k];
+  let iw,ih; if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}
+  const x0=(W-iw)/2+u*iw, y0=(H-ih)/2+v*ih;
+  return [W/2+(x0-W/2)*s.sc+s.px*W, H/2+(y0-H/2)*s.sc+s.py*H, s.o];
+}
+// ---------- UI refs
+const $=id=>document.getElementById(id);
+const hero=$('hero'),dots=$('dots'),explore=$('explore');
+const counter=$('counter'),cSm=$('cSm'),cNum=$('cNum'),cWord=$('cWord');
+const info=$('info'),infoT=$('infoT'),dashes=$('dashes'),dashI=[...dashes.children];
+const resi=$('resi'),tl=$('tl'),scrub=$('scrub'),now=$('now');
+const railLab=$('railLab'),stat=$('stat'),finale=$('finale'),trace=$('trace');
+const tags=[...document.querySelectorAll('.tag')];
+// timeline ticks
+const TICKS=['APPLY','CHECK','REVIEW','PITCH'];
+TICKS.forEach((s,i)=>{const p=i/(TICKS.length-1)*100;tl.insertAdjacentHTML('beforeend',`<div class="tk" style="left:${p}%"></div><div class="tt" style="left:${p}%">${s}</div>`)});
+
+// rolling text slot
+function roller(el){let cur=null,span=null;return (txt,up=true,cls='')=>{
+  if(txt===cur)return;cur=txt;const n=document.createElement('span');n.textContent=txt;if(cls)n.className=cls;
+  n.style.transform=`translateY(${up?100:-100}%)`;n.style.opacity='0';el.appendChild(n);
+  if(span){const o=span;o.style.transform=`translateY(${up?-100:100}%)`;o.style.opacity='0';setTimeout(()=>o.remove(),320)}
+  span=n;requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transform='';n.style.opacity='1'}));}}
+const rollSm=roller(cSm),rollNum=roller(cNum),rollLab=roller(railLab);
+
+function levelAt(t){
+  if(t<1.7)return null;
+  if(t<3.4)return 1;
+  if(t<4.35)return 2;
+  if(t<5.6)return 3;
+  if(t<6.9)return 4;
+  if(t<8.3)return 5;
+  return 6;
+}
+const pad=n=>String(n).padStart(2,'0');
+let lastT=-1, lastLevel=null, introAt=null;
+function render(t){
+  const W=innerWidth,H=innerHeight;
+  // scene layers
+  for(const L of layers){const k=L.dataset.k;let [o,sc,px,py]=sample(K[k],t);{let iw,ih;if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}if(FU[k]!==undefined&&iw*sc>W*1.3)px+=(.5-(W/H<.6?FU[k]:.645))*iw*sc/W;const mx=Math.max(0,(iw*sc-W)/2/W),my=Math.max(0,(ih*sc-H)/2/H);px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));}state[k]={o,sc,px,py};
+    L.style.opacity=o.toFixed(3);L.style.transform=`translate(${(px*W).toFixed(1)}px,${(py*H).toFixed(1)}px) scale(${sc.toFixed(4)})`;L.style.visibility=o>0.001?'visible':'hidden';}
+  drawFlight(t,target);
+  // hero text fade/blur/drift (1.2 -> 1.65)
+  const hk=Math.min(1,Math.max(0,(t-1.2)/0.45));
+  const ik=introAt===null?0:(RM?1:Math.min(1,Math.max(0,(performance.now()-introAt-450)/900)));const ie=1-Math.pow(1-ik,3);
+  for(const el of [hero,dots,explore]){el.style.opacity=(el===hero?(1-hk):(1-hk)*ie).toFixed(3);el.style.filter=hk>0?`blur(${(8*hk).toFixed(2)}px)`:'none';el.style.transform=`translateY(${(-30*hk+(el===hero?0:(1-ie)*16)).toFixed(1)}px)`;el.style.pointerEvents=hk>.5?'none':''}
+  // level counter
+  const lv=levelAt(t);
+  rollSm(t<8.1?'VOUCHER JOURNEY':'PITCH LEVEL', t>=lastT);
+  counter.classList.toggle('big-on',t>=1.7);
+  cWord.textContent=lv===null?'THE IDEA':'LEVEL';
+  if(lv===null)rollNum('', t>=lastT); else rollNum(pad(lv), (lastLevel===null||lv>=lastLevel));
+  if(lv===null){cWord.textContent='THE IDEA';cNum.style.display="none"}else{cNum.style.display=""}
+  lastLevel=lv;
+  // bottom info caption
+  info.classList.toggle('show',t>=1.7&&t<9.25);
+  infoT.textContent=t<5.5?'SIX COST CATEGORIES':'INR 3,00,000 · INR 7,00,000';
+  // progress dashes
+  dashes.classList.toggle('show',t>=1.7&&t<5.55);
+  const st=t<3.3?0:t<4.35?1:t<6.6?2:t<8.1?3:4;dashI.forEach((d,i)=>d.classList.toggle('on',i===st));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===(t<3.3?0:t<8.3?1:2)));
+  // rail label
+  const lab=t<1.7?['01','']:t<3.4?['COVERS','small']:t<4.35?['BENEFITS','small']:t<5.6?['VOUCHER A','small']:t<6.9?['VOUCHER B','small']:t<8.3?['PROCESS','small']:t<9.25?['PITCH','small']:['APPLY','small'];
+  rollLab(lab[0],t>=lastT,lab[1]);
+  stat.classList.toggle('show',t>=4.75&&t<5.6);
+  // caption + timeline
+  resi.classList.toggle('show',t>=5.6&&t<8.1);
+  tl.classList.toggle('show',t>=5.6&&t<9.25);
+  const f=Math.min(1,Math.max(0,(t-5.6)/(9.25-5.6)));scrub.style.left=(f*100)+'%';now.style.left=(f*100)+'%';
+  now.textContent=t<7.0?'APPLY ONLINE':t<8.2?'EXPERT REVIEW':'PITCH IN PERSON';
+  // scene tags pinned to the image
+  for(const g of tags){const k=g.dataset.k;const [x,y,o]=mapPoint(k,+g.dataset.u,+g.dataset.v);
+    const hw=g.offsetWidth/2+8;g.style.left=Math.min(W-hw,Math.max(hw,x)).toFixed(1)+'px';g.style.top=y.toFixed(1)+'px';g.classList.toggle('show',t>=+g.dataset.in&&t<+g.dataset.out&&o>.4);}
+  // finale
+  finale.classList.toggle('fin-on',t>=9.25);
+  // light trace up the tower edge (9.5 -> 10)
+  const tk=Math.min(1,Math.max(0,(t-9.5)/0.5));
+  if(state[6].o>0){const [x1,y1]=mapPoint(6,.7715,.875),[,y2]=mapPoint(6,.7715,.17);
+    trace.style.left=x1+'px';trace.style.top=y2+'px';trace.style.height=(y1-y2)+'px';
+    trace.style.transform=`scaleY(${ease(tk).toFixed(4)})`;trace.style.opacity=tk>0?Math.min(1,tk*3).toFixed(3):'0';}
+  else trace.style.opacity='0';
+  lastT=t;
+}
+// scroll -> timeline with damped follow
+let target=0,cur=0;
+const maxScroll=()=>document.getElementById('scroller').offsetHeight-innerHeight;
+function readScroll(){target=Math.min(T_END,Math.max(0,scrollY/(maxScroll()*0.96)*T_END))}
+addEventListener('scroll',readScroll,{passive:true});
+function sizeImgs(){const W=innerWidth,H=innerHeight;let iw,ih;if(W/H>IMG_AR){iw=W;ih=W/IMG_AR}else{ih=H;iw=H*IMG_AR}const st=document.getElementById('stage').style;st.setProperty('--iw',Math.ceil(iw)+'px');st.setProperty('--ih',Math.ceil(ih)+'px')}
+sizeImgs();addEventListener('resize',()=>{sizeImgs();readScroll();render(cur)});
+readScroll();cur=target;
+function loop(){cur+=(target-cur)*(RM?1:0.085);if(Math.abs(target-cur)<0.0005)cur=target;render(cur);requestAnimationFrame(loop)}
+render(cur);requestAnimationFrame(loop);
+window.__setT=v=>{cur=target=v;render(v)};window.__redraw=()=>render(cur);window.__cur=()=>cur;
+// load entrance (once): nav drops, headline rises with blur, UI fades in
+const go=()=>{if(document.body.classList.contains('ready'))return;document.body.classList.add('ready');introAt=performance.now();if(RM)return;
+  const seq=[['.util',0,-14],['nav.main',.05,-14],['#heroIn',.18,28],['#rail',.35,0],['#counter',.55,16],['.round',.6,16]];
+  for(const [s,d,y] of seq){const el=document.querySelector(s);if(!el)continue;el.animate([{opacity:0,transform:`translateY(${y}px)`,filter:y>20?'blur(10px)':'blur(0)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1000,delay:d*1000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}};
+const imgs=[...document.querySelectorAll('.layer img')].slice(0,1);
+Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]).then(go);
+setTimeout(go,4000);
+// IVP additions: side dot nav, content reveal, fixed UI yields to content sections
+const journeyY=t=>t/T_END*(maxScroll()*0.96);
+document.querySelectorAll('[data-t]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();scrollTo({top:journeyY(+el.dataset.t),behavior:RM?'auto':'smooth'})}));
+const burger=document.getElementById('burger');
+if(burger)burger.addEventListener('click',()=>document.getElementById('details').scrollIntoView({behavior:RM?'auto':'smooth'}));
+const details=document.getElementById('details');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{document.body.classList.toggle('in-content',scrollY>details.offsetTop-innerHeight*0.55)},{passive:true});
+})();
+</script>
+</body>
+</html>

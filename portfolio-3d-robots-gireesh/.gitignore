@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local tooling / logs
+node_modules/
+*.log
+.vercel
+
+# Added for safe GitHub release
+.venv/
+dist/
+build/
+.next/
+.nuxt/
+_site/
+.env
+.env.*
+!.env.example
+/*.zip

@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Anandram
+N:;Anandram;;;
+TITLE:Cybersecurity Student & Cloud Engineer
+ORG:Arifa Tech
+EMAIL;TYPE=INTERNET:hello@anandram.me
+URL:https://arenredd.github.io/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/anandram-mohan/
+X-SOCIALPROFILE;TYPE=github:https://github.com/ArenRedd
+ADR;TYPE=WORK:;;;Chennai;;;India
+NOTE:Cybersecurity student and cloud engineer specializing in secure-by-des
+ ign cloud architecture\, security guardrails\, and automated incident resp
+ onse on AWS. Founder of Arifa Cyber Corps.
+END:VCARD

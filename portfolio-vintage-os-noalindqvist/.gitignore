@@ -1,0 +1,15 @@
+.vercel
+
+# Added for safe GitHub release
+node_modules/
+.venv/
+dist/
+build/
+.next/
+.nuxt/
+_site/
+.env
+.env.*
+!.env.example
+.DS_Store
+/*.zip

@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Innovation Voucher Program application — Arifa Innovation &amp; Incubation Council.">
+<title>Apply — Innovation Voucher Program | Arifa Innovation &amp; Incubation Council</title>
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#000;--text:#fff;--text-dim:rgba(255,255,255,.62);--text-dimmer:rgba(255,255,255,.42);
+--line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.26);
+--fill-ghost:rgba(255,255,255,.05);--fill-solid:rgba(255,255,255,.10);
+--gutter:clamp(20px,5vw,100px);--ease-premium:cubic-bezier(.16,1,.3,1);
+--font-display:"Sora","Helvetica Neue",Helvetica,Arial,sans-serif;
+--font-mono:"JetBrains Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:var(--font-display)}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;width:100%;height:100vh;height:100svh;min-height:640px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+@media (max-height:640px){.hero{min-height:100svh}}
+.hero__media{position:absolute;inset:0;z-index:-1;background:#000}
+.hero__media video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero__scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+background:linear-gradient(to right,transparent 0%,transparent 45%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.72) 100%),
+linear-gradient(to bottom,rgba(0,0,0,.55) 0%,transparent 22%,transparent 78%,rgba(0,0,0,.65) 100%)}
+.nav{position:relative;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:32px;
+padding:clamp(20px,2.4vw,34px) var(--gutter);padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+.logo{font-weight:200;font-size:clamp(20px,1.75vw,30px);letter-spacing:.16em;line-height:1}
+.nav__right{display:flex;align-items:center;gap:clamp(24px,3.2vw,62px)}
+.nav__links{display:flex;gap:clamp(20px,2.8vw,56px);list-style:none}
+.nav__links a,.cta{font-family:var(--font-mono);font-weight:400;font-size:clamp(11px,.78vw,14px);letter-spacing:.18em;text-transform:uppercase}
+.nav__links a{transition:color .25s ease}
+.nav__links a:hover{color:var(--text-dim)}
+.cta{padding:clamp(12px,1vw,17px) clamp(20px,1.8vw,32px);border:1px solid var(--line-strong);transition:background .25s ease,border-color .25s ease}
+.cta:hover{background:var(--fill-ghost);border-color:rgba(255,255,255,.5)}
+.toggle{display:none;position:relative;width:44px;height:44px;background:none;border:0;cursor:pointer;color:#fff}
+.toggle span{position:absolute;left:50%;width:22px;height:1px;background:#fff;transform:translateX(-50%);transition:transform .45s var(--ease-premium),opacity .25s ease,top .45s var(--ease-premium)}
+.toggle span:nth-child(1){top:16px}.toggle span:nth-child(2){top:22px}.toggle span:nth-child(3){top:28px}
+.toggle[aria-expanded=true] span:nth-child(1){top:22px;transform:translateX(-50%) rotate(45deg)}
+.toggle[aria-expanded=true] span:nth-child(2){opacity:0;transform:translateX(-50%) scaleX(0)}
+.toggle[aria-expanded=true] span:nth-child(3){top:22px;transform:translateX(-50%) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:50;background:rgba(4,4,6,.94);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+clip-path:circle(3% at calc(100% - 42px) 42px);opacity:0;pointer-events:none;transition:clip-path .7s var(--ease-premium),opacity .45s ease}
+.mmenu.open{clip-path:circle(150% at calc(100% - 42px) 42px);opacity:1;pointer-events:auto}
+.mmenu a{font-family:var(--font-mono);font-weight:400;text-transform:uppercase;font-size:clamp(20px,5.5vw,28px);letter-spacing:.14em;
+opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .5s var(--ease-premium)}
+.mmenu a.mcta{font-size:clamp(14px,4vw,18px);letter-spacing:.22em;padding:16px 40px;border:1px solid var(--line-strong);margin-top:12px}
+.mmenu.open a{opacity:1;transform:none;transition-delay:calc(180ms + var(--i)*70ms)}
+.hero__body{display:flex;align-items:center;justify-content:flex-end;padding:0 var(--gutter);min-height:0;overflow-y:auto}
+.panel{width:min(34vw,620px);min-width:380px;display:flex;flex-direction:column;align-items:flex-start}
+.chip{font-family:var(--font-mono);font-weight:400;font-size:clamp(11px,.72vw,14px);letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.09);padding:clamp(9px,.8vw,14px) clamp(14px,1.1vw,20px);line-height:1}
+h1{font-weight:200;font-size:clamp(54px,6.2vw,118px);letter-spacing:.03em;line-height:.95;margin-top:clamp(28px,3vw,52px)}
+.tag{font-family:var(--font-mono);font-weight:300;text-transform:uppercase;font-size:clamp(11px,.94vw,17px);letter-spacing:.14em;color:var(--text-dim);margin-top:clamp(14px,1.4vw,24px);line-height:1.4}
+form{margin-top:clamp(38px,4.6vw,82px);display:flex;flex-direction:column;gap:clamp(14px,1.3vw,22px);width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:0 2px clamp(12px,1.1vw,18px);font-family:var(--font-display);font-weight:300;font-size:clamp(16px,.95vw,18px);color:#fff;width:100%;transition:border-color .25s ease}
+input::placeholder{color:var(--text-dim)}
+input:focus{outline:none;border-bottom-color:rgba(255,255,255,.85)}
+input:focus::placeholder{color:var(--text-dimmer)}
+.btn{width:100%;border:0;border-radius:0;cursor:pointer;padding:clamp(17px,1.6vw,27px) 20px;font-family:var(--font-mono);font-weight:400;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(11px,.78vw,14px);transition:background .25s ease,color .25s ease}
+.btn--ghost{background:var(--fill-ghost);color:var(--text-dimmer)}
+.btn--ghost:hover{background:rgba(255,255,255,.09);color:#fff}
+.btn--solid{background:var(--fill-solid);color:#fff}
+.btn--solid:hover{background:rgba(255,255,255,.17)}
+.ref{align-self:center;font-family:var(--font-mono);font-weight:400;text-transform:uppercase;font-size:clamp(11px,.74vw,14px);letter-spacing:.18em;margin-top:clamp(26px,2.6vw,46px);transition:color .25s ease}
+.ref:hover{color:var(--text-dim);text-decoration:underline;text-underline-offset:4px}
+.legal{border-top:1px solid var(--line);padding:clamp(18px,1.7vw,30px) var(--gutter);padding-bottom:max(clamp(18px,1.7vw,30px),env(safe-area-inset-bottom));text-align:center;font-weight:300;font-size:clamp(12px,.82vw,16px);color:var(--text-dim);line-height:1.5}
+.legal a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .25s ease}
+.legal a:hover{color:var(--text-dim)}
+:is(.btn,.cta,.toggle,.ref,input,.mmenu a):focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:3px}
+@media (max-width:1100px){.panel{width:min(70vw,520px);min-width:0}}
+@media (max-width:900px){.nav__links,.nav__right>.cta{display:none}.toggle{display:block}}
+@media (max-width:720px){
+.hero__scrim{background:linear-gradient(to bottom,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.75) 100%)}
+.hero__body{justify-content:center}
+.panel{width:100%}
+}
+@media (max-width:380px){h1{font-size:clamp(44px,15vw,64px)}}
+@media (max-height:640px){
+.nav{padding-top:14px;padding-bottom:14px}
+h1{font-size:clamp(36px,7vw,64px);margin-top:16px}
+form{margin-top:22px;gap:10px}
+.btn{padding:12px 20px}
+.legal{font-size:11px;padding-top:12px;padding-bottom:12px}
+.mmenu{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+.hero__media video{display:none}
+.hero__media{background:#000 url("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260806_132328_5f9029c8-218f-4489-82b6-29ff2849920e.png") center/cover no-repeat}
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ── IVP flow additions: template tokens/motion only ──
+   Colours, fonts, fills and lines are the template's own variables;
+   step entrance reuses the mobile-menu link pattern
+   (opacity 0 / translateY(16px) -> in, .5s var(--ease-premium),
+   70ms stagger); hovers keep the template's .25s ease. */
+.panel{margin-block:auto;padding-block:clamp(20px,3vw,36px)}
+form.ivp{margin-top:0;gap:0}
+.step[hidden],.drop[hidden],.filechip[hidden],.err[hidden]{display:none!important}
+@keyframes stepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.step:not([hidden])>*{animation:stepIn .5s var(--ease-premium) both}
+.step:not([hidden])>*:nth-child(2){animation-delay:70ms}
+.step:not([hidden])>*:nth-child(3){animation-delay:140ms}
+.step:not([hidden])>*:nth-child(4){animation-delay:210ms}
+.step:not([hidden])>*:nth-child(5){animation-delay:280ms}
+.step:not([hidden])>*:nth-child(6){animation-delay:350ms}
+.progresswrap{margin-bottom:clamp(24px,3vw,40px)}
+.progressrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.progresslabel{font-family:var(--font-mono);font-weight:400;font-size:clamp(11px,.74vw,14px);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.navbtns{display:flex;gap:8px}
+.navbtn{width:44px;height:44px;background:var(--fill-ghost);border:1px solid var(--line-strong);color:#fff;font-size:18px;line-height:1;cursor:pointer;transition:background .25s ease,border-color .25s ease,opacity .25s ease}
+.navbtn:hover{background:var(--fill-solid);border-color:rgba(255,255,255,.5)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.progress{height:2px;background:var(--line)}
+.progressfill{height:100%;width:0;background:#fff;transition:width .7s var(--ease-premium)}
+.welcome-actions{margin-top:clamp(38px,4.6vw,82px);display:flex;flex-direction:column;gap:clamp(14px,1.3vw,22px);width:100%}
+.lede{font-weight:300;font-size:clamp(16px,1.05vw,19px);line-height:1.65;color:var(--text-dim);margin-top:clamp(20px,2vw,30px)}
+.hint{font-family:var(--font-mono);font-weight:300;font-size:clamp(11px,.74vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dimmer)}
+.welcome-actions .hint{text-align:center}
+.pitchline{align-self:center;text-align:center;font-family:var(--font-mono);font-weight:300;text-transform:uppercase;font-size:clamp(11px,.74vw,14px);letter-spacing:.18em;color:var(--text-dim);line-height:1.7;margin-top:clamp(26px,2.6vw,46px)}
+.qmeta{display:inline-block}
+.q{display:block;font-weight:200;font-size:clamp(32px,3.4vw,56px);letter-spacing:.02em;line-height:1.05;margin-top:clamp(22px,2.4vw,38px)}
+.qdesc{font-weight:300;font-size:clamp(15px,.95vw,17px);line-height:1.6;color:var(--text-dim);margin-top:clamp(12px,1.2vw,18px)}
+.fld{margin-top:clamp(28px,3vw,44px)}
+textarea.fld{background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:0 2px clamp(12px,1.1vw,18px);font-family:var(--font-display);font-weight:300;font-size:clamp(16px,.95vw,18px);line-height:1.6;color:#fff;width:100%;min-height:150px;resize:vertical;transition:border-color .25s ease}
+textarea.fld::placeholder{color:var(--text-dim)}
+textarea.fld:focus{outline:none;border-bottom-color:rgba(255,255,255,.85)}
+input[type=date],input[type=number]{color-scheme:dark}
+.wordcount{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dimmer);margin-top:10px;text-align:right}
+.wordcount.ok{color:#fff}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(30px,3.4vw,50px)}
+.actions .btn{width:auto;padding-left:clamp(28px,2.6vw,44px);padding-right:clamp(28px,2.6vw,44px)}
+.step>.err{animation:none!important}
+.err{margin-top:20px;padding:14px 16px;background:var(--fill-solid);border:1px solid var(--line-strong);font-weight:300;font-size:15px;line-height:1.5}
+@keyframes ivpshake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.shake{animation:ivpshake .45s var(--ease-premium)}
+.choices{display:flex;flex-direction:column;gap:clamp(12px,1.2vw,18px);margin-top:clamp(28px,3vw,44px)}
+.choice{position:relative;display:flex;align-items:center;gap:16px;padding:clamp(16px,1.6vw,24px);border:1px solid var(--line-strong);background:var(--fill-ghost);cursor:pointer;transition:background .25s ease,border-color .25s ease}
+.choice:hover{background:var(--fill-solid);border-color:rgba(255,255,255,.5)}
+.choice.on{background:var(--fill-solid);border-color:#fff}
+.choice input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.choicekey{flex:none;width:32px;height:32px;border:1px solid var(--line-strong);display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em}
+.choice.on .choicekey{background:#fff;color:#000;border-color:#fff}
+.choice strong{font-weight:300;font-size:clamp(16px,1.05vw,19px);letter-spacing:.02em}
+.choice small{display:block;font-weight:300;font-size:14px;line-height:1.55;color:var(--text-dim);margin-top:4px}
+.upload{position:relative;margin-top:clamp(28px,3vw,44px)}
+.filein{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(26px,3vw,40px) 16px;border:1px dashed var(--line-strong);background:var(--fill-ghost);cursor:pointer;text-align:center;font-family:var(--font-mono);font-weight:300;text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--text-dim);transition:background .25s ease,border-color .25s ease,color .25s ease}
+.drop:hover,.drop.drag{background:var(--fill-solid);border-color:#fff;color:#fff}
+.dropicon{font-size:22px;line-height:1}
+.drop strong{font-weight:400;color:#fff}
+.drop small{letter-spacing:.14em;color:var(--text-dimmer)}
+.upload:focus-within .drop{outline:1px solid rgba(255,255,255,.7);outline-offset:3px}
+.filechip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px solid var(--line-strong);background:var(--fill-solid);font-weight:300;font-size:16px;overflow-wrap:anywhere}
+.fileremove{flex:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:6px}
+.teamcount{display:flex;align-items:center;gap:18px;margin-top:clamp(26px,3vw,40px)}
+.teamcount label{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.teamcount input{width:90px}
+.teamrow{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:16px;align-items:end;margin-top:22px}
+.memberno{font-family:var(--font-mono);font-weight:300;font-size:13px;letter-spacing:.14em;color:var(--text-dimmer);padding-bottom:16px}
+.teamfield label{display:block;font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.rowremove{background:none;border:0;color:var(--text-dim);font-size:22px;cursor:pointer;line-height:1;padding:6px 2px 14px;transition:color .25s ease}
+.rowremove:hover{color:#fff}
+.addrow{margin-top:26px;background:var(--fill-ghost);border:1px solid var(--line-strong);color:#fff;cursor:pointer;padding:14px 24px;font-family:var(--font-mono);font-weight:400;text-transform:uppercase;letter-spacing:.2em;font-size:12px;transition:background .25s ease,border-color .25s ease}
+.addrow:hover{background:var(--fill-solid);border-color:rgba(255,255,255,.5)}
+.budgetrows{margin-top:clamp(20px,2.4vw,34px)}
+.budgetrow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.budgetrow label{font-weight:300;font-size:16px;line-height:1.45}
+.money{display:flex;align-items:baseline;gap:10px;flex:none}
+.money .cur{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.18em;color:var(--text-dimmer)}
+.money input{width:150px;text-align:right}
+.meter{margin-top:26px}
+.meterhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.meterhead p{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.meterhead .total{font-family:var(--font-display);font-weight:200;font-size:clamp(24px,2vw,34px);letter-spacing:.02em;color:#fff;text-transform:none}
+.metertrack{height:2px;background:var(--line);margin-top:12px}
+.meterfill{height:100%;width:0;background:#fff;transition:width .7s var(--ease-premium)}
+.meterticks{display:flex;justify-content:space-between;gap:16px;font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dimmer);margin-top:10px}
+.meternote{font-weight:300;font-size:14px;color:var(--text-dim);margin-top:8px}
+.summary{margin-top:clamp(24px,2.6vw,38px)}
+.summary>div{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.summary dt{flex:none;min-width:118px;font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.summary dd{flex:1;font-weight:300;font-size:16px;overflow-wrap:anywhere}
+.editbtn{background:none;border:0;color:var(--text-dim);cursor:pointer;font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 0;transition:color .25s ease}
+.editbtn:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.choice:focus-within{outline:1px solid rgba(255,255,255,.7);outline-offset:3px}
+:is(textarea,.choice,.navbtn,.editbtn,.addrow,.rowremove,.fileremove):focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:3px}
+@media (max-width:560px){
+.teamrow{grid-template-columns:auto 1fr auto}
+.teamfield.discipline{grid-column:2}
+.budgetrow{flex-direction:column;align-items:stretch;gap:8px}
+.money input{width:100%}
+.summary dt{min-width:92px}
+.actions .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero__media">
+    <video autoplay muted loop playsinline preload="auto" poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260806_132328_5f9029c8-218f-4489-82b6-29ff2849920e.png" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260806_133255_956f653f-5d80-4b06-abd5-0f46c98b60fa.mp4"></video>
+  </div>
+  <div class="hero__scrim"></div>
+  <header class="nav">
+    <a class="logo" href="#" data-home aria-label="Arifa Innovation and Incubation Council — Innovation Voucher Program">AIIC·IVP</a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="#" data-voucher-start="A">Voucher A</a></li><li><a href="#" data-voucher-start="B">Voucher B</a></li><li><a href="#" data-home>Pitch · Esanur</a></li><li><a href="#" data-start>28 questions</a></li>
+      </ul>
+      <a class="cta" href="#" data-start>Start application</a>
+      <button class="toggle" id="toggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mmenu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" inert>
+    <a href="#" style="--i:0" data-voucher-start="A">Voucher A</a><a href="#" style="--i:1" data-voucher-start="B">Voucher B</a><a href="#" style="--i:2" data-home>Pitch · Esanur</a><a href="#" style="--i:3" data-start>28 questions</a><a class="mcta" href="#" style="--i:4" data-start>Start application</a>
+  </div>
+  <main class="hero__body">
+    <div class="panel">
+      <div class="progresswrap">
+        <div class="progressrow">
+          <span class="progresslabel" id="progress-label" aria-hidden="true">0% completed</span>
+          <div class="navbtns">
+            <button type="button" class="navbtn" id="nav-prev" aria-label="Previous question" disabled>⌃</button>
+            <button type="button" class="navbtn" id="nav-next" aria-label="Next question">⌄</button>
+          </div>
+        </div>
+        <div class="progress" id="progress-bar" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progressfill" id="progress-fill"></div>
+        </div>
+      </div>
+      <p class="sr" id="live-region" aria-live="polite"></p>
+      <form class="ivp" id="ivp-form" action="#" method="post" novalidate>
+      <section class="step" data-step data-validate="none" aria-labelledby="welcome-title">
+        <span class="chip">[ Innovation Voucher Program ]</span>
+        <h1 id="welcome-title">Apply</h1>
+        <p class="tag">Arifa Innovation &amp; Incubation Council</p>
+        <p class="lede">Tell us about your project, your team and your budget — one question at a time.
+        Voucher A is INR 3,00,000 and Voucher B is INR 7,00,000. The problem statement and proposed
+        solution must each be at least 80 words, written in your own words.</p>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn--ghost" data-voucher-start="A">Voucher A · INR 3,00,000</button>
+          <button type="button" class="btn btn--solid" data-voucher-start="B">Voucher B · INR 7,00,000</button>
+          <span class="hint">Choose a voucher to start — or press Enter</span>
+        </div>
+        <a class="ref" href="#" data-next>Start without choosing</a>
+        <p class="pitchline">In-person pitch · Arifa Knowledge, Esanur,<br>Keelaiyur, Tamil Nadu 611103</p>
+        <p class="err" role="alert" aria-live="assertive" hidden></p>
+      </section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 01 of 28 ]</span><label class="q" for="applicant_name">What&#x27;s your name?</label><p class="qdesc">Your full name — this is who the decision email is addressed to.</p><input class="fld" id="applicant_name" name="applicant_name" type="text" placeholder="Type your answer here..." autocomplete="name"><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="email" hidden><span class="chip qmeta">[ Question 02 of 28 ]</span><label class="q" for="applicant_email">What&#x27;s your email?</label><p class="qdesc">We email the manager’s decision to this address, so double-check it.</p><input class="fld" id="applicant_email" name="applicant_email" type="email" placeholder="name@example.com" autocomplete="email"><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="phone" hidden><span class="chip qmeta">[ Question 03 of 28 ]</span><label class="q" for="applicant_phone">And your phone number?</label><p class="qdesc">A number we can reach you on about your application.</p><input class="fld" id="applicant_phone" name="applicant_phone" type="tel" placeholder="+91 ..." autocomplete="tel"><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="choice" hidden><span class="chip qmeta">[ Question 04 of 28 ]</span><p class="q" id="q-4">Which voucher are you applying for?</p><p class="qdesc">Choose the voucher that fits your project budget.</p><div class="choices" role="radiogroup" aria-labelledby="q-4"><label class="choice"><input type="radio" name="voucher" value="A"><span class="choicekey" aria-hidden="true">A</span><span><strong>Voucher A — INR 3,00,000</strong><small>For focused prototype work: design, materials and fabrication.</small></span></label><label class="choice"><input type="radio" name="voucher" value="B"><span class="choicekey" aria-hidden="true">B</span><span><strong>Voucher B — INR 7,00,000</strong><small>For larger builds that also need testing, certification and commercialisation support.</small></span></label></div><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 05 of 28 ]</span><label class="q" for="incubation_center">Which incubation center are you with?</label><p class="qdesc">Name of the incubation center for this project.</p><input class="fld" id="incubation_center" name="incubation_center" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="optional" hidden><span class="chip qmeta">[ Question 06 of 28 ]</span><label class="q" for="mentor_name">Who is your mentor?</label><p class="qdesc">Optional — your faculty or industry mentor, if you have one.</p><input class="fld" id="mentor_name" name="mentor_name" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span><button type="button" class="btn btn--ghost" data-skip>Skip</button></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="file" data-file-max-mb="10" data-file-exts=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden><span class="chip qmeta">[ Question 07 of 28 ]</span><label class="q" for="consent_letter">Attach your Knowledge Partner consent letter</label><p class="qdesc">Signed PDF, DOC, DOCX, JPG or PNG. Maximum 10 MB.</p>
+      <div class="upload" data-upload>
+        <input class="filein" id="consent_letter" name="consent_letter" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        <label class="drop" for="consent_letter"><span class="dropicon" aria-hidden="true">↑</span>
+        <span><strong>Choose file</strong> or drag here</span><small>Size limit 10 MB</small></label>
+        <div class="filechip" hidden><span class="filename">No file selected</span>
+        <button type="button" class="fileremove" data-remove-file aria-label="Remove consent letter file">×</button></div>
+      </div><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 08 of 28 ]</span><label class="q" for="project_title">What&#x27;s your project called?</label><p class="qdesc">Your project title — concise and descriptive.</p><input class="fld" id="project_title" name="project_title" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 09 of 28 ]</span><label class="q" for="product_name">And the product name?</label><p class="qdesc">The working brand or product name.</p><input class="fld" id="product_name" name="product_name" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 10 of 28 ]</span><label class="q" for="innovation_type">What type of innovation is it?</label><p class="qdesc">For example: Product, Process, Service, Business Model, Deep Tech / Hardware, Software / AI.</p><input class="fld" id="innovation_type" name="innovation_type" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 11 of 28 ]</span><label class="q" for="sector">Which sector is it in?</label><p class="qdesc">Your primary sector.</p><input class="fld" id="sector" name="sector" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 12 of 28 ]</span><label class="q" for="sub_sector">And the sub sector?</label><p class="qdesc">For example: Precision Irrigation, Diagnostic Imaging.</p><input class="fld" id="sub_sector" name="sub_sector" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="choice" hidden><span class="chip qmeta">[ Question 13 of 28 ]</span><p class="q" id="q-13">Is it a new invention, or an upgrade?</p><p class="qdesc">Is it an invention or an upgrade to an existing product or service?</p><div class="choices" role="radiogroup" aria-labelledby="q-13"><label class="choice"><input type="radio" name="invention_or_upgrade" value="New invention"><span class="choicekey" aria-hidden="true">A</span><span><strong>New invention</strong></span></label><label class="choice"><input type="radio" name="invention_or_upgrade" value="Upgrade to existing product/service"><span class="choicekey" aria-hidden="true">B</span><span><strong>Upgrade to existing product/service</strong></span></label></div><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="minwords" data-min-words="80" hidden><span class="chip qmeta">[ Question 14 of 28 ]</span><label class="q" for="problem_statement">What problem are you solving?</label><p class="qdesc">Problem statement — the specific gap, who faces it, and why current alternatives fall short. At least 80 words, in your own words.</p><textarea class="fld" id="problem_statement" name="problem_statement" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="problem_statement" data-min-words="80">0 words / min 80</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="minwords" data-min-words="80" hidden><span class="chip qmeta">[ Question 15 of 28 ]</span><label class="q" for="proposed_solution">What is your proposed solution?</label><p class="qdesc">Proposed solution — the core mechanism or approach behind it. At least 80 words, in your own words.</p><textarea class="fld" id="proposed_solution" name="proposed_solution" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="proposed_solution" data-min-words="80">0 words / min 80</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 16 of 28 ]</span><label class="q" for="detailed_description">Describe it in detail.</label><p class="qdesc">Detailed description of the product and services: architecture, components, workflows, deliverables and user experience.</p><textarea class="fld" id="detailed_description" name="detailed_description" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="detailed_description">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 17 of 28 ]</span><label class="q" for="scope">What is the scope of the project?</label><p class="qdesc">Scope — what is in scope for this phase, target users, and boundaries.</p><textarea class="fld" id="scope" name="scope" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="scope">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 18 of 28 ]</span><label class="q" for="need">Why is this project needed?</label><p class="qdesc">Need — market urgency, operational pain points, and evidence of demand.</p><textarea class="fld" id="need" name="need" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="need">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 19 of 28 ]</span><label class="q" for="competitive_technical_advantage">What is your competitive and technical advantage?</label><p class="qdesc">Your technical approach against existing competitors or standards.</p><textarea class="fld" id="competitive_technical_advantage" name="competitive_technical_advantage" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="competitive_technical_advantage">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 20 of 28 ]</span><label class="q" for="social_environmental_impact">What is the social and environmental impact?</label><p class="qdesc">Sustainability, energy, waste, employment or community outcomes.</p><textarea class="fld" id="social_environmental_impact" name="social_environmental_impact" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="social_environmental_impact">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 21 of 28 ]</span><label class="q" for="collaborations">Who are you collaborating with?</label><p class="qdesc">Collaborations with other companies or organisations, universities or labs — or “None at present”.</p><textarea class="fld" id="collaborations" name="collaborations" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="collaborations">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 22 of 28 ]</span><label class="q" for="tangible_benefits">What tangible benefits do you expect?</label><p class="qdesc">Quantify time saved, yield gain, error reduction, revenue or cost reductions.</p><textarea class="fld" id="tangible_benefits" name="tangible_benefits" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="tangible_benefits">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required" hidden><span class="chip qmeta">[ Question 23 of 28 ]</span><label class="q" for="price_advantage">What is the price advantage to customers?</label><p class="qdesc">Unit cost or total cost of ownership against alternatives.</p><textarea class="fld" id="price_advantage" name="price_advantage" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="price_advantage">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="team" hidden><span class="chip qmeta">[ Question 24 of 28 ]</span><label class="q" for="team_member_count">Who is on your team?</label><p class="qdesc">Number of team members, and each member&#x27;s role and discipline.</p>
+        <div class="teamcount"><label for="team_member_count">Number of team members</label>
+        <input id="team_member_count" name="team_member_count" type="number" min="1" max="50" step="1" value="1"></div>
+        <div id="team-members">
+          <div class="teamrow"><span class="memberno"><b>01</b></span>
+            <div class="teamfield"><label>Member 1 role</label><input name="team_role" type="text" placeholder="Role"></div>
+            <div class="teamfield discipline"><label>Member 1 discipline</label><input name="team_discipline" type="text" placeholder="Discipline"></div>
+            <button type="button" class="rowremove" aria-label="Remove team member">×</button></div>
+        </div>
+        <button type="button" class="addrow" id="add-team-member">+ Add team member</button><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="optional" hidden><span class="chip qmeta">[ Question 25 of 28 ]</span><label class="q" for="team_diversity_description">Anything about your team&#x27;s diversity?</label><p class="qdesc">Optional — describe the mix of skills and backgrounds in your team, and who benefits from the project.</p><textarea class="fld" id="team_diversity_description" name="team_diversity_description" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="team_diversity_description">0 words</p><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span><button type="button" class="btn btn--ghost" data-skip>Skip</button></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="budget" hidden><span class="chip qmeta">[ Question 26 of 28 ]</span><p class="q" id="q-26">How will you spend the voucher?</p><p class="qdesc">Budget in INR across six categories. Enter 0 if a category does not apply — the total is calculated for you.</p><div class="budgetrows"><div class="budgetrow"><label for="budget_rd_design">R&amp;D and design</label><span class="money"><span class="cur">INR</span><input id="budget_rd_design" name="budget_rd_design" class="milestone-cost" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_raw_materials">Raw materials</label><span class="money"><span class="cur">INR</span><input id="budget_raw_materials" name="budget_raw_materials" class="milestone-cost" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_fabrication_prototype">Fabrication and prototype</label><span class="money"><span class="cur">INR</span><input id="budget_fabrication_prototype" name="budget_fabrication_prototype" class="milestone-cost" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_ipr_patents">IPR and patents</label><span class="money"><span class="cur">INR</span><input id="budget_ipr_patents" name="budget_ipr_patents" class="milestone-cost" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_market_research_testing_certification">Market research, testing and certification</label><span class="money"><span class="cur">INR</span><input id="budget_market_research_testing_certification" name="budget_market_research_testing_certification" class="milestone-cost" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_feasibility_commercialisation">Feasibility and commercialisation</label><span class="money"><span class="cur">INR</span><input id="budget_feasibility_commercialisation" name="budget_feasibility_commercialisation" class="milestone-cost" type="number" min="0" step="1" value="0"></span></div></div>
+        <div class="meter" aria-live="polite">
+          <div class="meterhead"><p>Total</p><p class="total">INR <span id="budget-total">0</span></p></div>
+          <div class="metertrack" aria-hidden="true"><div class="meterfill" id="meter-fill"></div></div>
+          <div class="meterticks"><span>INR 0</span><span id="meter-max">Select voucher A or B</span></div>
+          <p class="meternote" id="meter-note">Choose a voucher to scale this bar.</p>
+        </div><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="date" hidden><span class="chip qmeta">[ Question 27 of 28 ]</span><label class="q" for="target_completion_date">When will it be ready?</label><p class="qdesc">Target completion date for the prototype or market-ready product.</p><input class="fld" id="target_completion_date" name="target_completion_date" type="date"><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="file" data-file-max-mb="15" data-file-exts=".ppt,.pptx,.pdf" hidden><span class="chip qmeta">[ Question 28 of 28 ]</span><label class="q" for="deck">Attach your presentation</label><p class="qdesc">PPT, PPTX or PDF. Maximum 15 MB.</p>
+      <div class="upload" data-upload>
+        <input class="filein" id="deck" name="deck" type="file" accept=".ppt,.pptx,.pdf">
+        <label class="drop" for="deck"><span class="dropicon" aria-hidden="true">↑</span>
+        <span><strong>Choose file</strong> or drag here</span><small>Size limit 15 MB</small></label>
+        <div class="filechip" hidden><span class="filename">No file selected</span>
+        <button type="button" class="fileremove" data-remove-file aria-label="Remove presentation file">×</button></div>
+      </div><div class="actions"><button type="button" class="btn btn--solid" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="none" aria-labelledby="review-title" hidden>
+        <span class="chip qmeta">[ Review ]</span>
+        <p class="q" id="review-title">Ready to submit?</p>
+        <p class="qdesc">Check the essentials below. By submitting, you confirm the details are accurate
+        and the text is your own work. Shortlisted teams pitch in person at Arifa Knowledge, Esanur,
+        Keelaiyur, Tamil Nadu 611103.</p>
+        <dl class="summary"><div><dt>Name</dt><dd data-summary="applicant_name">—</dd><button type="button" class="editbtn" data-goto-field="applicant_name">Edit</button></div><div><dt>Email</dt><dd data-summary="applicant_email">—</dd><button type="button" class="editbtn" data-goto-field="applicant_email">Edit</button></div><div><dt>Voucher</dt><dd data-summary="voucher">—</dd><button type="button" class="editbtn" data-goto-field="voucher">Edit</button></div><div><dt>Project</dt><dd data-summary="project_title">—</dd><button type="button" class="editbtn" data-goto-field="project_title">Edit</button></div><div><dt>Product</dt><dd data-summary="product_name">—</dd><button type="button" class="editbtn" data-goto-field="product_name">Edit</button></div><div><dt>Team</dt><dd data-summary="team">—</dd><button type="button" class="editbtn" data-goto-field="team_member_count">Edit</button></div><div><dt>Budget total</dt><dd data-summary="budget">—</dd><button type="button" class="editbtn" data-goto-field="budget_rd_design">Edit</button></div><div><dt>Target date</dt><dd data-summary="target_completion_date">—</dd><button type="button" class="editbtn" data-goto-field="target_completion_date">Edit</button></div><div><dt>Presentation</dt><dd data-summary="deck">—</dd><button type="button" class="editbtn" data-goto-field="deck">Edit</button></div></dl>
+        <div class="actions"><button type="submit" class="btn btn--solid" id="submit-btn">Submit</button>
+        <span class="hint">press <strong>Enter</strong> ⏎</span></div>
+        <p class="err" role="alert" aria-live="assertive" hidden></p>
+      </section>
+      </form>
+    </div>
+  </main>
+  <footer class="legal">Arifa Innovation &amp; Incubation Council — Innovation Voucher Program. Shortlisted teams pitch in person at Arifa Knowledge, Esanur, Keelaiyur, Tamil Nadu 611103.</footer>
+</section>
+<script>
+(function(){
+var t=document.getElementById('toggle'),m=document.getElementById('mobileMenu');
+function set(o){m.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');m.setAttribute('aria-hidden',!o);
+if(o)m.removeAttribute('inert');else m.setAttribute('inert','');document.body.classList.toggle('menu-open',o);}
+t.addEventListener('click',function(){var o=!m.classList.contains('open');set(o);if(!o)t.focus();});
+m.addEventListener('click',function(e){if(e.target===m||e.target.tagName==='A'){set(false);t.focus();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);t.focus();}});
+window.addEventListener('resize',function(){if(innerWidth>=901&&m.classList.contains('open'))set(false);});
+})();
+</script>
+<script>
+/* ── IVP one-question flow; step motion is the template's own
+      mobile-menu pattern (translateY(16px), .5s, 70ms stagger,
+      cubic-bezier(.16,1,.3,1)) — see .step CSS additions ── */
+(() => {
+  const form = document.getElementById('ivp-form');
+  const steps = [...form.querySelectorAll('[data-step]')];
+  const fill = document.getElementById('progress-fill');
+  const bar = document.getElementById('progress-bar');
+  const label = document.getElementById('progress-label');
+  const live = document.getElementById('live-region');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(.16, 1, .3, 1)';
+  let cur = 0;
+  const words = t => (t.trim().match(/\S+/g) || []).length;
+  const inr = n => n.toLocaleString('en-IN');
+  const voucherAmt = () => {
+    const v = form.querySelector('input[name=voucher]:checked');
+    return v ? (v.value === 'A' ? 300000 : 700000) : 0;
+  };
+
+  function show(i, focus = true) {
+    steps.forEach((s, j) => { s.hidden = j !== i; });
+    cur = i;
+    const pct = Math.round(i / (steps.length - 1) * 100);
+    fill.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', pct);
+    label.textContent = pct + '% completed';
+    document.getElementById('nav-prev').disabled = i === 0;
+    document.getElementById('nav-next').disabled = i === steps.length - 1;
+    if (i === steps.length - 1) fillSummary();
+    const q = steps[i].querySelector('.q, h1');
+    live.textContent = i === 0 ? 'Innovation Voucher Program application'
+      : i === steps.length - 1 ? 'Review your application'
+      : 'Question ' + i + ' of 28: ' + (q ? q.textContent : '');
+    const scroller = document.querySelector('.hero__body');
+    if (scroller) scroller.scrollTop = 0;
+    if (focus) {
+      const t = steps[i].querySelector('input:not([type=radio]):not([type=file]), textarea, [data-next], button[type=submit]');
+      if (t) setTimeout(() => t.focus({preventScroll: true}), reduced ? 0 : 120);
+    }
+  }
+  function fail(step, msg) {
+    const e = step.querySelector('.err');
+    e.textContent = msg; e.hidden = false;
+    if (!reduced) { step.classList.remove('shake'); void step.offsetWidth; step.classList.add('shake'); }
+    return false;
+  }
+  function validate(step) {
+    const kind = step.dataset.validate;
+    const e = step.querySelector('.err'); if (e) e.hidden = true;
+    if (kind === 'none' || kind === 'optional') return true;
+    if (kind === 'choice')
+      return step.querySelector('input[type=radio]:checked') ? true : fail(step, 'Please choose one option.');
+    if (kind === 'file') {
+      const inp = step.querySelector('input[type=file]');
+      if (!inp.files.length) return fail(step, 'Please attach the file to continue.');
+      const f = inp.files[0], max = +step.dataset.fileMaxMb * 1024 * 1024;
+      if (!step.dataset.fileExts.split(',').some(x => f.name.toLowerCase().endsWith(x)))
+        return fail(step, 'That file type is not accepted here.');
+      if (f.size > max) return fail(step, 'File is larger than ' + step.dataset.fileMaxMb + ' MB.');
+      return true;
+    }
+    if (kind === 'team') {
+      const rows = [...step.querySelectorAll('.teamrow')];
+      const count = +step.querySelector('#team_member_count').value;
+      if (!count || count < 1 || count > 50) return fail(step, 'Enter the number of team members (1–50).');
+      for (const r of rows) {
+        const [role, disc] = r.querySelectorAll('input');
+        if (!role.value.trim() || !disc.value.trim())
+          return fail(step, "Fill in every member's role and discipline.");
+      }
+      return true;
+    }
+    if (kind === 'budget') {
+      for (const inp of step.querySelectorAll('.milestone-cost'))
+        if (inp.value === '' || +inp.value < 0) return fail(step, 'Enter 0 or more in every budget category.');
+      const cap = voucherAmt(), total = budget();
+      if (cap && total > cap)
+        return fail(step, 'Budget total INR ' + inr(total) + ' is over the voucher amount INR ' + inr(cap) + '.');
+      return true;
+    }
+    const inp = step.querySelector('input, textarea');
+    const v = inp.value.trim();
+    if (!v) return fail(step, 'Please answer this question to continue.');
+    if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
+      return fail(step, 'That email address does not look complete.');
+    if (kind === 'phone' && v.replace(/\D/g, '').length < 10)
+      return fail(step, 'Enter a phone number with at least 10 digits.');
+    if (kind === 'date') {
+      const today = new Date(); today.setHours(0,0,0,0);
+      if (new Date(v + 'T00:00:00') < today) return fail(step, 'Target completion date cannot be in the past.');
+    }
+    if (kind === 'minwords' && words(v) < 80)
+      return fail(step, 'At least 80 words needed — currently ' + words(v) + '. Write it in your own words.');
+    return true;
+  }
+  function next() { if (cur < steps.length - 1 && validate(steps[cur])) show(cur + 1); }
+  function prev() { if (cur > 0) show(cur - 1); }
+
+  form.addEventListener('click', ev => {
+    if (ev.target.closest('[data-next]')) { ev.preventDefault(); next(); }
+    if (ev.target.closest('[data-skip]') && cur < steps.length - 1) show(cur + 1);
+    const gotoBtn = ev.target.closest('[data-goto-field]');
+    if (gotoBtn) {
+      const field = form.querySelector('[name="' + gotoBtn.dataset.gotoField + '"]');
+      const idx = steps.indexOf(field.closest('[data-step]'));
+      if (idx >= 0) show(idx);
+    }
+  });
+  document.getElementById('nav-prev').addEventListener('click', prev);
+  document.getElementById('nav-next').addEventListener('click', next);
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const e = steps[cur].querySelector('.err');
+    e.textContent = 'Preview — submission is disabled';
+    e.hidden = false;
+  });
+
+  /* voucher preselect from welcome buttons / nav, then start */
+  document.querySelectorAll('[data-voucher-start]').forEach(el => {
+    el.addEventListener('click', ev => {
+      ev.preventDefault();
+      const r = form.querySelector('input[name=voucher][value="' + el.dataset.voucherStart + '"]');
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change')); }
+      if (cur === 0) show(1);
+    });
+  });
+  document.querySelectorAll('[data-start]').forEach(el => {
+    el.addEventListener('click', ev => {
+      ev.preventDefault();
+      if (cur === 0) show(1);
+      else { const t = steps[cur].querySelector('input:not([type=radio]):not([type=file]), textarea, [data-next]'); if (t) t.focus(); }
+    });
+  });
+  document.querySelectorAll('[data-home]').forEach(el => {
+    el.addEventListener('click', ev => { ev.preventDefault(); show(0); });
+  });
+
+  /* choices: select + key pop + auto-advance; A/B letter keys */
+  form.querySelectorAll('.choice input[type=radio]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const step = radio.closest('[data-step]');
+      step.querySelectorAll('.choice').forEach(c => c.classList.toggle('on', c.contains(radio) && radio.checked));
+      if (!reduced && Element.prototype.animate) {
+        const mark = radio.closest('.choice').querySelector('.choicekey');
+        if (mark) mark.animate(
+          [{transform:'scale(.4)'},{transform:'scale(1.25)',offset:.6},{transform:'scale(1)'}],
+          {duration:280, easing:EASE});
+      }
+      setTimeout(() => { if (steps[cur] === step) next(); }, reduced ? 60 : 450);
+    });
+  });
+  document.addEventListener('keydown', ev => {
+    if (document.body.classList.contains('menu-open')) return;
+    const step = steps[cur];
+    const tag = (document.activeElement || {}).tagName;
+    if (ev.key === 'Enter') {
+      if (tag === 'TEXTAREA' && !(ev.ctrlKey || ev.metaKey)) return;
+      if (tag === 'BUTTON' && !document.activeElement.hasAttribute('data-next')) return;
+      if (tag === 'A') return;
+      ev.preventDefault();
+      if (cur === steps.length - 1) form.requestSubmit(); else next();
+      return;
+    }
+    if ((ev.key === 'a' || ev.key === 'b' || ev.key === 'A' || ev.key === 'B')
+        && step.dataset.validate === 'choice' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      const radios = step.querySelectorAll('input[type=radio]');
+      const r = radios[ev.key.toLowerCase() === 'a' ? 0 : 1];
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change')); }
+      else if (r) next();
+    }
+  });
+
+  /* word counts */
+  form.querySelectorAll('[data-count-for]').forEach(el => {
+    const ta = form.querySelector('[name="' + el.dataset.countFor + '"]');
+    const min = el.dataset.minWords;
+    ta.addEventListener('input', () => {
+      const n = words(ta.value);
+      el.textContent = n + ' words' + (min ? ' / min ' + min : '');
+      el.classList.toggle('ok', !!min && n >= +min);
+    });
+  });
+
+  /* uploads */
+  form.querySelectorAll('[data-upload]').forEach(up => {
+    const inp = up.querySelector('input[type=file]');
+    const drop = up.querySelector('.drop'), chip = up.querySelector('.filechip');
+    const nameEl = up.querySelector('.filename');
+    const render = () => {
+      const f = inp.files[0];
+      chip.hidden = !f; drop.hidden = !!f;
+      if (f) nameEl.textContent = f.name + ' (' + (f.size/1048576).toFixed(1) + ' MB)';
+    };
+    inp.addEventListener('change', render);
+    up.querySelector('[data-remove-file]').addEventListener('click', () => { inp.value=''; render(); });
+    ['dragover','dragenter'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', ev => {
+      if (ev.dataTransfer.files.length) { inp.files = ev.dataTransfer.files; render(); }
+    });
+  });
+
+  /* team rows */
+  const teamBox = document.getElementById('team-members');
+  const countInp = document.getElementById('team_member_count');
+  function renumber() {
+    const rows = [...teamBox.querySelectorAll('.teamrow')];
+    rows.forEach((r, i) => {
+      r.querySelector('.memberno b').textContent = String(i+1).padStart(2,'0');
+      const [roleL, discL] = r.querySelectorAll('.teamfield label');
+      roleL.textContent = 'Member ' + (i+1) + ' role';
+      discL.textContent = 'Member ' + (i+1) + ' discipline';
+    });
+    countInp.value = rows.length;
+  }
+  document.getElementById('add-team-member').addEventListener('click', () => {
+    if (teamBox.children.length >= 50) return;
+    const row = teamBox.querySelector('.teamrow').cloneNode(true);
+    row.querySelectorAll('input').forEach(i => i.value = '');
+    teamBox.appendChild(row); renumber();
+    if (!reduced && Element.prototype.animate)
+      row.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
+                  {duration:500, easing:EASE, fill:'both'});
+    row.querySelector('input').focus();
+  });
+  teamBox.addEventListener('click', ev => {
+    const btn = ev.target.closest('.rowremove');
+    if (btn && teamBox.children.length > 1) { btn.closest('.teamrow').remove(); renumber(); }
+  });
+  countInp.addEventListener('change', () => {
+    let want = Math.max(1, Math.min(50, +countInp.value || 1));
+    while (teamBox.children.length < want) document.getElementById('add-team-member').click();
+    while (teamBox.children.length > want) teamBox.lastElementChild.remove();
+    renumber();
+  });
+
+  /* budget meter */
+  function budget() {
+    let total = 0;
+    form.querySelectorAll('.milestone-cost').forEach(i => total += +i.value || 0);
+    document.getElementById('budget-total').textContent = inr(total);
+    const cap = voucherAmt();
+    document.getElementById('meter-fill').style.width = cap ? Math.min(100, total / cap * 100) + '%' : '0%';
+    document.getElementById('meter-max').textContent = cap ? 'INR ' + inr(cap) : 'Select voucher A or B';
+    document.getElementById('meter-note').textContent = !cap
+      ? 'Choose a voucher to scale this bar.'
+      : total > cap ? 'INR ' + inr(total - cap) + ' over the voucher amount.'
+      : 'INR ' + inr(cap - total) + ' of the voucher remaining.';
+    return total;
+  }
+  form.querySelectorAll('.milestone-cost').forEach(i => i.addEventListener('input', budget));
+  form.querySelectorAll('input[name=voucher]').forEach(r => r.addEventListener('change', budget));
+  budget();
+
+  function fillSummary() {
+    const val = n => { const el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    const set = (k, v) => { form.querySelector('[data-summary="' + k + '"]').textContent = v || '—'; };
+    set('applicant_name', val('applicant_name'));
+    set('applicant_email', val('applicant_email'));
+    const v = form.querySelector('input[name=voucher]:checked');
+    set('voucher', v ? 'Voucher ' + v.value + ' — INR ' + inr(voucherAmt()) : '');
+    set('project_title', val('project_title'));
+    set('product_name', val('product_name'));
+    set('team', countInp.value + ' member' + (+countInp.value === 1 ? '' : 's'));
+    set('budget', 'INR ' + inr(budget()));
+    set('target_completion_date', val('target_completion_date'));
+    const deck = form.querySelector('[name=deck]');
+    set('deck', deck.files.length ? deck.files[0].name : '');
+  }
+  show(0, false);
+})();
+</script>
+</body>
+</html>

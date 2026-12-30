@@ -1,0 +1,1 @@
+.sheet-handle{cursor:grab;touch-action:none;flex-shrink:0;height:20px;position:relative}.sheet-handle:active{cursor:grabbing}.sheet-handle:before{content:"";background:rgb(var(--ch-white) / .24);border-radius:999px;width:36px;height:4px;margin-left:-18px;position:absolute;top:8px;left:50%}

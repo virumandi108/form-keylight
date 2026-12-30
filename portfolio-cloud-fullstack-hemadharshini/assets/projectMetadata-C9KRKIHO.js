@@ -1,0 +1,1 @@
+var e={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11},t=t=>{let[n,r]=t.split(` `),i=Number(r);return new Date(Number.isFinite(i)?i:0,e[n]??0)},n=e=>!!e&&e!==`#`;export{t as n,n as t};

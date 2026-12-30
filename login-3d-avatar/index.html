@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<style>
+  :root {
+    --bg: #4f5fe0;
+    --card-bg: #ffffff;
+    --ink: #161e4a;
+    --muted: #5c6592;
+    --border: #cfd5ef;
+    --accent: #17204f;
+    --accent-hover: #243072;
+    --error: #c62828;
+    --error-bg: #ffebee;
+    --success: #1b5e20;
+    --success-bg: #e8f5e9;
+    --focus: #4f5fe0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #fff;
+  }
+
+  #stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: transparent;
+    will-change: transform;
+  }
+
+  canvas#avatar-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .card-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 24px clamp(28px, 7vw, 128px) 24px 24px;
+  }
+
+  #card {
+    pointer-events: auto;
+    position: relative;
+    width: min(370px, 44vw);
+    padding: 34px 32px 28px;
+    border-radius: 22px;
+    background: var(--card-bg);
+    color: var(--ink);
+    box-shadow:
+      0 26px 64px rgba(17, 24, 72, 0.36),
+      0 4px 14px rgba(17, 24, 72, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(22px) scale(0.92);
+    transition:
+      opacity 0.4s ease,
+      transform 0.54s cubic-bezier(0.22, 1.38, 0.36, 1),
+      visibility 0s linear 0.4s;
+  }
+
+  #card.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.32s ease,
+      transform 0.56s cubic-bezier(0.22, 1.38, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  #card.shake {
+    animation: card-shake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+  }
+
+  @keyframes card-shake {
+    0%, 100% { transform: translateX(0); }
+    16% { transform: translateX(-11px); }
+    33% { transform: translateX(10px); }
+    50% { transform: translateX(-8px); }
+    67% { transform: translateX(7px); }
+    84% { transform: translateX(-3px); }
+  }
+
+  .stagger {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #card.content-in .stagger {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 1.7rem;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    margin: 0 0 22px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .field {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.96rem;
+    color: var(--ink);
+    background: #f8f9fe;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    outline: none;
+  }
+
+  .field input::placeholder { color: #939cc4; }
+  .field input:hover { border-color: #aeb7e6; }
+  .field input:focus {
+    background: #fff;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3.5px rgba(79, 95, 224, 0.22);
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 0.97rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+  }
+
+  button[type="submit"]:hover:not(:disabled) { background: var(--accent-hover); }
+  button[type="submit"]:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+  button[type="submit"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  button[type="submit"]:disabled { opacity: 0.65; cursor: wait; }
+
+  #msg {
+    min-height: 22px;
+    margin: 14px 0 0;
+    padding: 0;
+    border-radius: 9px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    line-height: 1.38;
+  }
+
+  #msg.error {
+    padding: 9px 12px;
+    color: var(--error);
+    background: var(--error-bg);
+    border: 1px solid #f5c6cb;
+  }
+
+  #msg.success {
+    padding: 9px 12px;
+    color: var(--success);
+    background: var(--success-bg);
+    border: 1px solid #c3e6cb;
+  }
+
+  .hint {
+    margin: 14px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .hint code {
+    background: #eef0fb;
+    color: var(--ink);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 768px) {
+    .card-wrap {
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 16px max(18px, env(safe-area-inset-bottom));
+    }
+
+    #card {
+      width: min(400px, calc(100vw - 32px));
+      padding: 24px 22px 20px;
+      border-radius: 20px;
+    }
+
+    h1 { font-size: 1.45rem; }
+    .subtitle { margin-bottom: 16px; font-size: 0.86rem; }
+    .field { margin-bottom: 12px; }
+    .field input { padding: 11px 12px; }
+    .hint { margin-top: 10px; }
+  }
+
+  /* Round pill emoji switcher bar */
+  #emoji-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: rgba(18, 25, 68, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(8, 12, 42, 0.34);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #emoji-bar::-webkit-scrollbar { display: none; }
+
+  #emoji-bar button {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+
+  #emoji-bar button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px) scale(1.08);
+  }
+
+  #emoji-bar button.active,
+  #emoji-bar button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: #fff;
+    box-shadow: 0 4px 14px rgba(10, 14, 48, 0.32);
+    transform: scale(1.08);
+  }
+
+  #emoji-bar button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    #emoji-bar {
+      top: max(12px, env(safe-area-inset-top));
+      bottom: auto;
+      gap: 4px;
+      padding: 5px 6px;
+    }
+    #emoji-bar button {
+      width: 34px;
+      height: 34px;
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #card, .stagger {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+
+<main class="card-wrap">
+  <form id="card" novalidate aria-labelledby="login-title">
+    <h1 id="login-title" class="stagger">Welcome back</h1>
+    <p class="subtitle stagger">Sign in to continue to your account.</p>
+
+    <div class="field stagger">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="username" placeholder="demo@example.com" required>
+    </div>
+
+    <div class="field stagger">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+    </div>
+
+    <button id="submit-btn" class="stagger" type="submit">Log in</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <p class="hint stagger">Demo login: <code>demo@example.com</code> / <code>1234</code></p>
+  </form>
+</main>
+
+<div id="emoji-bar" role="toolbar" aria-label="Switch avatar animation"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/**
+ * Single configuration object for the avatar asset, clip mapping, and timings.
+ * Zero procedural bone changes: all poses/animations play straight from avatar.glb.
+ */
+const CONFIG = {
+  modelFile: 'avatar.glb',
+  // Map flow slots to clip names exported inside avatar.glb
+  clips: {
+    stand:    'stand',
+    land:     'land',
+    swagger:  'new_model_4', // gesture_1 wave/present after landing
+    nod:      'new_model_3', // Call_Me_Clean gesture on email focus
+    lookaway: 'new_model_2', // playful sway held while password focused
+    fail:     'fail',        // facepalm on wrong password
+    win:      'flip',        // backflip on success (or 'new_model' for handspring)
+    look:     'new_model_1', // idle 15s (run in place)
+    bonus:    'chill',       // idle 40s (lying down chill loop; or 'new_model')
+  },
+  timings: {
+    crossfadeSec: 0.30,
+    dropDurationSec: 0.46,
+    impactDurationSec: 0.28,
+    crouchHoldSec: 0.60,
+    cardRevealDelayMs: 90,
+    cardStaggerMs: 80,
+    idleToLookSec: 15.0,
+    idleToBonusSec: 40.0,
+  },
+  layout: {
+    desktopBottomPadPx: 28,
+    desktopGapFromCardPx: 92, // clear gap between avatar and left edge of card
+    mobileBottomOverlapPx: 22,
+    squashAmount: 0.12,
+    shakePx: 9,
+    headTrack: {
+      maxYawRad: 0.44,   // ~25° left/right
+      maxPitchRad: 0.24, // ~14° up/down
+      lerp: 0.10,
+      disabledClips: ['land', 'fail', 'flip', 'chill', 'new_model'],
+    },
+  },
+  demoAuth: {
+    email: 'demo@example.com',
+    password: '1234',
+  },
+};
+
+/**
+ * Isolated authentication function — swap the body for a real server fetch().
+ */
+async function authenticate(email, password) {
+  return (
+    email.trim().toLowerCase() === CONFIG.demoAuth.email &&
+    password === CONFIG.demoAuth.password
+  );
+}
+
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+const card = document.getElementById('card');
+const emailInput = document.getElementById('email');
+const passInput = document.getElementById('password');
+const submitBtn = document.getElementById('submit-btn');
+const msgEl = document.getElementById('msg');
+
+[...card.querySelectorAll('.stagger')].forEach((el, i) => {
+  el.style.transitionDelay = `${i * CONFIG.timings.cardStaggerMs}ms`;
+});
+
+// Orthographic Three.js scene (1 world unit = 1 CSS pixel)
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.domElement.id = 'avatar-canvas';
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera();
+camera.position.z = 2200;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3b4478, 2.15));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+keyLight.position.set(1.2, 2.4, 3.0);
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0xc2cdff, 0.75);
+rimLight.position.set(-2.0, 1.5, -2.5);
+scene.add(rimLight);
+
+// Subtle dust ring mesh on landing impact
+const dustGroup = new THREE.Group();
+const dustRing = new THREE.Mesh(
+  new THREE.RingGeometry(0.45, 0.85, 48),
+  new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+);
+dustRing.rotation.x = -Math.PI * 0.42;
+dustGroup.add(dustRing);
+const dustPuffs = [];
+const puffGeo = new THREE.CircleGeometry(1, 20);
+for (let i = 0; i < 8; i++) {
+  const mat = new THREE.MeshBasicMaterial({ color: 0xeaf0ff, transparent: true, opacity: 0, depthWrite: false });
+  const mesh = new THREE.Mesh(puffGeo, mat);
+  dustGroup.add(mesh);
+  dustPuffs.push({ mesh, mat, angle: (i / 8) * Math.PI * 2 + (i % 2) * 0.2 });
+}
+dustGroup.visible = false;
+scene.add(dustGroup);
+
+// Runtime state
+let avatar = null;
+let mixer = null;
+const actions = {};
+const clipsByName = {};
+let currentAction = null;
+let currentClipName = null;
+let onceFinishedHandler = null;
+
+let isMobile = innerWidth <= 768;
+let baseScale = 1;
+let fixedX = 0;
+let fixedY = 0;
+let introPhase = 'loading'; // loading | drop | crouch | ready
+let introStartMs = 0;
+let formShown = false;
+let ready = false;
+let loggedIn = false;
+let busy = false; // true during fail/win/nod/swagger one-shots that shouldn't be idle-interrupted
+let hasModels = false;
+let dustActive = false;
+let dustStartMs = 0;
+let shakeAmount = 0;
+let idleLookTimer = null;
+let idleBonusTimer = null;
+const timers = [];
+
+// Cursor-following head tracking state
+let headBone = null;
+let neckBone = null;
+let cursorX = innerWidth / 2;
+let cursorY = innerHeight / 2;
+let hasCursor = false;
+let headYaw = 0;
+let headPitch = 0;
+const tmpHeadWorld = new THREE.Vector3();
+const tmpHeadEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+const tmpHeadQuat = new THREE.Quaternion();
+const headDisabledSet = new Set(CONFIG.layout.headTrack.disabledClips);
+
+addEventListener('pointermove', e => {
+  cursorX = e.clientX;
+  cursorY = e.clientY;
+  hasCursor = true;
+}, { passive: true });
+
+function clearAllTimers() {
+  while (timers.length) clearTimeout(timers.pop());
+  clearTimeout(idleLookTimer);
+  clearTimeout(idleBonusTimer);
+}
+
+function later(fn, ms) {
+  const id = setTimeout(fn, ms);
+  timers.push(id);
+  return id;
+}
+
+function showCard() {
+  if (formShown) return;
+  formShown = true;
+  card.classList.add('show');
+  later(() => card.classList.add('content-in'), CONFIG.timings.cardRevealDelayMs);
+}
+
+function setMsg(text, type = '') {
+  msgEl.textContent = text;
+  msgEl.className = type;
+}
+
+// One fixed position left of the form with a clear gap — changes ONLY on window resize
+function updateFixedLayout() {
+  const w = innerWidth;
+  const h = innerHeight;
+  isMobile = w <= 768;
+  renderer.setSize(w, h, false);
+  Object.assign(camera, {
+    left: -w / 2,
+    right: w / 2,
+    top: h / 2,
+    bottom: -h / 2,
+    near: 1,
+    far: 5000,
+  });
+  camera.updateProjectionMatrix();
+
+  if (isMobile) {
+    const cardH = Math.min(380, h * 0.50);
+    const availH = Math.max(200, h - cardH - 36);
+    baseScale = Math.min(availH * 0.90, w * 0.72) / 1.88;
+    fixedX = 0;
+    fixedY = (h / 2 - availH) + CONFIG.layout.mobileBottomOverlapPx;
+  } else {
+    const cardW = Math.min(370, w * 0.44);
+    const padRight = Math.min(Math.max(28, w * 0.07), 128);
+    const cardLeftScreen = w - padRight - cardW;
+    const availW = Math.max(220, cardLeftScreen - CONFIG.layout.desktopGapFromCardPx);
+    baseScale = Math.min(h * 0.78, availW * 0.76) / 1.88;
+    fixedX = (availW * 0.52) - w / 2;
+    fixedY = -h / 2 + CONFIG.layout.desktopBottomPadPx;
+  }
+
+  if (avatar && introPhase !== 'drop' && introPhase !== 'crouch') {
+    avatar.position.set(fixedX, fixedY, 0);
+    avatar.scale.setScalar(baseScale);
+  }
+  window.stage?.setFeet(fixedX + w / 2, h / 2 - fixedY);
+}
+addEventListener('resize', updateFixedLayout);
+
+/**
+ * Play a clip by name from avatar.glb with a clean 0.3s crossfade.
+ * A new action cleanly replaces the previous one.
+ */
+function playClip(clipName, { once = false, fade = CONFIG.timings.crossfadeSec, onComplete = null } = {}) {
+  const next = actions[clipName];
+  if (!next || !mixer) return;
+
+  if (onceFinishedHandler) {
+    mixer.removeEventListener('finished', onceFinishedHandler);
+    onceFinishedHandler = null;
+  }
+
+  // Stop any other leftover fading actions so transitions never stack
+  for (const [n, act] of Object.entries(actions)) {
+    if (act !== next && act !== currentAction && act.isRunning()) {
+      act.stop();
+    }
+  }
+
+  if (next === currentAction && !once) return;
+
+  next.reset();
+  next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, once ? 1 : Infinity);
+  next.clampWhenFinished = once;
+  next.enabled = true;
+  next.setEffectiveWeight(1);
+  next.setEffectiveTimeScale(1);
+
+  if (currentAction && currentAction !== next && fade > 0) {
+    currentAction.crossFadeTo(next, fade, false);
+    next.play();
+  } else {
+    if (currentAction && currentAction !== next) currentAction.stop();
+    next.play();
+  }
+
+  currentAction = next;
+  currentClipName = clipName;
+  updateEmojiActive(clipName);
+
+  if (once && onComplete) {
+    onceFinishedHandler = ev => {
+      if (ev.action === next) {
+        mixer.removeEventListener('finished', onceFinishedHandler);
+        onceFinishedHandler = null;
+        onComplete();
+      }
+    };
+    mixer.addEventListener('finished', onceFinishedHandler);
+  }
+}
+
+function playStand() {
+  busy = false;
+  playClip(CONFIG.clips.stand);
+}
+
+function restartIdleTimers() {
+  clearTimeout(idleLookTimer);
+  clearTimeout(idleBonusTimer);
+  if (!ready || loggedIn || !hasModels) return;
+
+  idleLookTimer = setTimeout(() => {
+    if (loggedIn || busy || document.activeElement === passInput) return;
+    playClip(CONFIG.clips.look);
+  }, CONFIG.timings.idleToLookSec * 1000);
+
+  idleBonusTimer = setTimeout(() => {
+    if (loggedIn || busy || document.activeElement === passInput) return;
+    playClip(CONFIG.clips.bonus);
+  }, CONFIG.timings.idleToBonusSec * 1000);
+}
+
+function returnToStandFromIdle() {
+  if (!ready || loggedIn || busy || !hasModels) return;
+  if (currentClipName === CONFIG.clips.look || currentClipName === CONFIG.clips.bonus) {
+    playStand();
+  }
+  restartIdleTimers();
+}
+
+function triggerDust() {
+  dustGroup.position.set(fixedX, fixedY + 6, 40);
+  dustGroup.visible = true;
+  dustActive = true;
+  dustStartMs = performance.now();
+}
+
+function updateDust(now) {
+  if (!dustActive) return;
+  const p = (now - dustStartMs) / 520;
+  if (p >= 1) {
+    dustActive = false;
+    dustGroup.visible = false;
+    return;
+  }
+  const ease = 1 - Math.pow(1 - p, 3);
+  const rScale = baseScale * (0.18 + ease * 0.58);
+  dustRing.scale.set(rScale, rScale * 0.42, 1);
+  dustRing.material.opacity = (1 - p) * 0.55;
+  for (const puff of dustPuffs) {
+    const dist = baseScale * (0.14 + ease * 0.45);
+    puff.mesh.position.set(Math.cos(puff.angle) * dist, Math.sin(puff.angle) * dist * 0.24 + ease * 14, 0);
+    puff.mesh.scale.setScalar(baseScale * (0.04 + (1 - p) * 0.04));
+    puff.mat.opacity = (1 - p) * 0.45;
+  }
+}
+
+// Intro: drop fast in land -> crouch 0.6s -> show card + swagger once -> stand
+function runIntro() {
+  if (!avatar) {
+    showCard();
+    ready = true;
+    introPhase = 'ready';
+    return;
+  }
+
+  if (prefersReducedMotion) {
+    avatar.position.set(fixedX, fixedY, 0);
+    avatar.scale.setScalar(baseScale);
+    showCard();
+    introPhase = 'ready';
+    ready = true;
+    playStand();
+    restartIdleTimers();
+    return;
+  }
+
+  introPhase = 'drop';
+  introStartMs = performance.now();
+  avatar.scale.setScalar(baseScale);
+  avatar.position.set(fixedX, innerHeight * 0.85, 0);
+  playClip(CONFIG.clips.land, { once: true, fade: 0 });
+  if (actions[CONFIG.clips.land]) actions[CONFIG.clips.land].paused = true;
+
+  const dropMs = CONFIG.timings.dropDurationSec * 1000;
+  const holdMs = CONFIG.timings.crouchHoldSec * 1000;
+
+  later(() => {
+    introPhase = 'crouch';
+    introStartMs = performance.now();
+    avatar.position.set(fixedX, fixedY, 0);
+    const landAct = actions[CONFIG.clips.land];
+    if (landAct) landAct.paused = false;
+    triggerDust();
+    window.stage?.ripple();
+    shakeAmount = CONFIG.layout.shakePx;
+  }, dropMs);
+
+  later(() => {
+    introPhase = 'ready';
+    avatar.position.set(fixedX, fixedY, 0);
+    avatar.scale.setScalar(baseScale);
+    showCard();
+    ready = true;
+    busy = true;
+    playClip(CONFIG.clips.swagger, {
+      once: true,
+      onComplete: () => {
+        if (!loggedIn && document.activeElement !== passInput && document.activeElement !== emailInput) {
+          playStand();
+        } else {
+          busy = false;
+        }
+        restartIdleTimers();
+      },
+    });
+  }, dropMs + holdMs);
+}
+
+// Form events matching requested flow
+emailInput.addEventListener('focus', () => {
+  if (!ready || loggedIn || !hasModels) return;
+  clearTimeout(idleLookTimer);
+  clearTimeout(idleBonusTimer);
+  busy = true;
+  playClip(CONFIG.clips.nod, {
+    once: true,
+    onComplete: () => {
+      busy = false;
+      if (!loggedIn && document.activeElement !== passInput) playStand();
+      restartIdleTimers();
+    },
+  });
+});
+
+passInput.addEventListener('focus', () => {
+  if (!ready || loggedIn || !hasModels) return;
+  clearTimeout(idleLookTimer);
+  clearTimeout(idleBonusTimer);
+  busy = false;
+  playClip(CONFIG.clips.lookaway);
+});
+
+passInput.addEventListener('blur', () => {
+  if (!ready || loggedIn || !hasModels) return;
+  setTimeout(() => {
+    if (document.activeElement !== passInput && !loggedIn && !busy) {
+      playStand();
+      restartIdleTimers();
+    }
+  }, 40);
+});
+
+addEventListener('input', returnToStandFromIdle);
+addEventListener('pointerdown', () => {
+  if (currentClipName === CONFIG.clips.look || currentClipName === CONFIG.clips.bonus) {
+    returnToStandFromIdle();
+  }
+});
+
+card.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (loggedIn) return;
+  clearTimeout(idleLookTimer);
+  clearTimeout(idleBonusTimer);
+
+  const email = emailInput.value;
+  const password = passInput.value;
+  if (!email.trim() || !password) {
+    setMsg('Please enter both your email address and password.', 'error');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    if (!prefersReducedMotion) card.classList.add('shake');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  let ok = false;
+  try {
+    ok = await authenticate(email, password);
+  } catch {
+    setMsg('Could not reach the login service. Please try again.', 'error');
+    submitBtn.disabled = false;
+    return;
+  }
+  submitBtn.disabled = false;
+
+  if (!ok) {
+    window.stage?.fail();
+    setMsg('Wrong email or password. Please try again.', 'error');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    if (!prefersReducedMotion) card.classList.add('shake');
+    if (hasModels) {
+      busy = true;
+      playClip(CONFIG.clips.fail, {
+        once: true,
+        onComplete: () => {
+          busy = false;
+          if (!loggedIn) playStand();
+          restartIdleTimers();
+        },
+      });
+    }
+    return;
+  }
+
+  loggedIn = true;
+  window.stage?.success();
+  setMsg('You are logged in! Welcome back.', 'success');
+  if (hasModels) {
+    busy = true;
+    playClip(CONFIG.clips.win, {
+      once: true,
+      onComplete: () => {
+        playStand();
+      },
+    });
+  }
+});
+
+  // Optional Alt+1..9,0 preview for every clip inside avatar.glb
+addEventListener('keydown', e => {
+  const m = e.altKey && e.code.match(/^Digit([0-9])$/);
+  if (!m || !hasModels) return;
+  const names = Object.keys(actions);
+  const idx = m[1] === '0' ? 9 : Number(m[1]) - 1;
+  if (names[idx]) {
+    clearTimeout(idleLookTimer);
+    clearTimeout(idleBonusTimer);
+    playClip(names[idx]);
+  }
+});
+
+// Round emoji switcher bar
+const EMOJI_ITEMS = [
+  { emoji: '🧍', clip: 'stand',       label: 'Stand' },
+  { emoji: '👋', clip: 'new_model_4', label: 'Wave' },
+  { emoji: '🤙', clip: 'new_model_3', label: 'Call me' },
+  { emoji: '🕺', clip: 'new_model_2', label: 'Sway' },
+  { emoji: '🏃', clip: 'new_model_1', label: 'Run' },
+  { emoji: '🤦', clip: 'fail',        label: 'Facepalm' },
+  { emoji: '🤸', clip: 'flip',        label: 'Backflip' },
+  { emoji: '🔄', clip: 'new_model',   label: 'Handspring' },
+  { emoji: '🛋️', clip: 'chill',       label: 'Chill' },
+];
+const emojiBar = document.getElementById('emoji-bar');
+const emojiButtons = new Map();
+
+for (const item of EMOJI_ITEMS) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = item.emoji;
+  btn.title = item.label;
+  btn.setAttribute('aria-label', item.label);
+  btn.setAttribute('aria-pressed', 'false');
+  btn.addEventListener('click', () => {
+    if (!hasModels) return;
+    clearTimeout(idleLookTimer);
+    clearTimeout(idleBonusTimer);
+    busy = false;
+    introPhase = 'ready';
+    avatar.position.set(fixedX, fixedY, 0);
+    avatar.scale.setScalar(baseScale);
+    playClip(item.clip);
+    restartIdleTimers();
+  });
+  emojiBar.appendChild(btn);
+  emojiButtons.set(item.clip, btn);
+}
+
+function updateEmojiActive(clipName) {
+  for (const [clip, btn] of emojiButtons.entries()) {
+    const on = clip === clipName;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  }
+}
+
+// Render loop — follows cursor smoothly with Neck & Head when upright
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const now = performance.now();
+
+  if (mixer) mixer.update(dt);
+
+  if (avatar && (headBone || neckBone)) {
+    const canTrack =
+      !prefersReducedMotion &&
+      hasCursor &&
+      introPhase === 'ready' &&
+      !headDisabledSet.has(currentClipName);
+
+    let targetYaw = 0;
+    let targetPitch = 0;
+    if (canTrack) {
+      const refBone = headBone || neckBone;
+      avatar.updateMatrixWorld(true);
+      refBone.getWorldPosition(tmpHeadWorld);
+      const headScreenX = tmpHeadWorld.x + innerWidth / 2;
+      const headScreenY = innerHeight / 2 - tmpHeadWorld.y;
+      const dx = (cursorX - headScreenX) / Math.max(innerWidth * 0.42, 180);
+      const dy = (cursorY - headScreenY) / Math.max(innerHeight * 0.42, 180);
+      targetYaw = THREE.MathUtils.clamp(dx, -1, 1) * CONFIG.layout.headTrack.maxYawRad;
+      targetPitch = THREE.MathUtils.clamp(dy, -1, 1) * CONFIG.layout.headTrack.maxPitchRad;
+    }
+
+    const alpha = 1 - Math.exp(-CONFIG.layout.headTrack.lerp * (dt * 60));
+    headYaw += (targetYaw - headYaw) * alpha;
+    headPitch += (targetPitch - headPitch) * alpha;
+
+    if (Math.abs(headYaw) > 0.0005 || Math.abs(headPitch) > 0.0005) {
+      if (neckBone) {
+        tmpHeadEuler.set(headPitch * 0.35, headYaw * 0.35, 0);
+        neckBone.quaternion.multiply(tmpHeadQuat.setFromEuler(tmpHeadEuler));
+      }
+      if (headBone) {
+        tmpHeadEuler.set(headPitch * 0.65, headYaw * 0.65, 0);
+        headBone.quaternion.multiply(tmpHeadQuat.setFromEuler(tmpHeadEuler));
+      }
+    }
+  }
+
+  if (avatar) {
+    if (introPhase === 'drop') {
+      const p = Math.min((now - introStartMs) / (CONFIG.timings.dropDurationSec * 1000), 1);
+      const easeIn = p * p * p;
+      avatar.position.set(fixedX, innerHeight * 0.85 + (fixedY - innerHeight * 0.85) * easeIn, 0);
+      avatar.scale.set(baseScale * (1 - p * 0.02), baseScale * (1 + p * 0.06), baseScale);
+    } else if (introPhase === 'crouch') {
+      const t = (now - introStartMs) / 1000;
+      const imp = CONFIG.timings.impactDurationSec;
+      const hit = t < imp ? Math.sin((t / imp) * Math.PI) : 0;
+      avatar.position.set(fixedX, fixedY, 0);
+      avatar.scale.set(
+        baseScale * (1 + hit * CONFIG.layout.squashAmount * 0.65),
+        baseScale * (1 - hit * CONFIG.layout.squashAmount),
+        baseScale
+      );
+    }
+  }
+
+  if (shakeAmount > 0.15) {
+    const sy = Math.sin(now * 0.09) * shakeAmount;
+    const sx = Math.cos(now * 0.07) * shakeAmount * 0.35;
+    stage.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+    shakeAmount *= Math.pow(0.06, dt);
+  } else if (stage.style.transform) {
+    shakeAmount = 0;
+    stage.style.transform = '';
+  }
+
+  updateDust(now);
+  renderer.render(scene, camera);
+});
+
+// Load single avatar.glb; fall back gracefully so form always works
+async function init() {
+  updateFixedLayout();
+  try {
+    const gltf = await new GLTFLoader().loadAsync(CONFIG.modelFile);
+    avatar = gltf.scene;
+    avatar.traverse(o => {
+      if (o.isMesh) o.frustumCulled = false;
+      if (o.isBone && o.name === 'Head') headBone = o;
+      if (o.isBone && o.name === 'Neck') neckBone = o;
+    });
+    mixer = new THREE.AnimationMixer(avatar);
+    for (const clip of gltf.animations) {
+      clipsByName[clip.name] = clip;
+      actions[clip.name] = mixer.clipAction(clip);
+    }
+    scene.add(avatar);
+    hasModels = true;
+    updateFixedLayout();
+    window.stage?.setFeet(fixedX + innerWidth / 2, innerHeight / 2 - fixedY);
+    runIntro();
+  } catch (err) {
+    console.warn('Could not load avatar.glb; showing form fallback:', err);
+    showCard();
+    ready = true;
+    introPhase = 'ready';
+  }
+}
+
+init();
+
+// Lightweight verification hook
+window.__avatarDebug = {
+  getState: () => {
+    const r = card.getBoundingClientRect();
+    return {
+      hasModels,
+      introPhase,
+      clip: currentClipName,
+      availableClips: Object.keys(actions),
+      fixedPos: { x: +fixedX.toFixed(1), y: +fixedY.toFixed(1), scale: +baseScale.toFixed(1) },
+      cardRect: { left: +r.left.toFixed(1), top: +r.top.toFixed(1), right: +r.right.toFixed(1), bottom: +r.bottom.toFixed(1) },
+      viewport: { w: innerWidth, h: innerHeight },
+      loggedIn,
+      ready,
+    };
+  },
+  forceClip: (name, opts = {}) => {
+    clearAllTimers();
+    introPhase = 'ready';
+    ready = true;
+    showCard();
+    card.classList.add('content-in');
+    avatar.position.set(fixedX, fixedY, 0);
+    avatar.scale.setScalar(baseScale);
+    playClip(name, { once: !!opts.once, fade: opts.fade ?? 0 });
+    if (opts.time !== undefined && actions[name]) {
+      actions[name].time = opts.time;
+      mixer.update(0.001);
+    }
+  },
+};
+</script>
+<script src="background.js"></script>
+</body>
+</html>

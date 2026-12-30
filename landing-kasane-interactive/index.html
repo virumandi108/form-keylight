@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+  <!-- KASANE · The Last Dawn. One CSS file and one JS module per section, no build step. -->
+  <head>
+    <meta charset="utf-8" /><script>if (location.protocol === "file:") location.replace("../index.html" + location.search + location.hash);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KASANE · The Last Dawn</title>
+    <meta
+      name="description"
+      content="KASANE: The Last Dawn. Enter a drowned Neo-Edo where ancient spirits live in broken machines. An original interactive RPG world."
+    />
+    <meta name="theme-color" content="#0f130e" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/shippori-mincho-b1-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/shippori-mincho-b1-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      if (!location.hash || location.hash === "#top") {
+        document.documentElement.classList.add("threshold-active");
+      }
+    </script>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/kinetic-type.css" />
+    <link rel="stylesheet" href="css/sections/passage.css" />
+    <link rel="stylesheet" href="css/sections/hero.css" />
+    <link rel="stylesheet" href="css/sections/world.css" />
+    <link rel="stylesheet" href="css/sections/beat.css" />
+    <link rel="stylesheet" href="css/sections/revenants.css" />
+    <link rel="stylesheet" href="css/sections/arts.css" />
+    <link rel="stylesheet" href="css/sections/districts.css" />
+    <link rel="stylesheet" href="css/sections/end.css" />
+    <link rel="stylesheet" href="css/chapters.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+  </head>
+  <body>
+    <!-- Prologue · 門 The gate: a 3D forest you walk through by scrolling (js/sections/passage.js) -->
+    <section class="passage" id="passage" aria-labelledby="passage-title">
+      <div class="passage-frame" id="passage-frame">
+        <img
+          class="passage-fallback"
+          src="assets/images/forest.avif"
+          alt="Sunlight through a misty Japanese forest, with stone steps leading into the distance"
+        />
+        <img class="passage-fallback-gate" src="assets/images/gate.avif" alt="" />
+        <canvas
+          id="forest-canvas"
+          aria-label="A traditional stone torii framed by flowering sakura trees. Scroll to walk through the gate."
+          role="img"
+        ></canvas>
+        <div class="passage-shade" aria-hidden="true"></div>
+        <div class="arrival-scene" aria-hidden="true" inert=""></div>
+        <div class="passage-top">
+          <a class="brand" href="#passage" aria-label="Kasane, the beginning of the passage"
+            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mark"></use></svg>KASANE</a
+          >
+          <!-- No skip button: the walk through the gate is the way in. Keyboard users still have the
+               "Skip introduction" link (the first Tab stop) and Escape. -->
+          <div class="passage-actions">
+            <button class="icon-btn" data-audio="" aria-pressed="false" aria-label="Turn sound on">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="passage-copy" id="passage-title">
+          <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">門</span>The gate</p>
+          <h2 class="story">Some doors<br />remember you.</h2>
+          <p class="passage-lede">Follow the blossoms. Cross the threshold.</p>
+        </div>
+        <p class="passage-whisper story" aria-hidden="true">Even silence<br />has a heartbeat.</p>
+        <div class="passage-bottom">
+          <p class="passage-scroll label" id="passage-instruction">
+            <span class="petal-stem" aria-hidden="true"></span><span>Scroll to walk through the gate</span>
+          </p>
+          <div class="passage-track">
+            <div
+              class="passage-progress"
+              role="progressbar"
+              aria-label="Passage through the gate"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <i></i>
+            </div>
+            <span class="label" id="passage-stage">The approach</span>
+          </div>
+          <span class="passage-look label" aria-hidden="true">Move to look around</span>
+        </div>
+        <div class="passage-loading" id="passage-loading" role="status" aria-live="polite">
+          <span class="label" id="intro-status">The forest is waking</span>
+          <div
+            id="intro-meter"
+            role="progressbar"
+            aria-label="Scene assets loaded"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The chrome: brand, bell and (on tablets and phones) the chapter seal. The rail lists the chapters by kanji. -->
+    <a class="skip" href="#world">Skip introduction</a>
+    <header class="chrome">
+      <a class="brand" href="#top" aria-label="Kasane, back to the last dawn"
+        ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mark"></use></svg>KASANE</a
+      >
+      <div class="chrome-actions">
+        <button class="icon-btn" data-audio="" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell"></use></svg>
+        </button>
+        <button class="chapter-button" aria-controls="chapter-sheet" aria-expanded="false" aria-label="Chapters">
+          <span class="chapter-button-kanji" aria-hidden="true">暁</span>
+        </button>
+      </div>
+    </header>
+    <nav class="rail" aria-label="Chapters">
+      <ol>
+        <li>
+          <a href="#top"><span aria-hidden="true">暁</span><span class="rail-name">The last dawn</span></a>
+        </li>
+        <li>
+          <a href="#world"><span aria-hidden="true">街</span><span class="rail-name">The drowned city</span></a>
+        </li>
+        <li>
+          <a href="#revenants"><span aria-hidden="true">魂</span><span class="rail-name">The revenants</span></a>
+        </li>
+        <li>
+          <a href="#arts"><span aria-hidden="true">技</span><span class="rail-name">Forbidden arts</span></a>
+        </li>
+        <li>
+          <a href="#districts"><span aria-hidden="true">境</span><span class="rail-name">Beyond the veil</span></a>
+        </li>
+        <li>
+          <a href="#begin"><span aria-hidden="true">印</span><span class="rail-name">Leave your mark</span></a>
+        </li>
+      </ol>
+      <span class="rail-sun" aria-hidden="true"></span>
+    </nav>
+    <main>
+      <!-- 暁 Hero: city, sun, the giant word, Aya in front of it -->
+      <section class="hero" id="top" aria-label="Kasane, The Last Dawn">
+        <div class="hero-frame">
+          <img class="hero-city" src="assets/images/city.avif" alt="" fetchpriority="high" />
+          <div class="hero-grid" aria-hidden="true"></div>
+          <div class="sun" aria-hidden="true"></div>
+          <div class="hero-title">
+            <h1><span class="title-ink">KASANE</span></h1>
+            <p class="hero-subtitle">The Last Dawn</p>
+          </div>
+          <!-- Aya is alive: she stands still in the wind, her scarf streaming, her glaive glowing red.
+               The box keeps the old picture's class and place. The video inside is larger than the
+               picture (the scarf blows past its edges), and js/ui/living.js places it so the picture's
+               part lands exactly where the picture was. data-still-box: the picture's place in the video.
+               The loop is keyed from frames 31 to 119 of the clip. Goro and Shion work the same way.
+               Files with -hf are the 1080p finals, the ones without are earlier takes you can ignore. -->
+          <div
+            class="hero-art living-frame"
+            role="img"
+            aria-label="Aya, an ivory-haired memory thief in a flowing kimono, holding a calligraphy blade"
+          >
+            <video
+              class="living-video"
+              poster="assets/video/aya-hero-t5up-poster.png"
+              data-living
+              data-living-when="html.hero-entered"
+              data-webm="assets/video/aya-hero-t5up.webm"
+              data-hevc="assets/video/aya-hero-t5up.mov"
+              data-still-poster="assets/video/aya-still-framed.png"
+              data-video-size="1080 1440"
+              data-still-box="137 114.93 806.11 1209.14"
+              data-still-size="1024 1536"
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+          </div>
+          <div class="hero-story">
+            <h2 class="story">Even gods<br />can be rewritten.</h2>
+            <p>The old world died. Its spirits stayed.<br />Carve your name into what comes next.</p>
+            <a class="btn" href="#world"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#steps"></use></svg>Descend into
+              Kasane</a
+            >
+          </div>
+          <div class="hero-seal" aria-hidden="true">重ね</div>
+          <div class="chapter-incoming" aria-hidden="true">
+            <p class="chapter-mark"><span class="chapter-kanji">街</span>The city that forgot the sun</p>
+            <p class="title">Welcome<br />to the<br /><span class="accent">afterlight.</span></p>
+          </div>
+        </div>
+      </section>
+      <!-- 街 The world: opens over the hero through the dawn iris, centred on the relic -->
+      <section class="world" id="world" aria-labelledby="world-title">
+        <div class="world-frame">
+          <img
+            class="world-art"
+            src="assets/images/city.avif"
+            alt="A drowned city of layered pagodas and machine towers beneath a fractured red sun"
+            decoding="async"
+          />
+          <div class="world-shade"></div>
+          <p class="chapter-mark world-mark"><span class="chapter-kanji" aria-hidden="true">街</span>The drowned city</p>
+          <div class="world-copy">
+            <h2 class="title" id="world-title">The future<br />has <span class="accent">a past.</span></h2>
+            <p>
+              When the machine-god fell silent, the sun stopped rising. Now the drowned streets of Kasane belong to
+              forgotten spirits, and to the people who learned to steal their power.
+            </p>
+            <p>You carry a memory that isn't yours.<br />Someone will burn the city to get it back.</p>
+          </div>
+          <figure
+            class="world-relic"
+            aria-label="The Afterlight relic: a carved jade spirit stone suspended in a bronze cradle"
+          >
+            <div class="relic-aura" aria-hidden="true"></div>
+            <svg class="world-relic-fallback" viewBox="0 0 300 380" aria-hidden="true">
+              <defs>
+                <linearGradient id="relic-fallback-jade" x2=".8" y2="1">
+                  <stop stop-color="#b1d0a3"></stop>
+                  <stop offset=".45" stop-color="#456e5a"></stop>
+                  <stop offset="1" stop-color="#142e27"></stop>
+                </linearGradient>
+              </defs>
+              <path
+                d="M174 70C104 36 65 108 96 166C123 218 180 213 158 296C250 243 227 182 178 155C228 131 224 92 174 70Z"
+                fill="url(#relic-fallback-jade)"
+                stroke="#a99463"
+                stroke-width="3"
+              ></path>
+              <ellipse cx="166" cy="114" rx="19" ry="21" fill="#243b32" stroke="#b3a77a" stroke-width="6"></ellipse>
+              <path d="M88 156C37 261 150 325 220 241M150 301V337" fill="none" stroke="#a99463" stroke-width="4"></path>
+            </svg>
+            <canvas class="world-relic-canvas" aria-hidden="true"></canvas>
+          </figure>
+          <aside class="world-note">
+            <p class="label">The first silence</p>
+            <strong>17 years ago</strong>
+            <p>One final transmission.<br />Six districts without a dawn.<br />And a heartbeat under the water.</p>
+          </aside>
+        </div>
+      </section>
+      <!-- The beat: the scroll length of the hand-over from the city to the revenants. With motion on,
+           the ghost layer below (.seam) plays it; with reduced motion this line simply shows. -->
+      <div class="beat">
+        <p class="beat-line story">The gods are offline.<br /><span class="accent">The ghosts are not.</span></p>
+      </div>
+      <!-- 魂 The revenants: one pinned stage, three characters -->
+      <section class="characters" id="revenants" aria-labelledby="revenant-heading">
+        <div class="characters-frame">
+          <div class="character-topline">
+            <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">魂</span>The revenants</p>
+            <h2 class="line" id="revenant-heading">Death was a detour.</h2>
+          </div>
+          <div class="character-panels">
+            <article
+              class="character-panel active"
+              role="tabpanel"
+              id="character-aya"
+              data-character="aya"
+              aria-labelledby="aya-name"
+            >
+              <div class="character-wash"></div>
+              <div class="character-glyph" aria-hidden="true">墨</div>
+              <div class="character-art-wrap">
+                <!-- Alive too, with her own clip (aya-roster-hf.*): ready for combat, she brings the glaive
+                     down into a guard, holds it and comes back. It waits on its first frame while the
+                     ghosts' layer covers it (her ghost is that same frame), then eases into motion
+                     when the night lifts (js/ui/living.js). -->
+                <div class="character-art living-frame" role="img" aria-label="Aya's asymmetric ivory kimono, lacquer-red gauntlet and long brush blade">
+                  <video
+                    class="living-video"
+                    poster="assets/video/aya-roster-hf-poster.png"
+                    data-living
+                    data-living-hold=".seam.aya-hold"
+                    data-living-when="#character-aya.active"
+                    data-webm="assets/video/aya-roster-hf.webm"
+                    data-hevc="assets/video/aya-roster-hf.mov"
+                    data-still-poster="assets/video/aya-still-framed-wide-hf.png"
+                    data-video-size="1248 1664"
+                    data-still-box="213.8 222.2 788.5 1182.7"
+                    data-still-size="1024 1536"
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                  ></video>
+                </div>
+              </div>
+              <div class="character-info">
+                <p class="label role">The memory thief</p>
+                <h3 id="aya-name">AYA</h3>
+                <p class="alias">Nothing is yours forever.</p>
+                <p class="bio">
+                  A forger of last words. Aya steals memories with a blade dipped in living ink. She remembers every
+                  life she's taken, except her own.
+                </p>
+                <blockquote>“If I don't remember it, did it really happen?”</blockquote>
+                <dl class="character-specs">
+                  <div>
+                    <dt class="label">Weapon</dt>
+                    <dd>The Mourning Brush</dd>
+                  </div>
+                  <div>
+                    <dt class="label">Spirit art</dt>
+                    <dd>Memory Sever</dd>
+                  </div>
+                </dl>
+                <!-- The portal: each Choose button opens its revenant's film (js/ui/film.js). The button names
+                     the clip, the film's title and kanji, and the line on its end card ("/" breaks the line). -->
+                <button
+                  class="btn"
+                  data-select="aya"
+                  data-film="films/aya.mp4"
+                  data-film-title="Aya awakens"
+                  data-film-kanji="墨"
+                  data-film-line="She remembers every life / but her own."
+                >
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Choose Aya
+                </button>
+              </div>
+            </article>
+            <article
+              class="character-panel"
+              role="tabpanel"
+              id="character-goro"
+              data-character="goro"
+              aria-labelledby="goro-name"
+              inert=""
+            >
+              <div class="character-wash"></div>
+              <div class="character-glyph" aria-hidden="true">鐘</div>
+              <div class="character-art-wrap">
+                <div class="character-art living-frame" role="img" aria-label="Goro, a broad guardian in bronze bell armor carrying a monumental striker hammer">
+                  <video
+                    class="living-video"
+                    poster="assets/video/goro-roster-hf-poster.png"
+                    data-living
+                    data-living-when="#character-goro.active"
+                    data-webm="assets/video/goro-roster-hf.webm"
+                    data-hevc="assets/video/goro-roster-hf.mov"
+                    data-still-poster="assets/video/goro-still-framed-hf.png"
+                    data-video-size="1248 1664"
+                    data-still-box="213.8 222.2 788.5 1182.7"
+                    data-still-size="1024 1536"
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                  ></video>
+                </div>
+              </div>
+              <div class="character-info">
+                <p class="label role">The bell warden</p>
+                <h3 id="goro-name">GORO</h3>
+                <p class="alias">Mercy has a heavy hand.</p>
+                <p class="bio">
+                  A temple guardian built to outlive his gods. Inside his bronze ribs, a thousand lost voices sing. He
+                  carries each one home, one broken street at a time.
+                </p>
+                <blockquote>“Stay behind me. I have room for one more.”</blockquote>
+                <dl class="character-specs">
+                  <div>
+                    <dt class="label">Weapon</dt>
+                    <dd>The Ninth Toll</dd>
+                  </div>
+                  <div>
+                    <dt class="label">Spirit art</dt>
+                    <dd>Resonance Break</dd>
+                  </div>
+                </dl>
+                <button
+                  class="btn"
+                  data-select="goro"
+                  data-film="films/goro.mp4"
+                  data-film-title="The ninth toll"
+                  data-film-kanji="鐘"
+                  data-film-line="A thousand voices. / He carries each one home."
+                >
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Choose Goro
+                </button>
+              </div>
+            </article>
+            <article
+              class="character-panel"
+              role="tabpanel"
+              id="character-shion"
+              data-character="shion"
+              aria-labelledby="shion-name"
+              inert=""
+            >
+              <div class="character-wash"></div>
+              <div class="character-glyph" aria-hidden="true">糸</div>
+              <div class="character-art-wrap">
+                <div class="character-art living-frame" role="img" aria-label="Shion, an elegant oracle in layered black and ivory silk with a floating spool halo and bladed threads">
+                  <video
+                    class="living-video"
+                    poster="assets/video/shion-roster-hf-poster.png"
+                    data-living
+                    data-living-when="#character-shion.active"
+                    data-webm="assets/video/shion-roster-hf.webm"
+                    data-hevc="assets/video/shion-roster-hf.mov"
+                    data-still-poster="assets/video/shion-still-framed-hf.png"
+                    data-video-size="1248 1664"
+                    data-still-box="148.2 123.1 919.5 1379.3"
+                    data-still-size="1024 1536"
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                  ></video>
+                </div>
+              </div>
+              <div class="character-info">
+                <p class="label role">The thread oracle</p>
+                <h3 id="shion-name">SHION</h3>
+                <p class="alias">Fate is a loose thread.</p>
+                <p class="bio">
+                  Once the machine-god's interpreter. Now she unravels its prophecies with ten silver threads and an
+                  inconvenient sense of humor. The future rarely survives her.
+                </p>
+                <blockquote>“I've seen how this ends. Let's make it interesting.”</blockquote>
+                <dl class="character-specs">
+                  <div>
+                    <dt class="label">Weapon</dt>
+                    <dd>The Loom of Hours</dd>
+                  </div>
+                  <div>
+                    <dt class="label">Spirit art</dt>
+                    <dd>Fate Reversal</dd>
+                  </div>
+                </dl>
+                <button
+                  class="btn"
+                  data-select="shion"
+                  data-film="films/shion.mp4"
+                  data-film-title="Fate reversal"
+                  data-film-kanji="糸"
+                  data-film-line="The future rarely / survives her."
+                >
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg>Choose Shion
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="character-tabs" role="tablist" aria-label="Choose a revenant to reveal">
+            <button role="tab" aria-selected="true" aria-controls="character-aya" id="tab-aya" data-tab="0">
+              <span class="name">Aya</span><span class="label desc">The memory thief</span></button
+            ><button
+              role="tab"
+              aria-selected="false"
+              aria-controls="character-goro"
+              id="tab-goro"
+              data-tab="1"
+              tabindex="-1"
+            >
+              <span class="name">Goro</span><span class="label desc">The bell warden</span></button
+            ><button
+              role="tab"
+              aria-selected="false"
+              aria-controls="character-shion"
+              id="tab-shion"
+              data-tab="2"
+              tabindex="-1"
+            >
+              <span class="name">Shion</span><span class="label desc">The thread oracle</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- 技 Forbidden arts: the ivory sheet. Each art is shown by the revenant who wields it. -->
+      <section class="combat" id="arts" aria-labelledby="arts-title">
+        <div class="combat-stage">
+          <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">技</span>Forbidden arts</p>
+          <div class="combat-head">
+            <h2 class="title" id="arts-title">A little grace.<br /><span class="accent">A lot of damage.</span></h2>
+            <p>Don't just master a weapon. Make a pact with what's inside it. Every perfect moment changes the fight.</p>
+          </div>
+          <div class="combat-grid">
+            <!-- Each art has its own transparent still (assets/images/arts/). The -2 files are the ones in use. -->
+            <div class="combat-visual" data-art="counter">
+              <img
+                class="combat-art"
+                data-art-figure="counter"
+                src="assets/images/arts/aya-counter-2.webp"
+                alt="Aya low in a braced stance, catching a blow on the shaft of the Mourning Brush held in both hands"
+                decoding="async"
+              />
+              <img
+                class="combat-art"
+                data-art-figure="weave"
+                src="assets/images/arts/shion-weave-2.webp"
+                alt="Shion turning on one foot, silver threads from her fingertips and spools spiralling around her"
+                decoding="async"
+              />
+              <img
+                class="combat-art"
+                data-art-figure="unmake"
+                src="assets/images/arts/goro-unmake-2.webp"
+                alt="Goro in a wide stance, both fists on the haft, swinging the bell hammer up over his shoulder for the final stroke"
+                decoding="async"
+              />
+              <div class="combat-hud">
+                <span class="label" id="art-code">Aya · Counter</span>
+                <span class="sync"
+                  ><span class="label">Spirit sync</span><span class="sync-bar" aria-hidden="true"><i></i></span
+                  ><b class="label" id="sync-level">84%</b></span
+                >
+              </div>
+            </div>
+            <div class="ability-list">
+              <div class="ability">
+                <button aria-expanded="true" aria-controls="ability-counter" data-ability="counter">
+                  <span class="ability-title">Borrow a heartbeat</span
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+                <div class="ability-content" id="ability-counter">
+                  <p>
+                    Meet an enemy's strike at the last possible instant. Steal their momentum, slip between seconds, and
+                    send the world crashing back.
+                  </p>
+                  <p class="label">Perfect counter · Precision into power</p>
+                </div>
+              </div>
+              <div class="ability">
+                <button aria-expanded="false" aria-controls="ability-weave" data-ability="weave">
+                  <span class="ability-title">Weave the impossible</span
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+                <div class="ability-content" id="ability-weave" hidden="">
+                  <p>
+                    Thread a stolen spirit through your weapon. Link a spectral dash to an aerial strike, and turn the
+                    battlefield into your own calligraphy.
+                  </p>
+                  <p class="label">Spirit weave · Movement into momentum</p>
+                </div>
+              </div>
+              <div class="ability">
+                <button aria-expanded="false" aria-controls="ability-unmake" data-ability="unmake">
+                  <span class="ability-title">Unmake a god</span
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+                <div class="ability-content" id="ability-unmake" hidden="">
+                  <p>
+                    Fill your spirit seal and release everything you've borrowed. One devastating stroke severs the bond
+                    between a god and its machine.
+                  </p>
+                  <p class="label">Seal release · Resonance into ruin</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 境 Districts: three places to get lost -->
+      <section class="locations" id="districts" aria-labelledby="district-heading">
+        <div class="locations-stage">
+          <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">境</span>Beyond the veil</p>
+          <div class="locations-head">
+            <h2 class="title" id="district-heading">Lose the map.<br /><span class="accent">Find the city.</span></h2>
+            <p class="line">Every wrong turn has a story.</p>
+          </div>
+          <!-- Each card is its own district, with a still of its own (the dialog shows it too). -->
+          <div class="district-grid">
+            <button class="district-card" data-district="0" aria-label="Explore the Drowned Ward">
+              <img
+                src="assets/images/districts/drowned-ward-2.jpg"
+                alt="A ferryman poling through a flooded canal of sunken houses, paper boats glowing on the black water"
+                decoding="async"
+              /><span class="district-top label"
+                ><span>Lower Kasane</span><span class="danger" data-level="1">Calm</span></span
+              >
+              <span class="district-copy">
+                <span class="label">Where the city remembers</span>
+                <span class="district-name">The Drowned Ward</span>
+                <span class="link"
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#torii"></use></svg>Enter the
+                  district</span
+                >
+              </span></button
+            ><button class="district-card" data-district="1" aria-label="Explore the Hollow Shrine">
+              <img
+                src="assets/images/districts/hollow-shrine-2.jpg"
+                alt="A stairway of torii gates and kneeling bronze pilgrims climbing to the broken halo of a machine-god"
+                decoding="async"
+              /><span class="district-top label"
+                ><span>The old heights</span><span class="danger" data-level="2">Restless</span></span
+              >
+              <span class="district-copy">
+                <span class="label">Pray to something listening</span>
+                <span class="district-name">The Hollow Shrine</span>
+                <span class="link"
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#torii"></use></svg>Enter the
+                  district</span
+                >
+              </span></button
+            ><button class="district-card" data-district="2" aria-label="Explore the Red Meridian">
+              <img
+                src="assets/images/districts/red-meridian-2.jpg"
+                alt="A broken bridge whose stones drift up toward a red rift under an eclipsed sun, the city folded upside down above"
+                decoding="async"
+              /><span class="district-top label"
+                ><span>Forbidden zone</span><span class="danger" data-level="3">Unstable</span></span
+              >
+              <span class="district-copy">
+                <span class="label">The gods left a door open</span>
+                <span class="district-name">The Red Meridian</span>
+                <span class="link"
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#torii"></use></svg>Enter the
+                  district</span
+                >
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- 印 The end: the memory seal -->
+      <section class="end" id="begin" aria-labelledby="end-title">
+        <div class="end-stage">
+          <div class="end-atmosphere" aria-hidden="true">
+            <span class="end-mark">重</span>
+            <img class="end-stone" src="assets/images/stone.avif" alt="" />
+            <div class="end-water"></div>
+          </div>
+          <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">印</span>Your next life</p>
+          <div class="end-layout">
+            <h2 id="end-title" class="title">Leave<br />your<br /><span class="accent">mark.</span></h2>
+            <figure class="end-relic">
+              <span class="end-beam" aria-hidden="true"><span class="end-dust"></span></span>
+              <button class="relic-trigger" data-open-sigil="" aria-label="Open the sigil forge">
+                <div class="relic-space">
+                  <span class="end-pool" aria-hidden="true"></span>
+                  <canvas class="seal-scene-canvas" aria-hidden="true"></canvas
+                  ><svg class="relic-art" viewBox="0 0 400 520" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient
+                        id="relic-front"
+                        x1="105"
+                        y1="105"
+                        x2="280"
+                        y2="400"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop stop-color="#7b9387"></stop>
+                        <stop offset=".27" stop-color="#293e35"></stop>
+                        <stop offset=".7" stop-color="#172820"></stop>
+                        <stop offset="1" stop-color="#435a49"></stop>
+                      </linearGradient>
+                      <linearGradient
+                        id="relic-edge"
+                        x1="175"
+                        y1="200"
+                        x2="273"
+                        y2="210"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop stop-color="#d4e8b4"></stop>
+                        <stop offset=".05" stop-color="#698776"></stop>
+                        <stop offset=".18" stop-color="#23382e"></stop>
+                        <stop offset="1" stop-color="#0d1815"></stop>
+                      </linearGradient>
+                      <linearGradient
+                        id="relic-light"
+                        x1="200"
+                        y1="80"
+                        x2="200"
+                        y2="420"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop stop-color="#c8ebbe" stop-opacity="0"></stop>
+                        <stop offset=".45" stop-color="#dbf9ba"></stop>
+                        <stop offset="1" stop-color="#bdddb3" stop-opacity="0"></stop>
+                      </linearGradient>
+                      <linearGradient id="relic-base" x1="70" y1="400" x2="320" y2="480" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#263d33"></stop>
+                        <stop offset="1" stop-color="#08110e"></stop>
+                      </linearGradient>
+                      <filter id="relic-grain" x="0" y="0" width="100%" height="100%">
+                        <feTurbulence
+                          type="fractalNoise"
+                          baseFrequency=".7"
+                          numOctaves="3"
+                          seed="8"
+                          result="noise"
+                        ></feTurbulence>
+                        <feColorMatrix in="noise" type="saturate" values="0"></feColorMatrix>
+                        <feComponentTransfer result="grainAlpha">
+                          <feFuncA type="linear" slope=".17"></feFuncA>
+                        </feComponentTransfer>
+                        <feComposite in="grainAlpha" in2="SourceAlpha" operator="in" result="stoneGrain"></feComposite>
+                        <feBlend in="SourceGraphic" in2="stoneGrain" mode="soft-light"></feBlend>
+                      </filter>
+                      <filter id="relic-glow" filterUnits="userSpaceOnUse" x="170" y="10" width="60" height="460">
+                        <feGaussianBlur stdDeviation="3"></feGaussianBlur>
+                      </filter>
+                    </defs>
+                    <path
+                      d="M200 20V447"
+                      stroke="url(#relic-light)"
+                      stroke-width="13"
+                      opacity=".28"
+                      filter="url(#relic-glow)"
+                    ></path>
+                    <path d="M200 20V447" stroke="url(#relic-light)" opacity=".65"></path>
+                    <g class="relic-hover">
+                      <g class="sigil-part" style="--shard-x: -38px; --shard-y: -45px; --shard-r: -12deg">
+                        <path
+                          d="M199 65L145 170L188 218L201 99Z"
+                          fill="url(#relic-front)"
+                          stroke="#718a72"
+                          stroke-width=".7"
+                          filter="url(#relic-grain)"
+                        ></path>
+                        <path d="M199 65L220 83L231 178L205 209L201 99Z" fill="url(#relic-edge)"></path>
+                        <path d="M199 68L174 168L188 211" stroke="#bcdbac" stroke-opacity=".68"></path>
+                      </g>
+                      <g class="sigil-part" style="--shard-x: -65px; --shard-y: 12px; --shard-r: 16deg">
+                        <path
+                          d="M133 177L87 262L151 337L179 281L127 260L158 203Z"
+                          fill="url(#relic-front)"
+                          stroke="#6d8870"
+                          stroke-width=".7"
+                          filter="url(#relic-grain)"
+                        ></path>
+                        <path d="M87 262L108 274L164 325L151 337Z" fill="#0c1913"></path>
+                        <path d="M133 177L151 173L175 203L158 203Z" fill="#789481"></path>
+                        <path d="M104 258L140 207M108 266L146 311" stroke="#c5e5b8" stroke-opacity=".62"></path>
+                      </g>
+                      <g class="sigil-part" style="--shard-x: 62px; --shard-y: -8px; --shard-r: -15deg">
+                        <path
+                          d="M241 165L305 242L267 326L231 307L264 244L221 209Z"
+                          fill="url(#relic-front)"
+                          stroke="#86a38b"
+                          stroke-width=".7"
+                          filter="url(#relic-grain)"
+                        ></path>
+                        <path d="M305 242L325 253L285 339L267 326Z" fill="url(#relic-edge)"></path>
+                        <path d="M241 165L261 170L325 253L305 242Z" fill="#526d5b"></path>
+                        <path d="M245 188L287 244L258 309" stroke="#b2d7ad" stroke-opacity=".78"></path>
+                      </g>
+                      <g class="sigil-part" style="--shard-x: 15px; --shard-y: 63px; --shard-r: 9deg">
+                        <path
+                          d="M192 248L173 329L202 405L230 326Z"
+                          fill="url(#relic-front)"
+                          stroke="#738e78"
+                          stroke-width=".7"
+                          filter="url(#relic-grain)"
+                        ></path>
+                        <path d="M230 326L247 334L221 410L202 405Z" fill="url(#relic-edge)"></path>
+                        <path d="M192 248L209 259L247 334L230 326Z" fill="#536e59"></path>
+                        <path d="M191 274L188 325L201 379" stroke="#d6efbc" stroke-opacity=".64"></path>
+                      </g>
+                      <path
+                        class="relic-inscription"
+                        d="M179 231H212M183 223V241M207 223V241M187 231L195 219L203 231L195 244Z"
+                        stroke="#d7efba"
+                        stroke-width="1.25"
+                      ></path>
+                      <g class="relic-flecks" fill="#d6edb7">
+                        <path d="M121 138L128 153L118 158Z"></path>
+                        <path d="M282 357L286 365L279 370Z"></path>
+                        <path d="M91 336L94 342L87 347Z"></path>
+                      </g>
+                    </g>
+                    <g class="relic-plinth">
+                      <path
+                        d="M94 438L196 413L309 442L207 474Z"
+                        fill="url(#relic-base)"
+                        stroke="#607c64"
+                        stroke-opacity=".3"
+                      ></path>
+                      <path d="M94 438L94 450L207 485L207 474Z" fill="#0b1712"></path>
+                      <path d="M207 474L309 442V452L207 485Z" fill="#102219"></path>
+                      <path d="M127 438L197 422L278 442" stroke="#a1c794" stroke-opacity=".4"></path>
+                      <path d="M177 444H220" stroke="#c5e6b2" opacity=".8"></path>
+                    </g>
+                  </svg>
+                </div>
+                <span class="relic-caption label"
+                  ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#seal"></use></svg>The nameless
+                  seal</span
+                >
+              </button>
+            </figure>
+            <div class="end-detail">
+              <p class="line">Some stories follow you into the next life.</p>
+              <p>
+                Choose the soul that speaks to yours. Forge your revenant's sigil and take a piece of Kasane with you.
+              </p>
+              <button class="btn" data-open-sigil="">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#seal"></use></svg>Claim your sigil
+              </button>
+              <p class="end-fine">An original keepsake, made on your device. No account.</p>
+            </div>
+          </div>
+          <!-- The colophon: the page's last lines live in its last frame, so the ending is the end -->
+          <footer class="end-colophon">
+            <div class="end-colophon-actions">
+              <button class="link" data-replay-intro="">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#enso"></use></svg>Walk through the gate
+                again
+              </button>
+              <button class="link" data-motion-toggle="" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wave"></use></svg
+                ><span data-motion-label="">Motion: full</span>
+              </button>
+              <button class="link" data-open-credits="">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lantern"></use></svg>About this world
+              </button>
+            </div>
+            <p class="end-colophon-note">An original game-world concept. © 2026 Kasane.</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <!-- Tablet and phone: the chapter sheet (opened by the seal in the chrome) -->
+    <dialog id="chapter-sheet" class="sheet" aria-label="Chapters" data-lenis-prevent="">
+      <button class="icon-btn dialog-close" aria-label="Close the chapters" data-close="">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+      </button>
+      <ol class="sheet-chapters">
+        <li>
+          <a href="#top"><span class="sheet-kanji" aria-hidden="true">暁</span>The last dawn</a>
+        </li>
+        <li>
+          <a href="#world"><span class="sheet-kanji" aria-hidden="true">街</span>The drowned city</a>
+        </li>
+        <li>
+          <a href="#revenants"><span class="sheet-kanji" aria-hidden="true">魂</span>The revenants</a>
+        </li>
+        <li>
+          <a href="#arts"><span class="sheet-kanji" aria-hidden="true">技</span>Forbidden arts</a>
+        </li>
+        <li>
+          <a href="#districts"><span class="sheet-kanji" aria-hidden="true">境</span>Beyond the veil</a>
+        </li>
+        <li>
+          <a href="#begin"><span class="sheet-kanji" aria-hidden="true">印</span>Leave your mark</a>
+        </li>
+      </ol>
+      <div class="sheet-actions">
+        <button class="btn" data-open-sigil="">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#seal"></use></svg>Claim your sigil
+        </button>
+        <button class="link" data-replay-intro="">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#enso"></use></svg>Walk through the gate again
+        </button>
+        <button class="link" data-motion-toggle="" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wave"></use></svg
+          ><span data-motion-label="">Motion: full</span>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="sigil-dialog" aria-labelledby="sigil-title" data-lenis-prevent="">
+      <button class="icon-btn dialog-close" aria-label="Close the sigil forge" data-close="">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+      </button>
+      <div class="dialog-inner">
+        <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">印</span>A name worth remembering</p>
+        <h2 class="title" id="sigil-title">Choose your<br /><span class="accent">next life.</span></h2>
+        <p class="dialog-intro">
+          A thief, a guardian, an oracle. Choose your revenant and forge a sigil card to keep. Everything is made here,
+          on your device.
+        </p>
+        <div class="sigil-options" role="group" aria-label="Choose your revenant">
+          <button class="sigil-option" data-sigil="aya" aria-pressed="true">
+            <img src="assets/images/aya.avif" alt="Aya" /><strong>Aya</strong
+            ><span class="label">The memory thief</span></button
+          ><button class="sigil-option" data-sigil="goro" aria-pressed="false">
+            <img src="assets/images/goro.avif" alt="Goro" /><strong>Goro</strong
+            ><span class="label">The bell warden</span></button
+          ><button class="sigil-option" data-sigil="shion" aria-pressed="false">
+            <img src="assets/images/shion.avif" alt="Shion" /><strong>Shion</strong
+            ><span class="label">The thread oracle</span>
+          </button>
+        </div>
+        <form id="sigil-form">
+          <label class="sigil-field label" for="pilgrim-name">Your pilgrim name <span class="muted">(optional)</span></label
+          ><input
+            class="sigil-input"
+            id="pilgrim-name"
+            maxlength="22"
+            placeholder="A name the city will remember"
+            autocomplete="off"
+          />
+          <div class="sigil-actions">
+            <button class="btn" type="submit" id="forge-button">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#seal"></use></svg>Forge my sigil
+            </button>
+            <p>No signup, nothing sent. A high-resolution PNG, made for you.</p>
+          </div>
+        </form>
+        <div class="sigil-result" aria-live="polite">
+          <p>Your next life has a name.</p>
+          <a class="link" id="sigil-download" download="kasane-sigil.png"
+            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>Download your sigil</a
+          >
+        </div>
+      </div>
+    </dialog>
+    <dialog id="district-dialog" aria-labelledby="district-dialog-title" data-lenis-prevent="">
+      <button class="icon-btn dialog-close" aria-label="Close the district archive" data-close="">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button
+      ><img class="district-dialog-art" id="district-dialog-image" alt="" />
+      <div class="district-dialog-content">
+        <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">境</span><span id="district-dialog-label"></span></p>
+        <h2 class="title" id="district-dialog-title"></h2>
+        <p id="district-dialog-story"></p>
+        <dl>
+          <div>
+            <dt class="label">Resident spirits</dt>
+            <dd id="district-dialog-spirit"></dd>
+          </div>
+          <div>
+            <dt class="label">Archive discovery</dt>
+            <dd id="district-dialog-discovery"></dd>
+          </div>
+        </dl>
+        <button class="link" id="next-district">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"></use></svg
+          ><span id="next-district-label">Next district</span>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="credits-dialog" aria-labelledby="credits-title" data-lenis-prevent="">
+      <button class="icon-btn dialog-close" aria-label="Close about this world" data-close="">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+      </button>
+      <div class="dialog-inner">
+        <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">門</span>Behind the veil</p>
+        <h2 class="title" id="credits-title">A world<br /><span class="accent">reimagined.</span></h2>
+        <p class="dialog-intro">
+          KASANE: The Last Dawn is an original interactive game-world concept, where Japanese folklore meets speculative
+          technology. Its story, characters, illustration direction and website were made as one experience.
+        </p>
+        <p class="dialog-intro">
+          This is a launch-site concept, not a released game. The character art was generated for this project, and the
+          three short films behind the Choose buttons were made with Higgsfield. Your sigil is made on your device. No
+          personal information leaves it.
+        </p>
+        <p class="dialog-intro">
+          Typography: Shippori Mincho B1 and Zen Kaku Gothic New, both under the SIL Open Font License.
+        </p>
+        <button class="link" data-close="">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#torii"></use></svg>Return to Kasane
+        </button>
+      </div>
+    </dialog>
+    <!-- The portal: a full-screen film that opens through the dawn iris (js/ui/film.js). Its title, kanji, end
+         line and name are Aya's until a Choose button fills in its own. -->
+    <dialog id="film-dialog" class="film" aria-label="Aya awakens, a short film" data-lenis-prevent="">
+      <video class="film-video" playsinline="" preload="none"></video>
+      <div class="film-ui">
+        <p class="chapter-mark"><span class="chapter-kanji" aria-hidden="true">墨</span>Aya awakens</p>
+        <div class="film-buttons">
+          <button class="icon-btn film-sound" aria-pressed="true" aria-label="Mute the film">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell"></use></svg>
+          </button>
+          <button class="icon-btn" data-close="" aria-label="Close the film">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+          </button>
+        </div>
+        <div class="film-progress" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="film-end" inert="">
+        <p class="story">She remembers every life<br />but her own.</p>
+        <div class="film-end-actions">
+          <button class="btn" data-film-forge="">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#seal"></use></svg
+            ><span class="film-forge-label">Forge Aya's sigil</span>
+          </button>
+          <button class="link" data-film-replay="">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#enso"></use></svg>Watch again
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <!-- One WebGL canvas over the page for the drifting petals (js/three/page-petals.js) -->
+    <canvas class="landing-petals" aria-hidden="true"></canvas>
+    <!-- The beat's layer: the city sinks into night, the line surfaces, the ghosts of the three revenants
+         rise, and Aya's walks into her place on the roster (js/sections/beat.js) -->
+    <div class="seam" aria-hidden="true">
+      <div class="seam-back">
+        <img class="seam-city" src="assets/images/city.avif" alt="" decoding="async" />
+        <div class="seam-shade"></div>
+        <div class="seam-night"></div>
+      </div>
+      <div class="seam-ghost"><img class="pale" src="assets/images/goro.avif" alt="" decoding="async" /></div>
+      <!-- V3: Aya's ghost is the first frame of her roster video (not the original illustration), placed
+           the same way, so when it lands it is exactly the frame the roster video is waiting on: no double
+           edge. (A video in this full-screen fixed layer slowed the whole page, measured: 16 fps against 61.) -->
+      <div class="seam-ghost">
+        <div class="living-frame pale">
+          <img
+            class="living-video"
+            src="assets/video/aya-roster-hf-poster.png"
+            alt=""
+            decoding="async"
+            data-video-size="1248 1664"
+            data-still-box="213.8 222.2 788.5 1182.7"
+            data-still-size="1024 1536"
+          />
+        </div><div class="living-frame true">
+          <img
+            class="living-video"
+            src="assets/video/aya-roster-hf-poster.png"
+            alt=""
+            decoding="async"
+            data-video-size="1248 1664"
+            data-still-box="213.8 222.2 788.5 1182.7"
+            data-still-size="1024 1536"
+          />
+        </div>
+      </div>
+      <div class="seam-ghost"><img class="pale" src="assets/images/shion.avif" alt="" decoding="async" /></div>
+      <p class="seam-line story">The gods are offline.<br /><span class="accent">The ghosts are not.</span></p>
+    </div>
+    <!-- Scripts: the loader starts downloads, then Three.js r128 and Lenis, then the page modules -->
+    <script src="js/loader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" crossorigin="anonymous"></script>
+    <script src="js/vendor/lenis-1.3.27.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

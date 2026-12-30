@@ -1,0 +1,1 @@
+var e=(e,t={})=>e.replaceAll(/\{(\w+)\}/g,(e,n)=>String(t[n]??``));export{e as t};

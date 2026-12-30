@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-arena-state="loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111415" />
+    <meta
+      name="description"
+      content="Lead Wren, Oda and Tamsin in a full-screen 3D battle against the Foundry Warden."
+    />
+    <title>Brasswater Foundry — A tale of steam and salt</title>
+    <link rel="icon" href="assets/ui/gear.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="assets/fonts/foundry-slab.woff2"
+    />
+    <style>
+      html {
+        background: #0b1415;
+      }
+      #arena-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: #0b1415;
+        color: #e7cc9e;
+      }
+      html[data-arena-state="ready"] #arena-loading,
+      html:not([data-arena-state="ready"]) .skip {
+        display: none;
+      }
+      #battle[inert] {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      window.foundryBoot = (() => {
+        const root = document.documentElement;
+        let assets = 0,
+          controls = false,
+          rendered = false;
+        function fail() {
+          root.dataset.arenaState = "error";
+          document.getElementById("battle")?.setAttribute("inert", "");
+        }
+        function reveal() {
+          if (!controls || !rendered || root.dataset.arenaState !== "loading")
+            return;
+          root.dataset.arenaState = "ready";
+          document.getElementById("battle").removeAttribute("inert");
+        }
+        window.addEventListener(
+          "error",
+          (event) => {
+            if (
+              root.dataset.arenaState === "loading" &&
+              (event.target instanceof HTMLScriptElement || event.filename)
+            )
+              fail();
+          },
+          true,
+        );
+        return {
+          assetReady(value) {
+            if (root.dataset.arenaState === "loading") {
+              root.style.setProperty("--load", (++assets / 7).toFixed(3));
+              if (assets === 6)
+                document.getElementById("loading-status").textContent =
+                  "Lighting the furnace…";
+            }
+            return value;
+          },
+          controlsReady() {
+            controls = true;
+            reveal();
+          },
+          frameReady() {
+            rendered = true;
+            reveal();
+          },
+          fail,
+        };
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=5" />
+  </head>
+  <body>
+    <div id="arena-loading" aria-labelledby="loading-title">
+      <div class="loading-content">
+        <div class="pressure-dial" aria-hidden="true"><i></i></div>
+        <h2 id="loading-title">Brasswater Foundry</h2>
+        <p id="loading-status" role="status">Loading the foundry…</p>
+        <div class="load-track" aria-hidden="true"><i></i></div>
+        <div class="load-error" role="alert">
+          <p>The 3D arena couldn’t start.</p>
+          <button type="button" id="retry-arena">Try again</button>
+        </div>
+        <noscript>Enable JavaScript to play.</noscript>
+      </div>
+    </div>
+    <a class="skip" href="#action-controls">Skip to battle commands</a>
+    <main>
+      <section id="battle" aria-labelledby="game-title" inert>
+        <div class="battle-stage">
+          <canvas
+            id="foundry-field"
+            tabindex="0"
+            hidden
+            aria-label="Brasswater battle arena. Drag or use the arrow keys to orbit. Press Home to reset the view. Select a target on the battlefield or cycle targets with the enemy name."
+          ></canvas>
+          <div id="target-mark" aria-hidden="true" hidden>
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <header class="top-plates">
+            <h1 id="game-title" class="frame title-plate">
+              <img src="assets/ui/gear.png" alt="" />Brasswater Foundry
+            </h1>
+            <div class="frame boss-plate">
+              <button type="button" id="target-name" title="Select next target">
+                Foundry Warden
+              </button>
+              <div class="red-rail">
+                <div
+                  class="meter red"
+                  id="battle-hp"
+                  role="meter"
+                  aria-label="Foundry Warden HP"
+                  aria-valuemin="0"
+                  aria-valuemax="1200"
+                  aria-valuenow="1200"
+                >
+                  <i></i>
+                </div>
+              </div>
+              <p
+                id="warden-intent"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></p>
+            </div>
+          </header>
+          <div class="frame battle-result" id="battle-result" hidden>
+            <h2 id="result-title"></h2>
+            <button type="button" id="replay">Play again</button>
+          </div>
+          <div class="hit-layer" aria-hidden="true">
+            <span class="damage-number"></span>
+            <span class="damage-number"></span>
+            <span class="damage-number"></span>
+          </div>
+        </div>
+        <div class="battle-console">
+          <div class="command-area">
+            <div
+              id="action-menu"
+              class="frame action-menu"
+              aria-labelledby="menu-heading"
+              hidden
+            ></div>
+            <div
+              class="commands"
+              id="action-controls"
+              tabindex="-1"
+              role="group"
+              aria-label="Battle commands"
+              aria-describedby="warden-intent"
+            >
+              <button type="button" class="frame command" data-command="attack">
+                <img src="assets/ui/attack.png" alt="" />Attack
+              </button>
+              <button
+                type="button"
+                class="frame command"
+                data-command="arts"
+                aria-expanded="false"
+                aria-controls="action-menu"
+              >
+                <img src="assets/ui/arts.png" alt="" />Arts
+              </button>
+              <button
+                type="button"
+                class="frame command"
+                data-command="item"
+                aria-expanded="false"
+                aria-controls="action-menu"
+              >
+                <img src="assets/ui/item.png" alt="" />Item
+              </button>
+              <button type="button" class="frame command" data-command="guard">
+                <img src="assets/ui/guard.png" alt="" />Guard
+              </button>
+            </div>
+          </div>
+          <div
+            class="party-hud"
+            aria-label="Party battle status"
+            id="party-hud"
+          ></div>
+          <div
+            id="battle-status"
+            class="sr-only"
+            role="status"
+            aria-atomic="true"
+          ></div>
+        </div>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const address = new URL(location.href);
+        const retry = address.searchParams.get("arenaRetry");
+        if (retry) {
+          address.searchParams.delete("arenaRetry");
+          try {
+            history.replaceState(history.state, "", address.href);
+          } catch {}
+        }
+        document.getElementById("retry-arena").addEventListener("click", () => {
+          const next = new URL(location.href);
+          next.searchParams.set("arenaRetry", String(Date.now()));
+          location.replace(next.href);
+        });
+        const scripts = [
+          "sound.js?v=3",
+          "assets/vendor/three.r149.min.js",
+          "assets/stage/gallery.js",
+          "assets/stage/deck.js",
+          "assets/stage/cast.js",
+          "cast.js?v=6",
+          "foundry-atmosphere.js?v=6",
+          "foundry-hall.js?v=6",
+          "skill-effects.js?v=6",
+          "battle-scene.js?v=7",
+          "game.js?v=7",
+        ];
+        async function loadScripts() {
+          // Keep the large cast download from competing with every module at once.
+          for (let i = 0; i < scripts.length; i += 3) {
+            await Promise.all(
+              scripts.slice(i, i + 3).map(
+                (source) =>
+                  new Promise((resolve, reject) => {
+                    const url = new URL(source, document.baseURI);
+                    if (retry) url.searchParams.set("retry", retry);
+                    const script = document.createElement("script");
+                    script.async = false;
+                    script.onload = resolve;
+                    script.onerror = () =>
+                      reject(new Error("Could not load " + source));
+                    script.src = url.href;
+                    document.head.append(script);
+                  }),
+              ),
+            );
+          }
+        }
+        loadScripts().catch((error) => {
+          console.warn("Foundry startup failed", error);
+          foundryBoot.fail();
+        });
+      })();
+    </script>
+  </body>
+</html>

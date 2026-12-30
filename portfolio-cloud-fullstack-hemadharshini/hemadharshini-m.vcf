@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Hemadharshini M
+N:M;Hemadharshini;;;
+TITLE:Cloud Computing Student & AWS Developer
+ORG:VHILV Tech
+EMAIL;TYPE=INTERNET:hemadharshinimarimuthu@gmail.com
+URL:https://hemadharshini.me/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/hema-dharshini07/
+X-SOCIALPROFILE;TYPE=github:https://github.com/hema772
+ADR;TYPE=WORK:;;;TN;;;India
+NOTE:Computer Science student focused on Cloud Computing and AWS via VHILV 
+ Technologies. First Prize winner at TNWISE 2026 for Smart SaltCare\, backe
+ d by hackathons and startup recognitions.
+END:VCARD

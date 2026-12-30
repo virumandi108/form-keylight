@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+.next/
+.nuxt/
+_site/
+out/
+
+# Tooling & OS
+.vercel/
+.DS_Store
+*.log
+
+# Secrets & root archives
+.env
+.env.*
+!.env.example
+/*.zip

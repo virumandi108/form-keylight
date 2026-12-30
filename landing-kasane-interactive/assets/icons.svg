@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- KASANE's icon set. One 24 × 24 grid, one stroke: no stroke or colour is set here, so every icon
+       takes them from the .icon rule in css/base.css (stroke: currentColor, 1.5 px, round ends).
+       Use one with <svg class="icon"><use href="assets/icons.svg#torii"></use></svg>.
+       A few icons read a CSS variable (icon-sway, icon-waves, icon-open, each with two leading dashes):
+       custom properties cross into the use copy, so the button that holds the icon can animate its parts.
+       XML comments can't contain two dashes in a row, which is why they're spelled out here. -->
+
+  <!-- The brand mark: the red sun rising behind the torii -->
+  <symbol id="mark" viewBox="0 0 24 24">
+    <circle cx="12" cy="10" r="6.4" style="fill: var(--icon-sun, #d9442f); stroke: none" />
+    <path d="M3.2 7.4c3.4 1.2 14.2 1.2 17.6 0M5.6 11.2h12.8M8 8.4V21M16 8.4V21" />
+  </symbol>
+
+  <!-- Go through: enter a district, a chapter, the world -->
+  <symbol id="torii" viewBox="0 0 24 24">
+    <path d="M3 7c3.5 1.2 14.5 1.2 18 0M5.5 10.5h13M8 8v12.5M16 8v12.5M12 8.2v2.3" />
+  </symbol>
+
+  <!-- Go down: the forest stairs, used to descend into the page -->
+  <symbol id="steps" viewBox="0 0 24 24">
+    <path d="M3.5 5.5h4v4.3H12v4.3h4.5v4.4h4" />
+  </symbol>
+
+  <!-- A hanko seal: claim or forge a sigil -->
+  <symbol id="seal" viewBox="0 0 24 24">
+    <rect x="4.5" y="4.5" width="15" height="15" rx="3" />
+    <path d="M8.8 9.2h6.4M12 7.6v8.8M8.6 12.8h6.8M9.6 16.4h4.8" />
+  </symbol>
+
+  <!-- A temple bell: sound. It swings with icon-sway and its ripples show with icon-waves while sound is on.
+       (The first version was a furin, the summer wind bell, but at 24 px it read as a mushroom.) -->
+  <symbol id="bell" viewBox="0 0 24 24">
+    <g style="transform-origin: 12px 3px; transform: rotate(var(--icon-sway, 0deg))">
+      <path d="M12 2.6v1.6M8 16.2V10a4 4 0 0 1 8 0v6.2M8 12.4h8M6.2 16.2h11.6M10.4 18.6a1.7 1.7 0 0 0 3.2 0" />
+    </g>
+    <path d="M20 7.6c1.3 1.8 1.3 4.6 0 6.4M4 7.6c-1.3 1.8-1.3 4.6 0 6.4" style="opacity: var(--icon-waves, 1); transition: opacity .3s" />
+  </symbol>
+
+  <!-- An enso, the brush circle: begin again -->
+  <symbol id="enso" viewBox="0 0 24 24">
+    <path d="M16 5.07A8 8 0 1 0 19.73 9.93" />
+  </symbol>
+
+  <!-- Play a film: a triangle inside the enso -->
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M16 5.07A8 8 0 1 0 19.73 9.93" />
+    <path d="M10.2 8.8v6.4l5-3.2Z" style="fill: currentColor" />
+  </symbol>
+
+  <!-- Open and close a list: the vertical stroke folds away when the button sets icon-open to 1 -->
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path d="M5 12h14" />
+    <path d="M12 5v14" style="transform-origin: 12px 12px; transform: scaleY(calc(1 - var(--icon-open, 0))); transition: transform .35s" />
+  </symbol>
+
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+  </symbol>
+
+  <symbol id="next" viewBox="0 0 24 24">
+    <path d="M9.5 5.5 16 12l-6.5 6.5" />
+  </symbol>
+
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 4.5V15M7.5 10.5 12 15l4.5-4.5M5.5 19.5h13" />
+  </symbol>
+
+  <!-- Seigaiha, the wave pattern: motion -->
+  <symbol id="wave" viewBox="0 0 24 24">
+    <path d="M4 17a8 8 0 0 1 16 0M7.5 17a4.5 4.5 0 0 1 9 0M10.8 17a1.2 1.2 0 0 1 2.4 0" />
+  </symbol>
+
+  <!-- A paper lantern: about this world -->
+  <symbol id="lantern" viewBox="0 0 24 24">
+    <path d="M9.5 3.5h5M9.5 20.5h5M12 2v1.5" />
+    <rect x="7" y="5" width="10" height="14" rx="5" />
+    <path d="M7.4 9.5h9.2M7.1 12h9.8M7.4 14.5h9.2" />
+  </symbol>
+</svg>

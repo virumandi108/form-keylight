@@ -1,0 +1,55 @@
+# Anandram
+
+> Cybersecurity Student & Cloud Engineer, based in Chennai, India. Cybersecurity student and cloud engineer specializing in secure-by-design cloud architecture, security guardrails, and automated incident response on AWS. Founder of Arifa Cyber Corps.
+
+- Customer engagements: 3 (Financial services and enterprise customers)
+- Years at AWS: 2+
+- AWS Projects: 4 (Production-shaped architectures and labs)
+- Students Mentored: 500+ (Sessions conducted via Arifa Cyber Corps)
+- AWS Student Builder: 1st (1st Prize in cloud learning & community)
+- Google Ambassador: Lead (Selected Google Student Ambassador)
+- Active certifications: Fortinet Certified Associate in Cybersecurity, Certified Red Team Operations Management (CRTOM), Certified Cybersecurity Educator Professional (CCEP), SC-200: Mitigate Threats using Microsoft Defender XDR, AZ-700: Designing Microsoft Azure Networking Solutions, Palo Alto Networks: Cloud Security Fundamentals, AWS Certified Cloud Practitioner, Engineer AI Agents with Agent Development Kit (ADK), API Security Fundamentals '25, IBM: Cybersecurity Fundamentals, IBM: Security Operations Center in Practice, Cisco: Introduction to Cybersecurity, Fortinet: FortiGate 7.4 Operator, Fortinet: Introduction to the Threat Landscape 3.0, Reliance Foundation: Security Analyst Certificate Programme, Reliance Foundation: Foundation Course in Application Security, EC-Council: SQL Injection Attacks, Red Team Leaders: Cyber Security Architecture v1, NPTEL: Cloud Computing (Elite), LinkedIn Learning: Vulnerability Management in Cybersecurity, Cybercrime Investigation: Hands-on Approach, OpenLearn: Gamified Intelligent Cyber Aptitude & Skills Training
+
+## Pages
+
+- [Full profile](https://arenredd.github.io/index.md): the whole portfolio as Markdown
+- [Resume](https://arenredd.github.io/resume.pdf): PDF resume
+- [vCard](https://arenredd.github.io/anandram-mohan.vcf): contact card
+- [Website](https://arenredd.github.io/): interactive portfolio
+
+## Sections
+
+- [About me](https://arenredd.github.io/#about): Cloud consultant at AWS, open-source contributor
+- [Experience](https://arenredd.github.io/#experience): Where I've worked
+- [Education](https://arenredd.github.io/#education): AIT (B.E. CSE Cybersecurity)
+- [Skills & Technologies](https://arenredd.github.io/#skills): What I work with
+- [Things I've built](https://arenredd.github.io/#projects): Projects and samples
+- [Achievements](https://arenredd.github.io/#achievements): Certifications, contests, hackathons
+- [Focus Areas](https://arenredd.github.io/#services): What I work on
+- [Developer Activity](https://arenredd.github.io/#stats): GitHub contributions and activity
+- [News](https://arenredd.github.io/#news): Hackathon victories, releases and leadership milestones, newest first
+- [Let's talk](https://arenredd.github.io/#contact): Send a note or schedule a chat
+
+## Data
+
+- [personal.json](https://arenredd.github.io/data/personal.json)
+- [experience.json](https://arenredd.github.io/data/experience.json)
+- [projects.json](https://arenredd.github.io/data/projects.json)
+- [skills.json](https://arenredd.github.io/data/skills.json)
+- [achievements.json](https://arenredd.github.io/data/achievements.json)
+- [education.json](https://arenredd.github.io/data/education.json)
+- [news.json](https://arenredd.github.io/data/news.json)
+- [services.json](https://arenredd.github.io/data/services.json)
+- [sections.json](https://arenredd.github.io/data/sections.json)
+- [glossary.json](https://arenredd.github.io/data/glossary.json)
+- [annotations.json](https://arenredd.github.io/data/annotations.json)
+- [ui.json](https://arenredd.github.io/data/ui.json)
+
+## Contact
+
+- Email: hello@anandram.me
+- LinkedIn: https://www.linkedin.com/in/anandram-mohan/
+- GitHub: https://github.com/ArenRedd
+- Schedule a chat: https://cal.com/anand-ram-yxexfl
+
+Personal projects and opinions are my own and do not represent Amazon or AWS.

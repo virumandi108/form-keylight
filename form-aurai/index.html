@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Innovation Voucher Program application — Arifa Innovation &amp; Incubation Council. Voucher A INR 3,00,000, Voucher B INR 7,00,000." />
+  <title>Apply — Innovation Voucher Program | Arifa Innovation &amp; Incubation Council</title>
+  <link href="https://db.onlinewebfonts.com/c/304a6edcec9f8858eeaafc2ac18243f4?family=Askan+Light" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    .page { position: relative; width: 100%; height: 100vh; overflow: hidden; font-family: 'Inter', sans-serif; background: #22302a; }
+
+    /* Video */
+    .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% center; }
+
+    /* Scrim: template white heading/subtitle sit directly over the video,
+       whose lower-left frames are pale; darken that area in the template's
+       own glass-black language so the text keeps contrast (and the dark
+       .page background above covers a video that fails to load). */
+    .scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.34) 42%, rgba(0,0,0,0.10) 72%, rgba(0,0,0,0.16) 100%); }
+    .heading, .subtitle, .welcome-hint { text-shadow: 0 1px 24px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
+    @media (min-width: 768px) { .bg-video { object-position: right center; } }
+    @media (min-width: 1024px) { .bg-video { object-position: center center; } }
+
+    /* Content Layer */
+    .content { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; padding: 1rem; }
+    @media (min-width: 640px) { .content { padding: 2rem 2.5rem; } }
+    @media (min-width: 1024px) { .content { padding: 2rem 3rem; } }
+
+    /* Nav */
+    .nav { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 0.75rem; }
+    .nav-left { display: flex; align-items: center; gap: 0.75rem; background: rgba(0,0,0,0.2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 1rem; padding: 0.625rem 1rem; border: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 640px) { .nav-left { gap: 1rem; padding: 1rem 1.5rem; } }
+    .logo-group { display: flex; align-items: center; gap: 0.5rem; }
+    .logo-svg { width: 1.25rem; height: 1.25rem; color: white; fill: currentColor; }
+    @media (min-width: 640px) { .logo-svg { width: 1.75rem; height: 1.75rem; } }
+    .brand { font-family: 'Askan Light', serif; color: white; font-size: 1rem; letter-spacing: 0.025em; }
+    @media (min-width: 640px) { .brand { font-size: 1.25rem; } }
+    .menu-btn { margin-left: 1rem; background: none; border: none; color: rgba(255,255,255,0.8); cursor: pointer; transition: color 0.2s; }
+    .menu-btn:hover { color: white; }
+    @media (min-width: 640px) { .menu-btn { margin-left: 8rem; } }
+    @media (min-width: 768px) { .menu-btn { margin-left: 16rem; } }
+    @media (min-width: 1024px) { .menu-btn { margin-left: 24rem; } }
+    .menu-icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .join-btn-top { display: none; background: white; color: #111827; font-weight: 500; font-size: 0.875rem; padding: 0.75rem 1.5rem; border-radius: 9999px; border: none; cursor: pointer; transition: background 0.2s; }
+    .join-btn-top:hover { background: rgba(255,255,255,0.9); }
+    @media (min-width: 640px) { .join-btn-top { display: block; } }
+
+    /* Mobile Menu */
+    .mobile-menu { display: none; position: absolute; top: 4.5rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 1rem; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.1); z-index: 50; flex-direction: column; gap: 1rem; }
+    .mobile-menu.open { display: flex; }
+    @media (min-width: 640px) { .mobile-menu { display: none !important; } }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1rem; }
+    .mobile-menu button { background: white; color: #111827; font-weight: 500; font-size: 0.875rem; padding: 0.75rem 1.5rem; border-radius: 9999px; border: none; cursor: pointer; width: 100%; }
+
+    /* Spacer - mobile only */
+    .spacer { flex: 1; }
+    @media (min-width: 640px) { .spacer { display: none; } }
+
+    /* Bottom Content */
+    .bottom { flex-shrink: 0; display: flex; flex-direction: column; padding-bottom: 1rem; }
+    @media (min-width: 640px) { .bottom { flex: 1; flex-direction: row; align-items: flex-end; padding-bottom: 3rem; margin-top: auto; } }
+    @media (min-width: 1024px) { .bottom { padding-bottom: 4rem; } }
+
+    .left-col { display: flex; flex-direction: column; gap: 1rem; width: 100%; }
+    @media (min-width: 640px) { .left-col { gap: 1.5rem; flex: 1; } }
+
+    .heading { font-family: 'Askan Light', serif; color: white; font-size: 2rem; line-height: 1.05; letter-spacing: -0.025em; max-width: 700px; }
+    @media (min-width: 640px) { .heading { font-size: 3.5rem; } }
+    @media (min-width: 768px) { .heading { font-size: 4.5rem; } }
+    @media (min-width: 1024px) { .heading { font-size: 5.5rem; } }
+
+    .subtitle { color: rgba(255,255,255,0.7); font-size: 0.75rem; max-width: 520px; line-height: 1.625; }
+    @media (min-width: 640px) { .subtitle { font-size: 1rem; } }
+    @media (min-width: 768px) { .subtitle { font-size: 1.125rem; } }
+
+    /* Form */
+    .email-form { display: flex; flex-direction: column; width: 100%; max-width: 480px; gap: 0.75rem; }
+    @media (min-width: 640px) { .email-form { flex-direction: row; gap: 0; } }
+    .input-wrapper { position: relative; display: flex; align-items: center; width: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 9999px; border: 1px solid rgba(255,255,255,0.1); }
+    .email-input { flex: 1; min-width: 0; background: transparent; color: white; padding: 0.75rem 1rem; border-radius: 9999px; font-size: 0.875rem; outline: none; border: none; }
+    .email-input::placeholder { color: rgba(255,255,255,0.5); }
+    @media (min-width: 640px) { .email-input { padding: 1rem 1.5rem; } }
+    .submit-btn { position: absolute; right: 0.375rem; background: white; color: #111827; font-size: 0.75rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 9999px; border: none; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+    .submit-btn:hover { background: rgba(255,255,255,0.9); }
+    @media (min-width: 640px) { .submit-btn { font-size: 0.875rem; padding: 0.75rem 1.5rem; } }
+
+    /* Pills */
+    .pill { background: rgba(0,0,0,0.3); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: white; font-size: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.1); }
+    .pills-mobile { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    @media (min-width: 640px) { .pills-mobile { display: none; } }
+    .pills-desktop { display: none; flex-direction: column; align-items: flex-end; gap: 0.5rem; align-self: flex-end; }
+    .pills-desktop .pill { font-size: 0.75rem; padding: 0.5rem 1rem; }
+    @media (min-width: 640px) { .pills-desktop { display: flex; } .pills-desktop .pill { font-size: 0.875rem; } }
+  
+    /* ── IVP flow additions: template glass (rgba(0,0,0,.3) + blur(12px) +
+       1px rgba(255,255,255,.1), radius 1rem / pill 9999px), white pill
+       buttons (#111827 on white), 0.2s ease transitions only ── */
+    .email-input { font-size: 16px; padding-right: 10.5rem; } /* >=16px: no iOS zoom */
+    @media (min-width: 640px) { .email-input { padding-right: 12rem; } }
+    .step[hidden] { display: none !important; }
+    .welcome-step { display: flex; flex-direction: column; gap: 1rem; }
+    @media (min-width: 640px) { .welcome-step { gap: 1.5rem; } }
+    .welcome-hint { color: rgba(255,255,255,0.7); font-size: 0.8125rem; }
+    .page:not(.in-flow) .progress, .page:not(.in-flow) .footbar { display: none; }
+    .in-flow .spacer { display: none; }
+    .in-flow .bottom { flex: 1; min-height: 0; }
+    @media (max-width: 639px) { .in-flow .left-col { flex: 1; min-height: 0; display: flex; flex-direction: column; } .in-flow #ivp-form { flex: 1; min-height: 0; } }
+    .in-flow #ivp-form { background: rgba(0,0,0,0.3); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; padding: 1.25rem; width: 100%; max-width: 680px; max-height: 100%; overflow-y: auto; scrollbar-width: none; transition: background 0.2s; }
+    .in-flow #ivp-form::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) { .in-flow #ivp-form { padding: 2rem; max-height: calc(100vh - 11rem); } }
+    .progress { height: 4px; border-radius: 9999px; background: rgba(255,255,255,0.18); overflow: hidden; margin-bottom: 1.25rem; }
+    .progressfill { height: 100%; width: 0; border-radius: 9999px; background: white; transition: width 0.2s; }
+    .qhead { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .qnum { flex: none; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 9999px; margin-top: 0.5rem; white-space: nowrap; }
+    .q { font-family: 'Askan Light', serif; color: white; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.025em; }
+    @media (min-width: 640px) { .q { font-size: 2.25rem; } }
+    .qdesc { color: rgba(255,255,255,0.7); font-size: 0.9375rem; line-height: 1.625; margin-top: 0.5rem; }
+    .fld, .teamfield input { width: 100%; font-size: 16px; font-family: 'Inter', sans-serif; color: white; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 9999px; padding: 1rem 1.5rem; outline: none; transition: border-color 0.2s; color-scheme: dark; }
+    .fld { margin-top: 1.25rem; }
+    .fld::placeholder, .teamfield input::placeholder { color: rgba(255,255,255,0.5); }
+    .fld:focus, .teamfield input:focus { border-color: rgba(255,255,255,0.6); }
+    .fld.area { border-radius: 1rem; resize: vertical; min-height: 130px; line-height: 1.625; }
+    .wordcount { color: rgba(255,255,255,0.6); font-size: 0.8125rem; margin-top: 0.5rem; text-align: right; }
+    .wordcount.ok { color: white; font-weight: 600; }
+    .actions { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .okbtn { background: white; color: #111827; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.875rem; padding: 0.75rem 1.5rem; border-radius: 9999px; border: none; cursor: pointer; transition: background 0.2s; }
+    .okbtn:hover { background: rgba(255,255,255,0.9); }
+    .hint { color: rgba(255,255,255,0.7); font-size: 0.8125rem; }
+    .skipbtn, .editbtn { background: none; border: none; cursor: pointer; color: white; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+    .skipbtn:hover, .editbtn:hover { color: rgba(255,255,255,0.8); }
+    .err { color: #ffb4ab; font-weight: 600; font-size: 0.875rem; margin-top: 1rem; }
+    @keyframes ivpshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .shake { animation: ivpshake 0.2s ease; }
+    .choices { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+    .choice { position: relative; display: flex; align-items: center; gap: 1rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; padding: 1rem 1.25rem; color: white; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice small { display: block; color: rgba(255,255,255,0.7); margin-top: 0.25rem; line-height: 1.5; }
+    .choice.on { background: white; color: #111827; }
+    .choice.on small { color: rgba(17,24,39,0.7); }
+    .tagkey { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.35); display: grid; place-items: center; font-size: 0.8125rem; font-weight: 600; }
+    .choice.on .tagkey { border-color: rgba(17,24,39,0.35); }
+    .upload { margin-top: 1.25rem; position: relative; }
+    .filein { position: absolute; opacity: 0; pointer-events: none; }
+    .drop { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 1rem; cursor: pointer; text-align: center; color: white; background: rgba(0,0,0,0.3); border: 1px dashed rgba(255,255,255,0.35); border-radius: 1rem; transition: border-color 0.2s, background 0.2s; }
+    .drop small { color: rgba(255,255,255,0.7); }
+    .drop:hover, .drop.drag { border-color: white; }
+    .dropicon { font-size: 1.375rem; font-weight: 600; }
+    .filechip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 9999px; padding: 0.75rem 1.25rem; color: white; font-size: 0.875rem; overflow-wrap: anywhere; }
+    .filechip[hidden], .drop[hidden] { display: none; }
+    .fileremove, .rowremove { background: none; border: none; color: white; font-size: 1.25rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
+    .fileremove:hover, .rowremove:hover { color: rgba(255,255,255,0.8); }
+    .teamcount { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; color: white; }
+    .teamcount .fld.small { width: 100px; margin-top: 0; text-align: center; }
+    .teamrow { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 0.75rem; align-items: end; margin-top: 1rem; }
+    @media (max-width: 639px) { .teamrow { grid-template-columns: auto 1fr auto; } .teamrow .teamfield:last-of-type { grid-column: 2; } }
+    .memberno { color: rgba(255,255,255,0.7); padding-bottom: 1rem; font-size: 0.875rem; }
+    .teamfield label { display: block; color: rgba(255,255,255,0.7); font-size: 0.8125rem; margin-bottom: 0.375rem; }
+    .rowremove { padding-bottom: 0.875rem; }
+    .addrow { margin-top: 1.25rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 9999px; color: white; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.875rem; padding: 0.75rem 1.5rem; cursor: pointer; transition: background 0.2s; }
+    .addrow:hover { background: rgba(0,0,0,0.45); }
+    .budgetrows { margin-top: 0.5rem; }
+    .budgetrow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); color: white; }
+    .money { display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.7); font-size: 0.8125rem; }
+    .money .fld { width: 150px; margin-top: 0; padding: 0.625rem 1rem; text-align: right; }
+    .meter { margin-top: 1.25rem; color: white; }
+    .meterhead { display: flex; justify-content: space-between; align-items: baseline; }
+    .metertrack { height: 8px; border-radius: 9999px; background: rgba(255,255,255,0.18); overflow: hidden; margin-top: 0.5rem; }
+    .meterfill { height: 100%; width: 0; border-radius: 9999px; background: white; transition: width 0.2s; }
+    .meterticks { display: flex; justify-content: space-between; color: rgba(255,255,255,0.6); font-size: 0.75rem; margin-top: 0.375rem; }
+    .meternote { color: rgba(255,255,255,0.7); font-size: 0.8125rem; margin-top: 0.375rem; }
+    .kicker { color: rgba(255,255,255,0.7); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .reviewtitle { font-family: 'Askan Light', serif; color: white; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.025em; margin-top: 0.5rem; }
+    .summary { margin-top: 1rem; }
+    .summary > div { display: flex; align-items: baseline; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .summary dt { color: rgba(255,255,255,0.7); font-weight: 500; min-width: 110px; font-size: 0.875rem; }
+    .summary dd { flex: 1; color: white; overflow-wrap: anywhere; }
+    .footbar { display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
+    .progresslabel { color: rgba(255,255,255,0.7); font-size: 0.8125rem; }
+    .navbtns { display: flex; gap: 0.5rem; }
+    .navbtn { width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 1.125rem; line-height: 1; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .navbtn:hover:not(:disabled) { background: white; color: #111827; }
+    .navbtn:disabled { opacity: 0.35; cursor: default; }
+    button:focus-visible, a:focus-visible, .choice:focus-within, .drop:focus-within { outline: 2px solid white; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <video autoplay loop muted playsinline class="bg-video" aria-hidden="true">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260618_174853_aac61aa2-0f3f-4cf1-bc78-7f657dd11164.mp4" type="video/mp4" />
+    </video>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="content">
+      <!-- Navigation -->
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="logo-group">
+            <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" class="logo-svg" aria-hidden="true">
+              <path d="M 228 0 C 172.772 0 128 44.772 128 100 L 128 0 L 0 0 L 0 28 C 0 83.228 44.772 128 100 128 L 0 128 L 0 256 L 28 256 C 83.228 256 128 211.228 128 156 L 128 256 L 256 256 L 256 228 C 256 172.772 211.228 128 156 128 L 256 128 L 256 0 Z" />
+            </svg>
+            <span class="brand">AIIC · IVP</span>
+          </div>
+          <button class="menu-btn" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg class="menu-icon" id="menuIcon" viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button class="join-btn-top" type="button" data-start>Start application</button>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#" onclick="return false">Voucher A · INR 3,00,000</a>
+        <a href="#" onclick="return false">Voucher B · INR 7,00,000</a>
+        <a href="#" onclick="return false">In-person pitch · Arifa Knowledge, Esanur, Keelaiyur, Tamil Nadu 611103</a>
+        <button type="button" data-start>Start application</button>
+      </div>
+
+      <!-- Spacer -->
+      <div class="spacer"></div>
+
+      <!-- Bottom Content -->
+      <div class="bottom">
+        <div class="left-col">
+          <form id="ivp-form" action="#" novalidate>
+            <div class="progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progressfill" id="progress-fill"></div></div>
+
+            <section class="step welcome-step" data-step data-validate="welcome">
+              <h1 class="heading">Your innovation, funded to build.</h1>
+              <p class="subtitle">Arifa Innovation &amp; Incubation Council&rsquo;s Innovation Voucher Program — Voucher A is INR 3,00,000 and Voucher B is INR 7,00,000. Tell us about your project, your team and your budget, one question at a time. Shortlisted teams pitch in person at Arifa Knowledge, Esanur, Keelaiyur, Tamil Nadu 611103.</p>
+              <div class="email-form">
+                <div class="input-wrapper">
+                  <input type="email" class="email-input" placeholder="Your email address" id="emailInput" autocomplete="email" aria-label="Your email address" />
+                  <button type="button" class="submit-btn" data-next>Start application</button>
+                </div>
+              </div>
+              <p class="welcome-hint">Takes a few minutes · press <strong>Enter</strong> &#9166; to start — the problem statement and proposed solution need at least 80 words each, in your own words.</p>
+              <p class="err" role="alert" aria-live="assertive" hidden></p>
+              <div class="pills-mobile">
+            <span class="pill">Voucher A · INR 3,00,000</span>
+            <span class="pill">Voucher B · INR 7,00,000</span>
+            <span class="pill">In-person pitch · Esanur, Tamil Nadu</span>
+              </div>
+            </section>
+
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">1 →</span><div><label class="q" for="applicant_name">What's your name?</label><p class="qdesc">Your full name — this is who the decision email is addressed to.</p></div></div><input class="fld" id="applicant_name" name="applicant_name" type="text" placeholder="Type your answer here..." autocomplete="name"><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="email"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">2 →</span><div><label class="q" for="applicant_email">What's your email?</label><p class="qdesc">We email the manager's decision to this address, so double-check it.</p></div></div><input class="fld" id="applicant_email" name="applicant_email" type="email" placeholder="name@example.com" autocomplete="email"><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="phone"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">3 →</span><div><label class="q" for="applicant_phone">And your phone number?</label><p class="qdesc">A number we can reach you on about your application.</p></div></div><input class="fld" id="applicant_phone" name="applicant_phone" type="tel" placeholder="+91 ..." autocomplete="tel"><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="choice"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">4 →</span><div><p class="q" id="q-4">Which voucher are you applying for?</p><p class="qdesc">Choose the voucher that fits your project budget.</p></div></div><div class="tags choices" role="radiogroup" aria-labelledby="q-4"><label class="tag choice"><input type="radio" name="voucher" value="A"><span class="tagkey" aria-hidden="true">A</span><span><strong>Voucher A — INR 3,00,000</strong><small>For focused prototype work: design, materials and fabrication.</small></span></label><label class="tag choice"><input type="radio" name="voucher" value="B"><span class="tagkey" aria-hidden="true">B</span><span><strong>Voucher B — INR 7,00,000</strong><small>For larger builds that also need testing, certification and commercialisation support.</small></span></label></div><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">5 →</span><div><label class="q" for="incubation_center">Which incubation center are you with?</label><p class="qdesc">Name of the incubation center for this project.</p></div></div><input class="fld" id="incubation_center" name="incubation_center" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="optional"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">6 →</span><div><label class="q" for="mentor_name">Who is your mentor?</label><p class="qdesc">Optional — your faculty or industry mentor, if you have one.</p></div></div><input class="fld" id="mentor_name" name="mentor_name" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span><button type="button" class="skipbtn" data-skip>Skip</button></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="file" data-file-max-mb="10" data-file-exts=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden><div class="qhead"><span class="qnum" aria-hidden="true">7 →</span><div><label class="q" for="consent_letter">Attach your Knowledge Partner consent letter</label><p class="qdesc">Signed PDF, DOC, DOCX, JPG or PNG. Maximum 10 MB.</p></div></div>
+      <div class="upload" data-upload>
+        <input class="filein" id="consent_letter" name="consent_letter" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        <label class="drop" for="consent_letter"><span class="dropicon" aria-hidden="true">↑</span>
+          <span><strong>Choose file</strong> or drag here</span><small>Size limit 10 MB</small></label>
+        <div class="filechip" hidden><span class="filename">No file selected</span>
+          <button type="button" class="fileremove" data-remove-file aria-label="Remove file">×</button></div>
+      </div><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">8 →</span><div><label class="q" for="project_title">What's your project called?</label><p class="qdesc">Your project title — concise and descriptive.</p></div></div><input class="fld" id="project_title" name="project_title" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">9 →</span><div><label class="q" for="product_name">And the product name?</label><p class="qdesc">The working brand or product name.</p></div></div><input class="fld" id="product_name" name="product_name" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">10 →</span><div><label class="q" for="innovation_type">What type of innovation is it?</label><p class="qdesc">For example: Product, Process, Service, Business Model, Deep Tech / Hardware, Software / AI.</p></div></div><input class="fld" id="innovation_type" name="innovation_type" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">11 →</span><div><label class="q" for="sector">Which sector is it in?</label><p class="qdesc">Your primary sector.</p></div></div><input class="fld" id="sector" name="sector" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">12 →</span><div><label class="q" for="sub_sector">And the sub sector?</label><p class="qdesc">For example: Precision Irrigation, Diagnostic Imaging.</p></div></div><input class="fld" id="sub_sector" name="sub_sector" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="choice"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">13 →</span><div><p class="q" id="q-13">Is it a new invention, or an upgrade?</p><p class="qdesc">Is it an invention or an upgrade to an existing product or service?</p></div></div><div class="tags choices" role="radiogroup" aria-labelledby="q-13"><label class="tag choice"><input type="radio" name="invention_or_upgrade" value="New invention"><span class="tagkey" aria-hidden="true">A</span><span><strong>New invention</strong><small>A product or service that does not exist yet.</small></span></label><label class="tag choice"><input type="radio" name="invention_or_upgrade" value="Upgrade to existing product/service"><span class="tagkey" aria-hidden="true">B</span><span><strong>Upgrade to existing product/service</strong><small>An improvement on something already in the market.</small></span></label></div><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="minwords" data-min-words="80" hidden><div class="qhead"><span class="qnum" aria-hidden="true">14 →</span><div><label class="q" for="problem_statement">What problem are you solving?</label><p class="qdesc">Problem statement — the specific gap, who faces it, and why current alternatives fall short. At least 80 words, in your own words.</p></div></div><textarea class="fld area" id="problem_statement" name="problem_statement" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="problem_statement" data-min-words="80">0 words / min 80</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="minwords" data-min-words="80" hidden><div class="qhead"><span class="qnum" aria-hidden="true">15 →</span><div><label class="q" for="proposed_solution">What is your proposed solution?</label><p class="qdesc">Proposed solution — the core mechanism or approach behind it. At least 80 words, in your own words.</p></div></div><textarea class="fld area" id="proposed_solution" name="proposed_solution" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="proposed_solution" data-min-words="80">0 words / min 80</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">16 →</span><div><label class="q" for="detailed_description">Describe it in detail.</label><p class="qdesc">Detailed description of the product and services: architecture, components, workflows, deliverables and user experience.</p></div></div><textarea class="fld area" id="detailed_description" name="detailed_description" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="detailed_description">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">17 →</span><div><label class="q" for="scope">What is the scope of the project?</label><p class="qdesc">Scope — what is in scope for this phase, target users, and boundaries.</p></div></div><textarea class="fld area" id="scope" name="scope" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="scope">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">18 →</span><div><label class="q" for="need">Why is this project needed?</label><p class="qdesc">Need — market urgency, operational pain points, and evidence of demand.</p></div></div><textarea class="fld area" id="need" name="need" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="need">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">19 →</span><div><label class="q" for="competitive_technical_advantage">What is your competitive and technical advantage?</label><p class="qdesc">Your technical approach against existing competitors or standards.</p></div></div><textarea class="fld area" id="competitive_technical_advantage" name="competitive_technical_advantage" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="competitive_technical_advantage">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">20 →</span><div><label class="q" for="social_environmental_impact">What is the social and environmental impact?</label><p class="qdesc">Sustainability, energy, waste, employment or community outcomes.</p></div></div><textarea class="fld area" id="social_environmental_impact" name="social_environmental_impact" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="social_environmental_impact">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">21 →</span><div><label class="q" for="collaborations">Who are you collaborating with?</label><p class="qdesc">Collaborations with other companies or organisations, universities or labs — or “None at present”.</p></div></div><textarea class="fld area" id="collaborations" name="collaborations" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="collaborations">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">22 →</span><div><label class="q" for="tangible_benefits">What tangible benefits do you expect?</label><p class="qdesc">Quantify time saved, yield gain, error reduction, revenue or cost reductions.</p></div></div><textarea class="fld area" id="tangible_benefits" name="tangible_benefits" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="tangible_benefits">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">23 →</span><div><label class="q" for="price_advantage">What is the price advantage to customers?</label><p class="qdesc">Unit cost or total cost of ownership against alternatives.</p></div></div><textarea class="fld area" id="price_advantage" name="price_advantage" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="price_advantage">0 words</p><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="team"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">24 →</span><div><label class="q" for="team_member_count">Who is on your team?</label><p class="qdesc">Number of team members, and each member's role and discipline.</p></div></div>
+      <div class="teamcount"><label for="team_member_count">Number of team members</label>
+        <input class="fld small" id="team_member_count" name="team_member_count" type="number" min="1" max="50" step="1" value="1"></div>
+      <div id="team-members" class="teammembers">
+        <div class="teamrow"><span class="memberno"><b>01</b></span>
+          <div class="teamfield"><label>Member 1 role</label><input class="fld" name="team_role" type="text" placeholder="Role"></div>
+          <div class="teamfield"><label>Member 1 discipline</label><input class="fld" name="team_discipline" type="text" placeholder="Discipline"></div>
+          <button type="button" class="rowremove" aria-label="Remove team member">×</button></div>
+      </div>
+      <button type="button" class="addrow" id="add-team-member">+ Add team member</button><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="optional"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">25 →</span><div><label class="q" for="team_diversity_description">Anything about your team's diversity?</label><p class="qdesc">Optional — describe the mix of skills and backgrounds in your team, and who benefits from the project.</p></div></div><textarea class="fld area" id="team_diversity_description" name="team_diversity_description" rows="4" placeholder="Type your answer here..."></textarea><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span><button type="button" class="skipbtn" data-skip>Skip</button></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="budget"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">26 →</span><div><p class="q" id="q-26">How will you spend the voucher?</p><p class="qdesc">Budget in INR across six categories. Enter 0 if a category does not apply — the total is calculated for you.</p></div></div><div class="budgetrows"><div class="budgetrow"><label for="budget_rd_design">R&D and design</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_rd_design" name="budget_rd_design" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_raw_materials">Raw materials</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_raw_materials" name="budget_raw_materials" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_fabrication_prototype">Fabrication and prototype</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_fabrication_prototype" name="budget_fabrication_prototype" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_ipr_patents">IPR and patents</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_ipr_patents" name="budget_ipr_patents" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_market_research_testing_certification">Market research, testing and certification</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_market_research_testing_certification" name="budget_market_research_testing_certification" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_feasibility_commercialisation">Feasibility and commercialisation</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_feasibility_commercialisation" name="budget_feasibility_commercialisation" type="number" min="0" step="1" value="0"></span></div></div>
+      <div class="meter" aria-live="polite"><div class="meterhead"><span>Total</span><strong>INR <span id="budget-total">0</span></strong></div>
+      <div class="metertrack" aria-hidden="true"><div class="meterfill" id="meter-fill"></div></div>
+      <div class="meterticks"><span>INR 0</span><span id="meter-max">Select voucher A or B</span></div>
+      <p class="meternote" id="meter-note">Choose a voucher to scale this bar.</p></div><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="date"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">27 →</span><div><label class="q" for="target_completion_date">When will it be ready?</label><p class="qdesc">Target completion date for the prototype or market-ready product.</p></div></div><input class="fld" id="target_completion_date" name="target_completion_date" type="date" placeholder=""><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="file" data-file-max-mb="15" data-file-exts=".ppt,.pptx,.pdf" hidden><div class="qhead"><span class="qnum" aria-hidden="true">28 →</span><div><label class="q" for="deck">Attach your presentation</label><p class="qdesc">PPT, PPTX or PDF. Maximum 15 MB.</p></div></div>
+      <div class="upload" data-upload>
+        <input class="filein" id="deck" name="deck" type="file" accept=".ppt,.pptx,.pdf">
+        <label class="drop" for="deck"><span class="dropicon" aria-hidden="true">↑</span>
+          <span><strong>Choose file</strong> or drag here</span><small>Size limit 15 MB</small></label>
+        <div class="filechip" hidden><span class="filename">No file selected</span>
+          <button type="button" class="fileremove" data-remove-file aria-label="Remove file">×</button></div>
+      </div><div class="actions"><button type="button" class="submit okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="none"  hidden><p class="kicker">Almost done</p><h2 class="reviewtitle">Ready to submit?</h2>
+      <p class="qdesc">Check the essentials below. By submitting, you confirm the details are accurate and the text is your own work.</p>
+      <dl class="summary"><div><dt>Name</dt><dd data-summary="applicant_name">—</dd><button type="button" class="editbtn" data-goto-field="applicant_name">Edit</button></div><div><dt>Email</dt><dd data-summary="applicant_email">—</dd><button type="button" class="editbtn" data-goto-field="applicant_email">Edit</button></div><div><dt>Voucher</dt><dd data-summary="voucher">—</dd><button type="button" class="editbtn" data-goto-field="voucher">Edit</button></div><div><dt>Project</dt><dd data-summary="project_title">—</dd><button type="button" class="editbtn" data-goto-field="project_title">Edit</button></div><div><dt>Product</dt><dd data-summary="product_name">—</dd><button type="button" class="editbtn" data-goto-field="product_name">Edit</button></div><div><dt>Team</dt><dd data-summary="team">—</dd><button type="button" class="editbtn" data-goto-field="team_member_count">Edit</button></div><div><dt>Budget total</dt><dd data-summary="budget">—</dd><button type="button" class="editbtn" data-goto-field="budget_rd_design">Edit</button></div><div><dt>Target date</dt><dd data-summary="target_completion_date">—</dd><button type="button" class="editbtn" data-goto-field="target_completion_date">Edit</button></div><div><dt>Presentation</dt><dd data-summary="deck">—</dd><button type="button" class="editbtn" data-goto-field="deck">Edit</button></div></dl><div class="actions"><button type="submit" class="submit okbtn">Preview — submission is disabled</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+
+            <div class="footbar">
+        <p class="progresslabel" id="progress-label" aria-hidden="true">0% completed</p>
+        <div class="navbtns">
+          <button type="button" class="navbtn" id="nav-prev" aria-label="Previous question">⌃</button>
+          <button type="button" class="navbtn" id="nav-next" aria-label="Next question">⌄</button>
+        </div>
+      </div>
+          </form>
+        </div>
+
+        <div class="pills-desktop">
+            <span class="pill">Voucher A · INR 3,00,000</span>
+            <span class="pill">Voucher B · INR 7,00,000</span>
+            <span class="pill">In-person pitch · Esanur, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Template menu toggle (verbatim behaviour) + start buttons */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      menuToggle.setAttribute('aria-expanded', menuOpen);
+      menuIcon.innerHTML = menuOpen
+        ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+        : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.querySelector('.bg-video');
+      v.removeAttribute('autoplay'); v.pause();
+    }
+    document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => {
+      mobileMenu.classList.remove('open'); menuOpen = false;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      const welcome = document.querySelector('.welcome-step');
+      if (!welcome.hidden) welcome.querySelector('[data-next]').click();
+      else document.getElementById('ivp-form').scrollTop = 0;
+    }));
+    /* keep welcome pill and Q2 email in sync */
+    const pillEmail = document.getElementById('emailInput');
+    const q2Email = document.querySelector('[name=applicant_email]');
+    q2Email.addEventListener('input', () => { pillEmail.value = q2Email.value; });
+
+/* ── IVP one-question flow; step motion reuses the template's only
+      motion language: 0.2s ease transitions (menu/button hovers) ── */
+(() => {
+  const form = document.getElementById('ivp-form');
+  const steps = [...form.querySelectorAll('[data-step]')];
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-label');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'ease';
+  let cur = 0, firstShow = true;
+
+  const words = t => (t.trim().match(/\S+/g) || []).length;
+  const inr = n => n.toLocaleString('en-IN');
+
+  function animateIn(step) {
+    if (reduced || !Element.prototype.animate) return;
+    const kids = [...step.children];
+    kids.forEach((el, i) => {
+      const masked = i === 0;
+      el.animate(masked
+        ? [{opacity:0, transform:'translate3d(0,10px,0)', clipPath:'inset(0 0 100% 0)'},
+           {opacity:1, transform:'none', clipPath:'inset(0 0 0 0)'}]
+        : [{opacity:0, transform:'translate3d(0,8px,0)'},
+           {opacity:1, transform:'none'}],
+        {delay: i * 30, duration: 200, easing: EASE, fill: 'both'});
+    });
+  }
+  function show(i, focus = true) {
+    steps.forEach((s, j) => { s.hidden = j !== i; });
+    cur = i;
+    const pct = Math.round(i / (steps.length - 1) * 100);
+    fill.style.width = pct + '%';
+    fill.parentElement.setAttribute('aria-valuenow', pct);
+    document.querySelector('.page').classList.toggle('in-flow', i > 0);
+    label.textContent = pct + '% completed';
+    document.getElementById('nav-prev').disabled = i === 0;
+    document.getElementById('nav-next').disabled = i === steps.length - 1;
+    if (i === steps.length - 1) fillSummary();
+    if (firstShow) firstShow = false; else animateIn(steps[i]);
+    const scroller = steps[i].closest('#ivp-form');
+    if (scroller) scroller.scrollTop = 0;
+    if (focus) {
+      const t = steps[i].querySelector('input:not([type=radio]):not([type=file]), textarea, [data-next], button[type=submit]');
+      if (t) setTimeout(() => t.focus({preventScroll: true}), reduced ? 0 : 120);
+    }
+  }
+  function fail(step, msg) {
+    const e = step.querySelector('.err');
+    e.textContent = msg; e.hidden = false;
+    if (!reduced) { step.classList.remove('shake'); void step.offsetWidth; step.classList.add('shake'); }
+    return false;
+  }
+  function validate(step) {
+    const kind = step.dataset.validate;
+    const e = step.querySelector('.err'); if (e) e.hidden = true;
+    if (kind === 'welcome') {
+      const em = document.getElementById('emailInput').value.trim();
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))
+        return fail(step, 'That email address does not look complete — or clear it and start.');
+      if (em) form.querySelector('[name=applicant_email]').value = em;
+      return true;
+    }
+    if (kind === 'none' || kind === 'optional') return true;
+    if (kind === 'choice') {
+      return step.querySelector('input[type=radio]:checked') ? true : fail(step, 'Please choose one option.');
+    }
+    if (kind === 'file') {
+      const inp = step.querySelector('input[type=file]');
+      if (!inp.files.length) return fail(step, 'Please attach the file to continue.');
+      const f = inp.files[0], max = +step.dataset.fileMaxMb * 1024 * 1024;
+      const exts = step.dataset.fileExts.split(',');
+      if (!exts.some(x => f.name.toLowerCase().endsWith(x))) return fail(step, 'That file type is not accepted here.');
+      if (f.size > max) return fail(step, 'File is larger than ' + step.dataset.fileMaxMb + ' MB.');
+      return true;
+    }
+    if (kind === 'team') {
+      const rows = [...step.querySelectorAll('.teamrow')];
+      const count = +step.querySelector('#team_member_count').value;
+      if (!count || count < 1 || count > 50) return fail(step, 'Enter the number of team members (1–50).');
+      for (const r of rows) {
+        const [role, disc] = r.querySelectorAll('input');
+        if (!role.value.trim() || !disc.value.trim()) return fail(step, "Fill in every member's role and discipline.");
+      }
+      return true;
+    }
+    if (kind === 'budget') {
+      for (const inp of step.querySelectorAll('.milestone-cost')) {
+        if (inp.value === '' || +inp.value < 0) return fail(step, 'Enter 0 or more in every budget category.');
+      }
+      return true;
+    }
+    const inp = step.querySelector('input, textarea');
+    const v = inp.value.trim();
+    if (!v) return fail(step, 'Please answer this question to continue.');
+    if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return fail(step, 'That email address does not look complete.');
+    if (kind === 'phone' && v.replace(/\D/g, '').length < 10) return fail(step, 'Enter a phone number with at least 10 digits.');
+    if (kind === 'date') {
+      const today = new Date(); today.setHours(0,0,0,0);
+      if (new Date(v + 'T00:00:00') <= today) return fail(step, 'Target completion date must be in the future.');
+    }
+    if (kind === 'minwords' && words(v) < 80)
+      return fail(step, 'At least 80 words needed — currently ' + words(v) + '. Write it in your own words.');
+    return true;
+  }
+  function next() { if (cur < steps.length - 1 && validate(steps[cur])) show(cur + 1); }
+  function prev() { if (cur > 0) show(cur - 1); }
+
+  form.addEventListener('click', ev => {
+    if (ev.target.closest('[data-next]')) next();
+    if (ev.target.closest('[data-skip]')) { if (cur < steps.length - 1) show(cur + 1); }
+    const gotoBtn = ev.target.closest('[data-goto-field]');
+    if (gotoBtn) {
+      const field = form.querySelector('[name="' + gotoBtn.dataset.gotoField + '"]');
+      const idx = steps.indexOf(field.closest('[data-step]'));
+      if (idx >= 0) show(idx);
+    }
+  });
+  document.getElementById('nav-prev').addEventListener('click', prev);
+  document.getElementById('nav-next').addEventListener('click', next);
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const e = steps[cur].querySelector('.err');
+    e.textContent = 'Preview — submission is disabled in this design variant.';
+    e.hidden = false;
+  });
+
+  /* choices: select + tick/pop + auto-advance; A/B letter keys */
+  form.querySelectorAll('.choice input[type=radio]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const step = radio.closest('[data-step]');
+      step.querySelectorAll('.choice').forEach(c => c.classList.toggle('on', c.contains(radio) && radio.checked));
+      if (!reduced && Element.prototype.animate) {
+        const mark = radio.closest('.choice').querySelector('.tool__mark, .tagkey');
+        if (mark) mark.animate(
+          [{transform:'scale(.4)'},{transform:'scale(1.25)',offset:.6},{transform:'scale(1)'}],
+          {duration:200, easing:EASE});
+      }
+      setTimeout(() => { if (steps[cur] === step) next(); }, reduced ? 60 : 260);
+    });
+  });
+
+  document.addEventListener('keydown', ev => {
+    const step = steps[cur];
+    const tag = (document.activeElement || {}).tagName;
+    if (ev.key === 'Enter') {
+      if (tag === 'TEXTAREA' && !(ev.ctrlKey || ev.metaKey)) return;
+      if (tag === 'BUTTON') return; /* native Enter-click on OK/Skip/chevrons/submit */
+      ev.preventDefault();
+      if (cur === steps.length - 1) form.requestSubmit(); else next();
+      return;
+    }
+    if ((ev.key === 'a' || ev.key === 'b' || ev.key === 'A' || ev.key === 'B')
+        && step.dataset.validate === 'choice' && (tag !== 'INPUT' || document.activeElement.type === 'radio') && tag !== 'TEXTAREA') {
+      const radios = step.querySelectorAll('input[type=radio]');
+      const r = radios[ev.key.toLowerCase() === 'a' ? 0 : 1];
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change')); }
+      else if (r) next();
+    }
+  });
+
+  /* word counts */
+  form.querySelectorAll('[data-count-for]').forEach(el => {
+    const ta = form.querySelector('[name="' + el.dataset.countFor + '"]');
+    const min = el.dataset.minWords;
+    ta.addEventListener('input', () => {
+      const n = words(ta.value);
+      el.textContent = n + ' words' + (min ? ' / min ' + min : '');
+      el.classList.toggle('ok', !!min && n >= +min);
+    });
+  });
+
+  /* uploads */
+  form.querySelectorAll('[data-upload]').forEach(up => {
+    const inp = up.querySelector('input[type=file]');
+    const drop = up.querySelector('.drop'), chip = up.querySelector('.filechip');
+    const nameEl = up.querySelector('.filename');
+    const render = () => {
+      const f = inp.files[0];
+      chip.hidden = !f; drop.hidden = !!f;
+      if (f) { nameEl.textContent = f.name + ' (' + (f.size/1048576).toFixed(1) + ' MB)';
+        const st = up.closest('[data-step]');
+        const exts = st.dataset.fileExts.split(',');
+        if (!exts.some(x => f.name.toLowerCase().endsWith(x))) fail(st, 'That file type is not accepted here.');
+        else if (f.size > +st.dataset.fileMaxMb * 1024 * 1024) fail(st, 'File is larger than ' + st.dataset.fileMaxMb + ' MB.');
+        else st.querySelector('.err').hidden = true; }
+    };
+    inp.addEventListener('change', render);
+    up.querySelector('[data-remove-file]').addEventListener('click', () => { inp.value=''; render(); });
+    ['dragover','dragenter'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', ev => {
+      if (ev.dataTransfer.files.length) { inp.files = ev.dataTransfer.files; render(); }
+    });
+  });
+
+  /* team rows */
+  const teamBox = document.getElementById('team-members');
+  const countInp = document.getElementById('team_member_count');
+  function renumber() {
+    const rows = [...teamBox.querySelectorAll('.teamrow')];
+    rows.forEach((r, i) => {
+      r.querySelector('.memberno b').textContent = String(i+1).padStart(2,'0');
+      const [roleL, discL] = r.querySelectorAll('.teamfield label');
+      roleL.textContent = 'Member ' + (i+1) + ' role';
+      discL.textContent = 'Member ' + (i+1) + ' discipline';
+    });
+    countInp.value = rows.length;
+  }
+  document.getElementById('add-team-member').addEventListener('click', () => {
+    if (teamBox.children.length >= 50) return;
+    const row = teamBox.querySelector('.teamrow').cloneNode(true);
+    row.querySelectorAll('input').forEach(i => i.value = '');
+    teamBox.appendChild(row); renumber();
+    if (!reduced && Element.prototype.animate)
+      row.animate([{opacity:0,transform:'translate3d(0,8px,0)'},{opacity:1,transform:'none'}],
+                  {duration:200, easing:EASE, fill:'both'});
+    row.querySelector('input').focus();
+  });
+  teamBox.addEventListener('click', ev => {
+    const btn = ev.target.closest('.rowremove');
+    if (btn && teamBox.children.length > 1) { btn.closest('.teamrow').remove(); renumber(); }
+  });
+  countInp.addEventListener('change', () => {
+    let want = Math.max(1, Math.min(50, +countInp.value || 1));
+    while (teamBox.children.length < want)
+      document.getElementById('add-team-member').click();
+    while (teamBox.children.length > want) teamBox.lastElementChild.remove();
+    renumber();
+  });
+
+  /* budget meter */
+  const voucherAmt = () => {
+    const v = form.querySelector('input[name=voucher]:checked');
+    return v ? (v.value === 'A' ? 300000 : 700000) : 0;
+  };
+  function budget() {
+    let total = 0;
+    form.querySelectorAll('.milestone-cost').forEach(i => total += +i.value || 0);
+    document.getElementById('budget-total').textContent = inr(total);
+    const cap = voucherAmt();
+    document.getElementById('meter-fill').style.width =
+      cap ? Math.min(100, total / cap * 100) + '%' : '0%';
+    document.getElementById('meter-max').textContent =
+      cap ? 'INR ' + inr(cap) : 'Select voucher A or B';
+    document.getElementById('meter-note').textContent = !cap
+      ? 'Choose a voucher to scale this bar.'
+      : total > cap ? 'INR ' + inr(total - cap) + ' over the voucher amount.'
+      : 'INR ' + inr(cap - total) + ' of the voucher remaining.';
+    return total;
+  }
+  form.querySelectorAll('.milestone-cost').forEach(i => i.addEventListener('input', budget));
+  form.querySelectorAll('input[name=voucher]').forEach(r => r.addEventListener('change', budget));
+  budget();
+
+  function fillSummary() {
+    const val = n => { const el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    const set = (k, v) => { form.querySelector('[data-summary="' + k + '"]').textContent = v || '—'; };
+    set('applicant_name', val('applicant_name'));
+    set('applicant_email', val('applicant_email'));
+    const v = form.querySelector('input[name=voucher]:checked');
+    set('voucher', v ? 'Voucher ' + v.value + ' — INR ' + inr(voucherAmt()) : '');
+    set('project_title', val('project_title'));
+    set('product_name', val('product_name'));
+    set('team', countInp.value + ' member' + (+countInp.value === 1 ? '' : 's'));
+    set('budget', 'INR ' + inr(budget()));
+    set('target_completion_date', val('target_completion_date'));
+    const deck = form.querySelector('[name=deck]');
+    set('deck', deck.files.length ? deck.files[0].name : '');
+  }
+
+    show(0, false);
+})();
+  </script>
+</body>
+</html>

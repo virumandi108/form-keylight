@@ -1,0 +1,54 @@
+# Hemadharshini M
+
+> Cloud Computing Student & AWS Developer, based in TN, India. Computer Science student focused on Cloud Computing and AWS via VHILV Technologies. First Prize winner at TNWISE 2026 for Smart SaltCare, backed by hackathons and startup recognitions.
+
+- Customer engagements: 3 (Financial services and enterprise customers)
+- Years at AWS: 2+
+- TNWISE 2026 Prize: 1st (First Prize for Smart SaltCare IoT solution)
+- AWS Student Builder: Lead (Recognised for cloud learning and community)
+- Google Ambassador: Lead (Selected Google Student Ambassador on campus)
+- B.E. Degree CGPA: 8.35 (Arifa Institute of Technology, Anna Univ)
+- Active certifications: Solutions Architecture Job Simulation, Basics of Python, AZ-700: Designing Microsoft Azure Networking Solutions, AWS Certified Cloud Practitioner, Engineer AI Agents with Agent Development Kit (ADK)
+
+## Pages
+
+- [Full profile](https://hemadharshini.me/index.md): the whole portfolio as Markdown
+- [Resume](https://hemadharshini.me/resume.pdf): PDF resume
+- [vCard](https://hemadharshini.me/hemadharshini-m.vcf): contact card
+- [Website](https://hemadharshini.me/): interactive portfolio
+
+## Sections
+
+- [About me](https://hemadharshini.me/#about): Cloud consultant at AWS, open-source contributor
+- [Experience](https://hemadharshini.me/#experience): Where I've worked
+- [Education](https://hemadharshini.me/#education): AIT (B.E. Computer Science and Engineering)
+- [Skills & Technologies](https://hemadharshini.me/#skills): What I work with
+- [Things I've built](https://hemadharshini.me/#projects): Projects and samples
+- [Achievements](https://hemadharshini.me/#achievements): Certifications, contests, hackathons
+- [Focus Areas](https://hemadharshini.me/#services): What I work on
+- [Developer Activity](https://hemadharshini.me/#stats): GitHub contributions and activity
+- [News](https://hemadharshini.me/#news): Hackathon victories, releases and leadership milestones, newest first
+- [Let's talk](https://hemadharshini.me/#contact): Send a note or schedule a chat
+
+## Data
+
+- [personal.json](https://hemadharshini.me/data/personal.json)
+- [experience.json](https://hemadharshini.me/data/experience.json)
+- [projects.json](https://hemadharshini.me/data/projects.json)
+- [skills.json](https://hemadharshini.me/data/skills.json)
+- [achievements.json](https://hemadharshini.me/data/achievements.json)
+- [education.json](https://hemadharshini.me/data/education.json)
+- [news.json](https://hemadharshini.me/data/news.json)
+- [services.json](https://hemadharshini.me/data/services.json)
+- [sections.json](https://hemadharshini.me/data/sections.json)
+- [glossary.json](https://hemadharshini.me/data/glossary.json)
+- [annotations.json](https://hemadharshini.me/data/annotations.json)
+- [ui.json](https://hemadharshini.me/data/ui.json)
+
+## Contact
+
+- Email: hemadharshinimarimuthu@gmail.com
+- LinkedIn: https://www.linkedin.com/in/hema-dharshini07/
+- GitHub: https://github.com/hema772
+
+Personal projects and opinions are my own and do not represent Amazon or AWS.

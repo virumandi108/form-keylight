@@ -1,0 +1,50 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Serve static site on localhost",
+			"type": "shell",
+			"command": "/usr/bin/python",
+			"args": [
+				"-m",
+				"http.server",
+				"8080",
+				"--bind",
+				"127.0.0.1"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Serve static site on localhost 8081",
+			"type": "shell",
+			"command": "/usr/bin/python",
+			"args": [
+				"-m",
+				"http.server",
+				"8081",
+				"--bind",
+				"127.0.0.1"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Serve site to local network on 8082",
+			"type": "shell",
+			"command": "/usr/bin/python",
+			"args": [
+				"-m",
+				"http.server",
+				"8082",
+				"--bind",
+				"0.0.0.0"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
